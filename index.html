@@ -435,7 +435,7 @@ body.multi .pr-radio .tr[data-l]::before,body.multi .pr-ck .tr[data-l]::before,b
 .pr-tate{writing-mode:vertical-rl;font-family:var(--f-card);font-size:1.15rem;line-height:2;border:1px solid var(--line);border-radius:8px;background:#fffdf8;color:#222;padding:14px;height:300px;overflow-x:auto;max-width:100%;margin:6px 0}
 .pr-tate p{margin:0 0 0 .4em}
 .pr-tate .pr-date{margin-top:1.5em}
-.pr-tate .pr-name{margin-top:auto;padding-top:3em;font-weight:600}
+.pr-tate .pr-name{text-align:end;font-weight:600}
 .pr-step{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .pr-cs{margin-top:14px!important;font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
 .pr-form{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -466,6 +466,21 @@ body.multi .pr-radio .tr[data-l]::before,body.multi .pr-ck .tr[data-l]::before,b
 .iv-tr{font-size:8.5pt;color:#444}
 .iv-a{border:.3mm solid #888;border-radius:2mm;min-height:22mm;padding:2mm;white-space:pre-wrap}
 .iv-a.big{min-height:34mm}
+
+/* 喪中 */
+.mc-care{border-left:4px solid var(--muted)}
+.mc-list{margin:6px 0;padding-left:1.3em}
+.mc-list li{margin:6px 0}
+.mc-model{margin-top:12px}
+.mc-model h4{margin:0 0 6px}
+.mc-tate{writing-mode:vertical-rl;font-family:var(--f-card);font-size:1.1rem;line-height:2.1;letter-spacing:.06em;border:1px solid var(--line);border-radius:8px;background:#fdfdfb;color:#222;padding:16px;height:31em;max-width:100%;overflow-x:auto;margin:8px 0}
+.mc-tate p{margin:0}
+.mc-tate .mc-date{margin-top:2em}
+.mc-tate .mc-from{text-align:end;font-weight:600}
+.mc-card{width:100mm;height:148mm;box-sizing:border-box;padding:12mm 10mm}
+.mc-card .mc-tate.print{border:0;border-radius:0;background:#fff;height:124mm;padding:0;font-size:4.6mm;line-height:2;overflow:visible;max-width:none;margin:0 auto}
+#printArea.sheet:has(.mc-card){width:100mm}
+#printArea.sheet .mc-card{margin:0}
 /* print */
 #printArea{position:fixed;left:-20000px;top:0;visibility:hidden;width:100mm}
 #printArea .hagaki{width:100mm;height:148mm;aspect-ratio:auto;box-shadow:none;border-radius:0}
@@ -510,6 +525,7 @@ body.multi .pr-radio .tr[data-l]::before,body.multi .pr-ck .tr[data-l]::before,b
   <section class="panel" id="p-parts" role="tabpanel" hidden></section>
   <section class="panel" id="p-write" role="tabpanel" hidden></section>
   <section class="panel" id="p-address" role="tabpanel" hidden></section>
+  <section class="panel" id="p-mochu" role="tabpanel" hidden></section>
   <section class="panel" id="p-quiz" role="tabpanel" hidden></section>
   <section class="panel" id="p-practice" role="tabpanel" hidden></section>
   <section class="panel" id="p-post" role="tabpanel" hidden></section>
@@ -821,6 +837,7 @@ const UI = {
     ["parts", X("かたち","Structure","结构","Bố cục","संरचना","ပုံစံ")],
     ["write", X("{書|か}く","Write","写贺卡","Viết thiệp","लेख्नुहोस्","ရေးရန်")],
     ["address", X("あてな","Address","写地址","Địa chỉ","ठेगाना","လိပ်စာ")],
+    ["mochu", X("{喪中|もちゅう}","Mourning","丧中","Để tang","शोक","ဝမ်းနည်းကာလ")],
     ["quiz", X("クイズ","Quiz","测验","Câu đố","प्रश्नोत्तरी","ပဟေဠိ")],
     ["practice", X("れんしゅう","Practice","练习","Luyện tập","अभ्यास","လေ့ကျင့်")],
     ["post", X("{郵便局|ゆうびんきょく}","Japan Post","邮局","Bưu điện","हुलाक","စာတိုက်")],
@@ -828,23 +845,23 @@ const UI = {
   ]
 };
 
-// ⑦ 西暦のお正月と各国の旧暦のお正月（出典：国立国会図書館「日本の暦」第一章／国立天文台 暦Wiki／Wikipedia "Vikram Samvat" "Thingyan"／The Himalayan Times 2026-04-14／UNESCO 無形文化遺産「Atā Thingyan」／AFPBB 2021-02-03／PNA ほか。vi/ne/myは試訳）
+// ⑦ 太陽暦（グレゴリオ暦）のお正月と各国の旧暦のお正月（暦法と紀年法を区別する。2026-11-30 指摘により修正）（出典：国立国会図書館「日本の暦」第一章／国立天文台 暦Wiki／Wikipedia "Vikram Samvat" "Thingyan"／The Himalayan Times 2026-04-14／UNESCO 無形文化遺産「Atā Thingyan」／AFPBB 2021-02-03／PNA ほか。vi/ne/myは試訳）
 const NEWYEAR = {
   ny:true,
-  t:X("{西暦|せいれき}の お{正月|しょうがつ}と {旧暦|きゅうれき}の お{正月|しょうがつ}","New Year in the Western calendar and in traditional calendars","公历新年与旧历新年","Năm mới theo dương lịch và theo lịch cổ truyền","ईस्वी नयाँ वर्ष र परम्परागत पात्रोको नयाँ वर्ष","ခရစ်နှစ် နှစ်သစ်နှင့် ရိုးရာပြက္ခဒိန် နှစ်သစ်"),
-  b:X("{今|いま} せかいで よく {使|つか}う こよみは「{西暦|せいれき}」で、1{月|がつ}1{日|にち}が お{正月|しょうがつ}です。でも、{国|くに}によっては、むかしからの こよみ（{旧暦|きゅうれき}）の お{正月|しょうがつ}を いちばん {大切|たいせつ}に して います。1{年|ねん}に お{正月|しょうがつ}が 2{回|かい}ある {国|くに}も あります。",
-    "The calendar most used in the world today is the Western (Gregorian) calendar, and New Year is on January 1. But in some countries the New Year of the traditional calendar is the most important. Some countries have two New Years in one year.",
-    "现在世界上最常用的历法是“公历”，1月1日是新年。但在有些国家，最重要的是传统历法（旧历）的新年。也有一年过两次新年的国家。",
-    "Lịch được dùng nhiều nhất trên thế giới hiện nay là dương lịch, và năm mới là ngày 1 tháng 1. Nhưng ở một số nước, năm mới theo lịch cổ truyền (âm lịch) mới là quan trọng nhất. Cũng có nước đón năm mới hai lần trong một năm.",
-    "आज संसारमा धेरै प्रयोग हुने पात्रो ईस्वी (ग्रेगोरियन) पात्रो हो, र नयाँ वर्ष जनवरी १ मा पर्छ। तर कतिपय देशमा परम्परागत पात्रोको नयाँ वर्ष सबैभन्दा महत्त्वपूर्ण हुन्छ। एक वर्षमा दुई पटक नयाँ वर्ष मनाउने देश पनि छन्।",
-    "ယနေ့ ကမ္ဘာတွင် အများဆုံး သုံးသော ပြက္ခဒိန်မှာ ခရစ်နှစ် (ဂရီဂိုရီယန်) ပြက္ခဒိန် ဖြစ်ပြီး နှစ်သစ်ကူးမှာ ဇန်နဝါရီ ၁ ရက် ဖြစ်သည်။ သို့သော် အချို့နိုင်ငံများတွင် ရိုးရာပြက္ခဒိန်၏ နှစ်သစ်ကို အရေးအကြီးဆုံး ထားသည်။ တစ်နှစ်တွင် နှစ်သစ်ကူး နှစ်ကြိမ် ရှိသော နိုင်ငံများလည်း ရှိသည်။"),
+  t:X("{太陽暦|たいようれき}の お{正月|しょうがつ}と {旧暦|きゅうれき}の お{正月|しょうがつ}","New Year in the solar (Gregorian) calendar and in traditional calendars","公历（太阳历）新年与旧历新年","Năm mới theo dương lịch và theo lịch cổ truyền","सौर्य (ग्रेगोरियन) पात्रोको नयाँ वर्ष र परम्परागत पात्रोको नयाँ वर्ष","နေကို အခြေခံသော (ဂရီဂိုရီယန်) ပြက္ခဒိန် နှစ်သစ်နှင့် ရိုးရာပြက္ခဒိန် နှစ်သစ်"),
+  b:X("{今|いま} せかいで よく {使|つか}われて いる こよみは、{太陽|たいよう}の {運行|うんこう}を もとにした {太陽暦|たいようれき}（グレゴリオ{暦|れき}）で、1{月|がつ}1{日|にち}が お{正月|しょうがつ}です。でも、{国|くに}によっては、むかしからの こよみ（{旧暦|きゅうれき}など）の お{正月|しょうがつ}を いちばん {大切|たいせつ}に して います。1{年|ねん}に お{正月|しょうがつ}が 2{回|かい}ある {国|くに}も あります。",
+    "The calendar most used in the world today is the Gregorian calendar, a solar calendar based on the movement of the sun, and New Year is on January 1. But in some countries the New Year of a traditional calendar is the most important. Some countries have two New Years in one year.",
+    "现在世界上最常用的历法是以太阳运行为基础的太阳历（公历，即格里高利历），1月1日是新年。但在有些国家，最重要的是传统历法（旧历等）的新年。也有一年过两次新年的国家。",
+    "Lịch được dùng nhiều nhất trên thế giới hiện nay là dương lịch (lịch Gregory), dựa trên chuyển động của mặt trời, và năm mới là ngày 1 tháng 1. Nhưng ở một số nước, năm mới theo lịch cổ truyền mới là quan trọng nhất. Cũng có nước đón năm mới hai lần trong một năm.",
+    "आज संसारमा धेरै प्रयोग हुने पात्रो सूर्यको गतिमा आधारित सौर्य पात्रो (ग्रेगोरियन पात्रो) हो, र नयाँ वर्ष जनवरी १ मा पर्छ। तर कतिपय देशमा परम्परागत पात्रोको नयाँ वर्ष सबैभन्दा महत्त्वपूर्ण हुन्छ। एक वर्षमा दुई पटक नयाँ वर्ष मनाउने देश पनि छन्।",
+    "ယနေ့ ကမ္ဘာတွင် အများဆုံး သုံးသော ပြက္ခဒိန်မှာ နေ၏ လှုပ်ရှားမှုကို အခြေခံသော ဂရီဂိုရီယန် ပြက္ခဒိန် ဖြစ်ပြီး နှစ်သစ်ကူးမှာ ဇန်နဝါရီ ၁ ရက် ဖြစ်သည်။ သို့သော် အချို့နိုင်ငံများတွင် ရိုးရာပြက္ခဒိန်၏ နှစ်သစ်ကို အရေးအကြီးဆုံး ထားသည်။ တစ်နှစ်တွင် နှစ်သစ်ကူး နှစ်ကြိမ် ရှိသော နိုင်ငံများလည်း ရှိသည်။"),
   rows: [
-    X(`{日本|にほん}：むかしは {月|つき}の みちかけを もとにした こよみ（{旧暦|きゅうれき}）を {使|つか}っていましたが、{明治|めいじ}6{年|ねん}（1873{年|ねん}）から {西暦|せいれき}に かわりました。{明治|めいじ}5{年|ねん}12{月|がつ}3{日|か}が、{明治|めいじ}6{年|ねん}1{月|がつ}1{日|にち}に なったのです。{今|いま}の お{正月|しょうがつ}は 1{月|がつ}1{日|にち}で、{年賀状|ねんがじょう}も この {日|ひ}に とどけます。`,
-      `Japan: it used a traditional calendar based on the phases of the moon, but changed to the Western calendar in Meiji 6 (1873). The 3rd day of the 12th month of Meiji 5 became January 1, Meiji 6. Today New Year is January 1, and nengajō are delivered on that day.`,
-      `日本：过去使用以月亮盈亏为基础的历法（旧历），从明治6年（1873年）起改用公历。明治5年12月3日变成了明治6年1月1日。现在的新年是1月1日，年贺状也在这一天送到。`,
-      `Nhật Bản: ngày xưa dùng lịch dựa trên tuần trăng (âm lịch), nhưng từ năm Minh Trị thứ 6 (1873) đã chuyển sang dương lịch. Ngày 3 tháng 12 năm Minh Trị thứ 5 trở thành ngày 1 tháng 1 năm Minh Trị thứ 6. Ngày nay năm mới là ngày 1 tháng 1, và nengajō cũng được phát vào ngày này.`,
-      `जापान: पहिले चन्द्रमाको घटबढमा आधारित परम्परागत पात्रो प्रयोग हुन्थ्यो, तर मेइजी ६ (सन् १८७३) देखि ईस्वी पात्रो अपनाइयो। मेइजी ५ को १२ महिनाको ३ गते मेइजी ६ को जनवरी १ बन्यो। अहिले नयाँ वर्ष जनवरी १ हो, र नेन्गाजो पनि त्यही दिन पुग्छ।`,
-      `ဂျပန်- ရှေးက လ၏ ဆုတ်ခြင်း တိုးခြင်းကို အခြေခံသော ရိုးရာပြက္ခဒိန်ကို သုံးခဲ့သော်လည်း မေဂျိ ၆ (၁၈၇၃) ခုနှစ်မှစ၍ ခရစ်နှစ် ပြက္ခဒိန်သို့ ပြောင်းခဲ့သည်။ မေဂျိ ၅ ခုနှစ် ၁၂ လပိုင်း ၃ ရက်နေ့သည် မေဂျိ ၆ ခုနှစ် ဇန်နဝါရီ ၁ ရက် ဖြစ်သွားသည်။ ယခု နှစ်သစ်ကူးမှာ ဇန်နဝါရီ ၁ ရက် ဖြစ်ပြီး နင်ဂါဂျောကိုလည်း ထိုနေ့တွင် ပို့ဆောင်သည်။`),
+    X(`{日本|にほん}：むかしは、{月|つき}の {満|み}ち{欠|か}けと {太陽|たいよう}の {運行|うんこう}を もとにした {太陰太陽暦|たいいんたいようれき}（{旧暦|きゅうれき}）を {使|つか}っていましたが、{明治|めいじ}6{年|ねん}（1873{年|ねん}）から、{太陽|たいよう}の {運行|うんこう}を もとにした {太陽暦|たいようれき}（グレゴリオ{暦|れき}）に {改|あらた}められました。{明治|めいじ}5{年|ねん}12{月|がつ}3{日|か}が、{明治|めいじ}6{年|ねん}1{月|がつ}1{日|にち}に なったのです。{年|とし}の {数|かぞ}え{方|かた}（{明治|めいじ}・{令和|れいわ}などの {元号|げんごう}）が かわったのでは ありません。{今|いま}の お{正月|しょうがつ}は 1{月|がつ}1{日|にち}で、{年賀状|ねんがじょう}も この {日|ひ}に とどけます。`,
+      `Japan: it used a lunisolar calendar (the old calendar), based on both the phases of the moon and the movement of the sun, but in Meiji 6 (1873) it changed to the solar Gregorian calendar, based on the movement of the sun. The 3rd day of the 12th month of Meiji 5 became January 1, Meiji 6. The way of counting years (era names such as Meiji and Reiwa) did not change. Today New Year is January 1, and nengajō are delivered on that day.`,
+      `日本：过去使用以月亮盈亏和太阳运行为基础的阴阳历（旧历），从明治6年（1873年）起改用以太阳运行为基础的太阳历（格里高利历）。明治5年12月3日变成了明治6年1月1日。纪年方式（明治、令和等年号）并没有因此改变。现在的新年是1月1日，年贺状也在这一天送到。`,
+      `Nhật Bản: ngày xưa dùng lịch âm dương (âm lịch), dựa trên tuần trăng và chuyển động của mặt trời, nhưng từ năm Minh Trị thứ 6 (1873) đã đổi sang dương lịch (lịch Gregory), dựa trên chuyển động của mặt trời. Ngày 3 tháng 12 năm Minh Trị thứ 5 trở thành ngày 1 tháng 1 năm Minh Trị thứ 6. Cách tính năm (niên hiệu như Minh Trị, Lệnh Hòa) không thay đổi. Ngày nay năm mới là ngày 1 tháng 1, và nengajō cũng được phát vào ngày này.`,
+      `जापान: पहिले चन्द्रमाको घटबढ र सूर्यको गति दुवैमा आधारित चन्द्र-सौर्य पात्रो (पुरानो पात्रो) प्रयोग हुन्थ्यो, तर मेइजी ६ (सन् १८७३) देखि सूर्यको गतिमा आधारित सौर्य पात्रो (ग्रेगोरियन पात्रो) अपनाइयो। मेइजी ५ को १२ महिनाको ३ गते मेइजी ६ को जनवरी १ बन्यो। वर्ष गन्ने तरिका (मेइजी, रेइवा जस्ता युगनाम) भने बदलिएन। अहिले नयाँ वर्ष जनवरी १ हो, र नेन्गाजो पनि त्यही दिन पुग्छ।`,
+      `ဂျပန်- ရှေးက လ၏ ဆုတ်ခြင်း တိုးခြင်းနှင့် နေ၏ လှုပ်ရှားမှုကို အခြေခံသော လ-နေ ပြက္ခဒိန် (ပြက္ခဒိန်ဟောင်း) ကို သုံးခဲ့သော်လည်း မေဂျိ ၆ (၁၈၇၃) ခုနှစ်မှစ၍ နေ၏ လှုပ်ရှားမှုကို အခြေခံသော ဂရီဂိုရီယန် ပြက္ခဒိန်သို့ ပြောင်းခဲ့သည်။ မေဂျိ ၅ ခုနှစ် ၁၂ လပိုင်း ၃ ရက်နေ့သည် မေဂျိ ၆ ခုနှစ် ဇန်နဝါရီ ၁ ရက် ဖြစ်သွားသည်။ နှစ်ရေတွက်ပုံ (မေဂျိ၊ ရေးဝ စသော ခေတ်အမည်) မှာ မပြောင်းလဲပါ။ ယခု နှစ်သစ်ကူးမှာ ဇန်နဝါရီ ၁ ရက် ဖြစ်ပြီး နင်ဂါဂျောကိုလည်း ထိုနေ့တွင် ပို့ဆောင်သည်။`),
     X(`{中国|ちゅうごく}：1{月|がつ}1{日|にち}も {休|やす}みですが、いちばん {大切|たいせつ}なのは {旧暦|きゅうれき}の お{正月|しょうがつ}「{春節|しゅんせつ}」です。{春節|しゅんせつ}は {毎年|まいとし} {日|ひ}が かわり、1{月|がつ}の おわりから 2{月|がつ}の あいだです。`,
       `China: January 1 (Yuandan) is also a holiday, but the most important is the lunar New Year, the Spring Festival. Its date changes every year, between late January and February.`,
       `中国：1月1日元旦也放假，但最重要的是农历新年“春节”。春节每年日期不同，在1月下旬到2月之间。`,
@@ -857,30 +874,30 @@ const NEWYEAR = {
       `Việt Nam: Tết Nguyên Đán (Tết âm lịch) là dịp lễ lớn nhất trong năm. Tết gần như trùng ngày với Xuân Tiết của Trung Quốc.`,
       `भियतनाम: चन्द्र पात्रोको नयाँ वर्ष “तेत (Tết)” वर्षकै सबैभन्दा ठूलो पर्व हो। यो चीनको वसन्त उत्सवसँग लगभग एकै दिन पर्छ।`,
       `ဗီယက်နမ်- လပြက္ခဒိန် နှစ်သစ်ကူး “တက် (Tết)” သည် တစ်နှစ်တာ၏ အကြီးဆုံး ပွဲတော် ဖြစ်သည်။ တရုတ်၏ နွေဦးပွဲတော်နှင့် နေ့ချင်း အတော်နီးပါး တူသည်။`),
-    X(`フィリピン：{西暦|せいれき}の 1{月|がつ}1{日|にち}を {大|おお}きく {祝|いわ}います（まるい くだもの、{水玉|みずたま}もようの {服|ふく}）。{中国系|ちゅうごくけい}の {人|ひと}たちの {春節|しゅんせつ}も、{特別|とくべつ}な {休|やす}みの {日|ひ}です。`,
+    X(`フィリピン：1{月|がつ}1{日|にち}を {大|おお}きく {祝|いわ}います（まるい くだもの、{水玉|みずたま}もようの {服|ふく}）。{中国系|ちゅうごくけい}の {人|ひと}たちの {春節|しゅんせつ}も、{特別|とくべつ}な {休|やす}みの {日|ひ}です。`,
       `Philippines: January 1 is celebrated in a big way (round fruits, polka-dot clothes). The Spring Festival of Chinese Filipinos is also a special holiday.`,
-      `菲律宾：隆重庆祝公历1月1日（摆圆形水果、穿圆点衣服）。华人的春节也是特别假日。`,
-      `Philippines: ngày 1 tháng 1 dương lịch được tổ chức lớn (quả tròn, áo chấm bi). Tết của người gốc Hoa cũng là ngày nghỉ đặc biệt.`,
-      `फिलिपिन्स: ईस्वी जनवरी १ धूमधामसँग मनाइन्छ (गोलो फलफूल, थोप्ले बुट्टाको लुगा)। चिनियाँ मूलका मानिसको वसन्त उत्सव पनि विशेष बिदा हो।`,
-      `ဖိလစ်ပိုင်- ခရစ်နှစ် ဇန်နဝါရီ ၁ ရက်ကို ကြီးကြီးကျယ်ကျယ် ကျင်းပသည် (အလုံးဝိုင်း သစ်သီး၊ အစက်ပြောက် အဝတ်)။ တရုတ်နွယ်ဖွားတို့၏ နွေဦးပွဲတော်သည်လည်း အထူး ရုံးပိတ်ရက် ဖြစ်သည်။`),
-    X(`ネパール：{国|くに}の こよみ「ビクラム・サンバット」の お{正月|しょうがつ}は、4{月|がつ}{中|なか}ごろの バイサーク{月|づき}1{日|にち}です。{西暦|せいれき}より {約|やく}57{年|ねん} {先|さき}に すすんでいて、{西暦|せいれき}2026{年|ねん}4{月|がつ}14{日|か}に 2083{年|ねん}が はじまりました。ほかに、{民族|みんぞく}ごとの お{正月|しょうがつ}（ロサル など）も あります。`,
-      `Nepal: New Year in the national calendar, Bikram Sambat, is on Baisakh 1 in mid-April. This calendar is about 57 years ahead of the Western calendar: the year 2083 began on April 14, 2026. There are also New Years of different communities (such as Lhosar).`,
-      `尼泊尔：国家历法“维克拉姆历（Bikram Sambat）”的新年是4月中旬的拜萨克月1日。这种历法比公历早约57年，公历2026年4月14日开始了2083年。此外还有各民族的新年（如洛萨等）。`,
-      `Nepal: năm mới theo lịch quốc gia Bikram Sambat là ngày 1 tháng Baisakh, vào giữa tháng 4. Lịch này đi trước dương lịch khoảng 57 năm: năm 2083 bắt đầu vào ngày 14/4/2026. Ngoài ra còn có năm mới của từng dân tộc (như Lhosar).`,
-      `नेपाल: राष्ट्रिय पात्रो विक्रम संवत्‌को नयाँ वर्ष अप्रिलको मध्यतिर पर्ने बैशाख १ गते हो। यो पात्रो ईस्वीभन्दा करिब ५७ वर्ष अगाडि छ: सन् २०२६ अप्रिल १४ मा वि.सं. २०८३ सुरु भयो। यसबाहेक जातिअनुसारका नयाँ वर्ष (ल्होसार आदि) पनि छन्।`,
-      `နီပေါ- နိုင်ငံ့ ပြက္ခဒိန် “ဗစ်ကရမ် ဆမ်ဘတ်” ၏ နှစ်သစ်ကူးမှာ ဧပြီလလယ်ရှိ ဗိုင်ဆာခ ၁ ရက် ဖြစ်သည်။ ဤပြက္ခဒိန်သည် ခရစ်နှစ်ထက် နှစ် ၅၇ ခန့် စောပြီး ၂၀၂၆ ခုနှစ် ဧပြီ ၁၄ ရက်တွင် ၂၀၈၃ ခုနှစ် စတင်ခဲ့သည်။ ထို့အပြင် လူမျိုးအလိုက် နှစ်သစ်ကူး (လိုဆာ စသည်) လည်း ရှိသည်။`),
+      `菲律宾：隆重庆祝1月1日（摆圆形水果、穿圆点衣服）。华人的春节也是特别假日。`,
+      `Philippines: ngày 1 tháng 1 được tổ chức lớn (quả tròn, áo chấm bi). Tết của người gốc Hoa cũng là ngày nghỉ đặc biệt.`,
+      `फिलिपिन्स: जनवरी १ धूमधामसँग मनाइन्छ (गोलो फलफूल, थोप्ले बुट्टाको लुगा)। चिनियाँ मूलका मानिसको वसन्त उत्सव पनि विशेष बिदा हो।`,
+      `ဖိလစ်ပိုင်- ဇန်နဝါရီ ၁ ရက်ကို ကြီးကြီးကျယ်ကျယ် ကျင်းပသည် (အလုံးဝိုင်း သစ်သီး၊ အစက်ပြောက် အဝတ်)။ တရုတ်နွယ်ဖွားတို့၏ နွေဦးပွဲတော်သည်လည်း အထူး ရုံးပိတ်ရက် ဖြစ်သည်။`),
+    X(`ネパール：{国|くに}の こよみ「ビクラム・サンバット」の お{正月|しょうがつ}は、4{月|がつ}{中|なか}ごろの バイサーク{月|づき}1{日|にち}です。{年|とし}の {数|かず}は {西暦|せいれき}より {約|やく}57{年|ねん} {先|さき}に すすんでいて、{西暦|せいれき}2026{年|ねん}4{月|がつ}14{日|か}に 2083{年|ねん}が はじまりました。ほかに、{民族|みんぞく}ごとの お{正月|しょうがつ}（ロサル など）も あります。`,
+      `Nepal: New Year in the national calendar, Bikram Sambat, is on Baisakh 1 in mid-April. Its year numbers are about 57 years ahead of the Western (AD) year count: the year 2083 began on April 14, 2026. There are also New Years of different communities (such as Lhosar).`,
+      `尼泊尔：国家历法“维克拉姆历（Bikram Sambat）”的新年是4月中旬的拜萨克月1日。它的纪年比公元纪年早约57年，公元2026年4月14日开始了2083年。此外还有各民族的新年（如洛萨等）。`,
+      `Nepal: năm mới theo lịch quốc gia Bikram Sambat là ngày 1 tháng Baisakh, vào giữa tháng 4. Số năm của lịch này đi trước Công nguyên khoảng 57 năm: năm 2083 bắt đầu vào ngày 14/4/2026. Ngoài ra còn có năm mới của từng dân tộc (như Lhosar).`,
+      `नेपाल: राष्ट्रिय पात्रो विक्रम संवत्‌को नयाँ वर्ष अप्रिलको मध्यतिर पर्ने बैशाख १ गते हो। यसको वर्ष संख्या ईस्वी सन्‌भन्दा करिब ५७ वर्ष अगाडि छ: सन् २०२६ अप्रिल १४ मा वि.सं. २०८३ सुरु भयो। यसबाहेक जातिअनुसारका नयाँ वर्ष (ल्होसार आदि) पनि छन्।`,
+      `နီပေါ- နိုင်ငံ့ ပြက္ခဒိန် “ဗစ်ကရမ် ဆမ်ဘတ်” ၏ နှစ်သစ်ကူးမှာ ဧပြီလလယ်ရှိ ဗိုင်ဆာခ ၁ ရက် ဖြစ်သည်။ ဤပြက္ခဒိန်၏ ခုနှစ်သည် ခရစ်နှစ်ထက် နှစ် ၅၇ ခန့် စောပြီး ၂၀၂၆ ခုနှစ် ဧပြီ ၁၄ ရက်တွင် ၂၀၈၃ ခုနှစ် စတင်ခဲ့သည်။ ထို့အပြင် လူမျိုးအလိုက် နှစ်သစ်ကူး (လိုဆာ စသည်) လည်း ရှိသည်။`),
     X(`ミャンマー：ミャンマーの こよみ（{月|つき}と {太陽|たいよう}を {使|つか}う こよみ）の お{正月|しょうがつ}は 4{月|がつ}{中|なか}ごろです。その {前|まえ}に、{水|みず}を かけあって {古|ふる}い {年|とし}の わるい ことを {流|なが}す「ティンジャン（{水|みず}かけ{祭|まつ}り）」が あります（4{月|がつ}13{日|にち}ごろから）。`,
       `Myanmar: New Year in the Myanmar calendar (a lunisolar calendar, using both the moon and the sun) is in mid-April. Before it comes Thingyan, the water festival, when people splash water to wash away the bad things of the old year (from around April 13).`,
       `缅甸：缅甸历（阴阳历，同时依据月亮和太阳）的新年在4月中旬。新年前有“泼水节（Thingyan）”，人们互相泼水，冲走旧年的晦气（4月13日前后开始）。`,
       `Myanmar: năm mới theo lịch Myanmar (lịch âm dương, dựa vào cả mặt trăng và mặt trời) vào giữa tháng 4. Trước đó là Thingyan – lễ hội té nước, mọi người té nước cho nhau để gột rửa điều xấu của năm cũ (từ khoảng ngày 13/4).`,
       `म्यानमार: म्यानमार पात्रो (चन्द्रमा र सूर्य दुवैमा आधारित पात्रो) को नयाँ वर्ष अप्रिलको मध्यतिर पर्छ। त्यसअघि पुरानो वर्षका नराम्रा कुरा पखाल्न एकअर्कालाई पानी छ्याप्ने “थिङ्ग्यान (पानी उत्सव)” हुन्छ (अप्रिल १३ तिरदेखि)।`,
       `မြန်မာ- မြန်မာ ပြက္ခဒိန် (လနှင့် နေ နှစ်ခုလုံးကို သုံးသော ပြက္ခဒိန်) ၏ နှစ်သစ်ကူးမှာ ဧပြီလလယ် ဖြစ်သည်။ ယင်းမတိုင်မီ နှစ်ဟောင်း၏ မကောင်းမှုများကို ဆေးကြောရန် ရေပက်ကြသော “သင်္ကြန်” ရှိသည် (ဧပြီ ၁၃ ရက်ခန့်မှ)။`),
-    X(`イギリス・アメリカなど {英語|えいご}の {国|くに}：{西暦|せいれき}の 1{月|がつ}1{日|にち}が お{正月|しょうがつ}です。12{月|がつ}31{日|にち}の {夜|よる}から {新年|しんねん}を {祝|いわ}います。`,
-      `English-speaking countries such as the UK and the USA: New Year is January 1 in the Western calendar. People celebrate from the night of December 31.`,
-      `英国、美国等英语国家：公历1月1日是新年，人们从12月31日晚上开始庆祝。`,
-      `Các nước nói tiếng Anh như Anh, Mỹ: năm mới là ngày 1 tháng 1 dương lịch. Mọi người đón mừng từ tối ngày 31 tháng 12.`,
-      `बेलायत, अमेरिका जस्ता अङ्ग्रेजी बोल्ने देश: ईस्वी जनवरी १ नयाँ वर्ष हो। डिसेम्बर ३१ को रातदेखि नै उत्सव मनाइन्छ।`,
-      `ယူကေ၊ အမေရိကန် စသော အင်္ဂလိပ်စကားပြော နိုင်ငံများ- ခရစ်နှစ် ဇန်နဝါရီ ၁ ရက်သည် နှစ်သစ်ကူး ဖြစ်သည်။ ဒီဇင်ဘာ ၃၁ ရက် ညမှစ၍ ကျင်းပကြသည်။`)
+    X(`イギリス・アメリカなど {英語|えいご}の {国|くに}：{太陽暦|たいようれき}（グレゴリオ{暦|れき}）の 1{月|がつ}1{日|にち}が お{正月|しょうがつ}です。12{月|がつ}31{日|にち}の {夜|よる}から {新年|しんねん}を {祝|いわ}います。`,
+      `English-speaking countries such as the UK and the USA: New Year is January 1 in the Gregorian calendar. People celebrate from the night of December 31.`,
+      `英国、美国等英语国家：公历（格里高利历）1月1日是新年，人们从12月31日晚上开始庆祝。`,
+      `Các nước nói tiếng Anh như Anh, Mỹ: năm mới là ngày 1 tháng 1 dương lịch (lịch Gregory). Mọi người đón mừng từ tối ngày 31 tháng 12.`,
+      `बेलायत, अमेरिका जस्ता अङ्ग्रेजी बोल्ने देश: ग्रेगोरियन पात्रोको जनवरी १ नयाँ वर्ष हो। डिसेम्बर ३१ को रातदेखि नै उत्सव मनाइन्छ।`,
+      `ယူကေ၊ အမေရိကန် စသော အင်္ဂလိပ်စကားပြော နိုင်ငံများ- ဂရီဂိုရီယန် ပြက္ခဒိန်၏ ဇန်နဝါရီ ၁ ရက်သည် နှစ်သစ်ကူး ဖြစ်သည်။ ဒီဇင်ဘာ ၃၁ ရက် ညမှစ၍ ကျင်းပကြသည်။`)
   ],
   ask: X(`あなたの {国|くに}の お{正月|しょうがつ}は いつですか？ どんな ことを しますか？`,
     `When is New Year in your country? What do people do?`,
@@ -1296,7 +1313,7 @@ function renderLearn(){
   <div class="grid cols">${LEARN.map((c,i)=>`<article class="card${c.eto||c.ny?" wide":""}"><h3><span class="num">${"一二三四五六七"[i]}</span><span>${L(c.t)}</span></h3><p>${L(c.b,{tag:"span",say:true})}</p>${sayBtn(kana(c.b.ja),"きく")}${c.fact?`<div class="fact">${c.fact}</div>`:""}${c.eto?etoWidget():""}${c.ny?nyWidget():""}</article>`).join("")}
   <article class="card wide"><h3><span class="num">八</span><span>${L(DELIVERY.t)}</span></h3><p>${L(DELIVERY.b,{tag:"span",say:true})}</p>
    <ol class="flow">${DELIVERY.steps.map((st,i)=>`<li><b>${i+1}</b><span>${L(st,{say:true})}</span></li>`).join("")}</ol></article></div>
-  <p class="src">出典：日本郵便「手紙の書き方体験授業」2026年度 中学生用テキストP3・P14、同指導書P10–11、小学校高学年用指導書（寒中見舞いの時期）／日本郵便 年賀はがきに関する報道資料（各年。登録済みの年のみ具体的な日付を表示）／国立天文台 暦要項（立春）／日本郵便『楽しい年賀状を作ろう！』令和9年版（小学校低・中・高学年用、令和8年9月発行）：年賀はがきの「ひみつ」3つ・コンビニでも買える・抽選日、十二支の由来と「自分が生まれた年の十二支は何かな？」、「1月8日からは年賀状ではなく『寒中見まい』」、「年賀状がとどくまで」の7段階／西暦と旧暦のお正月：国立国会図書館「日本の暦」第一章（明治6年の改暦）、Wikipedia英語版 "Vikram Samvat" "Thingyan"、The Himalayan Times 2026年4月14日（ネパール暦2083年）、UNESCO無形文化遺産「Atā Thingyan」／干支の考え方と読み方の由来：国立国会図書館「日本の暦」干支①六十干支、国立天文台 暦Wiki「干支」、小学館HugKum（十二支の漢字にはもともと動物の意味はない）、中国非物質文化遺産網（秦の竹簡『日書』）／国による干支の違い：Wikipedia英語版 "Vietnamese zodiac" "Cat (zodiac)" "Tamu Lhosar" "Sonam Lhosar" "Burmese zodiac" "Western astrology"、AFPBB（東方新報）「子どもの出産時期にまで影響する中国の干支」2021年2月3日、Nepalnews・eKantipur（ソナム・ロサル）、bbt.org.sg（ミャンマーの8曜日）、フィリピン通信社（PNA）・Manila Bulletin・Inquirer USA（フィリピンの春節と新年の習慣）</p>`;
+  <p class="src">出典：日本郵便「手紙の書き方体験授業」2026年度 中学生用テキストP3・P14、同指導書P10–11、小学校高学年用指導書（寒中見舞いの時期）／日本郵便 年賀はがきに関する報道資料（各年。登録済みの年のみ具体的な日付を表示）／国立天文台 暦要項（立春）／日本郵便『楽しい年賀状を作ろう！』令和9年版（小学校低・中・高学年用、令和8年9月発行）：年賀はがきの「ひみつ」3つ・コンビニでも買える・抽選日、十二支の由来と「自分が生まれた年の十二支は何かな？」、「1月8日からは年賀状ではなく『寒中見まい』」、「年賀状がとどくまで」の7段階／太陽暦と旧暦のお正月：国立国会図書館「日本の暦」第一章（明治6年の改暦）、Wikipedia英語版 "Vikram Samvat" "Thingyan"、The Himalayan Times 2026年4月14日（ネパール暦2083年）、UNESCO無形文化遺産「Atā Thingyan」／干支の考え方と読み方の由来：国立国会図書館「日本の暦」干支①六十干支、国立天文台 暦Wiki「干支」、小学館HugKum（十二支の漢字にはもともと動物の意味はない）、中国非物質文化遺産網（秦の竹簡『日書』）／国による干支の違い：Wikipedia英語版 "Vietnamese zodiac" "Cat (zodiac)" "Tamu Lhosar" "Sonam Lhosar" "Burmese zodiac" "Western astrology"、AFPBB（東方新報）「子どもの出産時期にまで影響する中国の干支」2021年2月3日、Nepalnews・eKantipur（ソナム・ロサル）、bbt.org.sg（ミャンマーの8曜日）、フィリピン通信社（PNA）・Manila Bulletin・Inquirer USA（フィリピンの春節と新年の習慣）</p>`;
   $("#p-learn").querySelectorAll(".say").forEach(b=>{b.style.marginTop="10px"});
 }
 
@@ -1698,7 +1715,7 @@ const QUIZ_W = [
   {q:X("{十干|じっかん}と {十二支|じゅうにし}を {組|く}み{合|あ}わせた {干支|えと}は、{何年|なんねん}で ひとまわり？","The full eto (ten stems × twelve branches) goes round once in how many years?","十天干和十二地支组合的“干支”，多少年一轮回？","Can chi (thập can kết hợp thập nhị chi) quay hết một vòng sau bao nhiêu năm?","दस स्टेम र बाह्र शाखा मिलेर बनेको एतो कति वर्षमा एक फन्को पूरा गर्छ?","ဆယ်ပင်စည်နှင့် ဆယ့်နှစ်ကိုင်း ပေါင်းထားသော ဧတိုသည် နှစ်ဘယ်နှနှစ်တွင် တစ်ပတ်ပြည့်သလဲ။"),
    o:[X("12{年|ねん}","12 years","12年","12 năm","१२ वर्ष","၁၂ နှစ်"),X("60{年|ねん}","60 years","60年","60 năm","६० वर्ष","၆၀ နှစ်"),X("100{年|ねん}","100 years","100年","100 năm","१०० वर्ष","၁၀၀ နှစ်")], a:1,
    e:X("60{年|ねん}です。60さいの お{祝|いわ}い「{還暦|かんれき}」は ここから きています。","60 years. This is why the 60th birthday is celebrated as kanreki.","60年。日本60岁的“还历”庆祝就是由此而来。","60 năm. Lễ mừng 60 tuổi “kanreki” bắt nguồn từ đây.","६० वर्ष। ६० वर्षको उत्सव “कानरेकी” यहीँबाट आएको हो।","၆၀ နှစ် ဖြစ်သည်။ အသက် ၆၀ ပွဲ “ကန်ရဲကိ” သည် ဤနေရာမှ လာသည်။")},
-  {q:X("{日本|にほん}が {旧暦|きゅうれき}から {西暦|せいれき}に かえたのは いつ？","When did Japan change from the traditional calendar to the Western calendar?","日本是什么时候从旧历改用公历的？","Nhật Bản chuyển từ âm lịch sang dương lịch khi nào?","जापानले परम्परागत पात्रोबाट ईस्वी पात्रो कहिले अपनायो?","ဂျပန်သည် ရိုးရာပြက္ခဒိန်မှ ခရစ်နှစ် ပြက္ခဒိန်သို့ ဘယ်တုန်းက ပြောင်းသလဲ။"),
+  {q:X("{日本|にほん}が {太陰太陽暦|たいいんたいようれき}（{旧暦|きゅうれき}）から {太陽暦|たいようれき}（グレゴリオ{暦|れき}）に {改|あらた}めたのは いつ？","When did Japan change from the lunisolar calendar (old calendar) to the solar Gregorian calendar?","日本是什么时候从阴阳历（旧历）改用太阳历（格里高利历）的？","Nhật Bản chuyển từ lịch âm dương (âm lịch) sang dương lịch (lịch Gregory) khi nào?","जापानले चन्द्र-सौर्य पात्रो (पुरानो पात्रो) बाट सौर्य ग्रेगोरियन पात्रो कहिले अपनायो?","ဂျပန်သည် လ-နေ ပြက္ခဒိန် (ပြက္ခဒိန်ဟောင်း) မှ ဂရီဂိုရီယန် ပြက္ခဒိန်သို့ ဘယ်တုန်းက ပြောင်းသလဲ။"),
    o:[X("{明治|めいじ}6{年|ねん}（1873{年|ねん}）","Meiji 6 (1873)","明治6年（1873年）","Năm Minh Trị thứ 6 (1873)","मेइजी ६ (सन् १८७३)","မေဂျိ ၆ (၁၈၇၃)"),X("{昭和|しょうわ}{元年|がんねん}（1926{年|ねん}）","Shōwa 1 (1926)","昭和元年（1926年）","Năm Chiêu Hòa thứ 1 (1926)","शोवा १ (सन् १९२६)","ရှိုးဝ ၁ (၁၉၂၆)"),X("{平成|へいせい}{元年|がんねん}（1989{年|ねん}）","Heisei 1 (1989)","平成元年（1989年）","Năm Bình Thành thứ 1 (1989)","हेइसेइ १ (सन् १९८९)","ဟဲစဲ ၁ (၁၉၈၉)")], a:0,
    e:X("{明治|めいじ}5{年|ねん}12{月|がつ}3{日|か}が、{明治|めいじ}6{年|ねん}1{月|がつ}1{日|にち}に なりました。","The 3rd day of the 12th month of Meiji 5 became January 1, Meiji 6.","明治5年12月3日变成了明治6年1月1日。","Ngày 3 tháng 12 năm Minh Trị thứ 5 trở thành ngày 1 tháng 1 năm Minh Trị thứ 6.","मेइजी ५ को १२ महिनाको ३ गते मेइजी ६ को जनवरी १ बन्यो।","မေဂျိ ၅ ခုနှစ် ၁၂ လပိုင်း ၃ ရက်သည် မေဂျိ ၆ ခုနှစ် ဇန်နဝါရီ ၁ ရက် ဖြစ်သွားသည်။")},
   {q:X("ネパールの {国|くに}の こよみ（ビクラム・サンバット）の お{正月|しょうがつ}は いつごろ？","Around when is New Year in Nepal's national calendar (Bikram Sambat)?","尼泊尔国家历法（维克拉姆历）的新年大约在什么时候？","Năm mới theo lịch quốc gia Nepal (Bikram Sambat) vào khoảng khi nào?","नेपालको राष्ट्रिय पात्रो (विक्रम संवत्) को नयाँ वर्ष कहिलेतिर पर्छ?","နီပေါ နိုင်ငံ့ပြက္ခဒိန် (ဗစ်ကရမ် ဆမ်ဘတ်) ၏ နှစ်သစ်ကူးသည် ဘယ်အချိန်လောက်လဲ။"),
@@ -1973,10 +1990,10 @@ function renderPractice(){
   <div class="card pr-act" id="prAct"><h3><span class="num">${PR_ACTS.indexOf(a)+1}</span><span>${L(a.t)}</span></h3>${PR_RENDER[a.id]()}
    <p class="pr-cs">先生へ（学習指導要領）：${esc(a.cs)}</p></div>`;
 }
-function printSheet(html){
+function printSheet(html, pageCss){
   const area = $("#printArea");
   let st = $("#pageStyle"); if(!st){ st = document.createElement("style"); st.id = "pageStyle"; document.head.appendChild(st); }
-  st.textContent = "@page{size:A4 portrait;margin:10mm}";
+  st.textContent = pageCss || "@page{size:A4 portrait;margin:10mm}";
   area.className = "sheet"; area.innerHTML = html; // 終わったら afterprint で sheet を外す
   const reset = () => { area.classList.remove("sheet"); window.removeEventListener("afterprint", reset); };
   window.addEventListener("afterprint", reset);
@@ -2005,6 +2022,126 @@ function printSheet(html){
     if(t.dataset.prradio){ PR()[t.dataset.prradio] = t.value; save(); renderPractice(); return; }
     if(t.dataset.prpick){ const key = t.dataset.prpick, cur = new Set(prGet(key, [])); t.checked ? cur.add(t.value) : cur.delete(t.value); PR()[key] = [...cur]; save(); renderPractice(); return; }
     if(t.tagName === "SELECT" && t.dataset.pr){ PR()[t.dataset.pr] = t.value; save(); const o = document.getElementById("inOut"); if(o) o.innerHTML = inCardHTML(); }
+  });
+})();
+
+/* ---------- 喪中（年賀欠礼状）の書き方 2026-11-26 ---------- */
+// 出典：日本郵便「季節の挨拶の文例 年賀欠礼」、郵便局のプリントサービス（喪中はがきの文例／喪中になる親戚の範囲／喪中はがきを出す適切な時期／喪中に関するFAQ）、
+// 郵便年賀.jp「喪中のマナー」、日本郵便「近親者の不幸によりいらなくなった年賀はがきは交換できますか？」、郵便局のネットショップ「喪中見舞い」。vi/ne/my は試訳。
+const MC = {
+  care:X("このページは、{書|か}き{方|かた}を {学|まな}ぶ ためのものです。{文例|ぶんれい}の {名前|なまえ}は つくった {名前|なまえ}です。{自分|じぶん}の {家族|かぞく}の ことを {書|か}かなくても かまいません。","This page is for learning how to write. The names in the examples are made up. You do not have to write about your own family.","本页用于学习写法。例文中的名字是虚构的。不必写自己家人的事。","Trang này để học cách viết. Tên trong ví dụ là tên giả. Bạn không cần viết về gia đình mình.","यो पृष्ठ लेख्ने तरिका सिक्नका लागि हो। उदाहरणका नामहरू काल्पनिक हुन्। आफ्नो परिवारबारे लेख्नु पर्दैन।","ဤစာမျက်နှာသည် ရေးနည်း လေ့လာရန် ဖြစ်သည်။ နမူနာရှိ အမည်များသည် စိတ်ကူးယဉ် အမည်များ ဖြစ်သည်။ ကိုယ့်မိသားစုအကြောင်း ရေးရန် မလိုပါ။"),
+  secs:[
+    {h:X("{喪中|もちゅう}はがきって なに？","What is a mochū postcard?","什么是丧中明信片？","Thiệp báo tang (mochū) là gì?","मोचु पोस्टकार्ड भनेको के हो?","မိုချူ ပို့စကတ် ဆိုတာ ဘာလဲ။"),
+     b:X("{家族|かぞく}が {亡|な}くなった {年|とし}は、お{正月|しょうがつ}を {祝|いわ}う {年賀状|ねんがじょう}を {出|だ}しません。そのかわりに「{新年|しんねん}の あいさつを {失礼|しつれい}します」と {知|し}らせる はがきを {出|だ}します。これが {喪中|もちゅう}はがき（{年賀欠礼状|ねんがけつれいじょう}）です。{亡|な}くなったことを {知|し}らせるのが {目的|もくてき}ではなく、「{年賀状|ねんがじょう}を {送|おく}らないで」という {意味|いみ}でも ありません。","In a year when a family member has died, people do not send nengajō, which celebrate New Year. Instead they send a postcard saying \"I will refrain from New Year greetings\". This is a mochū postcard (nenga ketsureijō). Its purpose is not to announce the death, and it does not mean \"please don't send me nengajō\".","家人去世的那一年，不寄庆祝新年的年贺状，而是寄一张告知“恕不致新年问候”的明信片，这就是丧中明信片（年贺欠礼状）。它的目的不是通知去世，也不是“请不要给我寄年贺状”的意思。","Năm có người thân qua đời, người ta không gửi nengajō chúc mừng năm mới, mà gửi thiệp báo “xin phép không chúc Tết”. Đó là thiệp mochū (nenga ketsureijō). Mục đích không phải là báo tin mất, và cũng không có nghĩa là “đừng gửi nengajō cho tôi”.","परिवारको सदस्य बितेको वर्ष नयाँ वर्ष मनाउने नेन्गाजो पठाइँदैन। बरु “नयाँ वर्षको शुभकामना दिन सक्दिनँ” भनेर जानकारी दिने पोस्टकार्ड पठाइन्छ। यही मोचु पोस्टकार्ड (नेन्गा केत्सुरेइजो) हो। यसको उद्देश्य मृत्युको सूचना दिनु होइन, र “नेन्गाजो नपठाउनुहोस्” भन्ने अर्थ पनि होइन।","မိသားစုဝင် ကွယ်လွန်သည့်နှစ်တွင် နှစ်သစ်ကို ဂုဏ်ပြုသော နင်ဂါဂျော မပို့ပါ။ ယင်းအစား “နှစ်သစ် နှုတ်ခွန်းဆက်ခြင်းကို ချန်လှပ်ပါမည်” ဟု အသိပေးသော ပို့စကတ် ပို့သည်။ ၎င်းမှာ မိုချူ ပို့စကတ် (နဲန်ဂါ ခဲဆုရေးဂျော) ဖြစ်သည်။ ကွယ်လွန်ကြောင်း အသိပေးရန် မဟုတ်ဘဲ “နင်ဂါဂျော မပို့ပါနှင့်” ဟူသော အဓိပ္ပာယ်လည်း မဟုတ်ပါ။")},
+    {h:X("いつ {出|だ}す？","When do you send it?","什么时候寄？","Gửi khi nào?","कहिले पठाउने?","ဘယ်အချိန် ပို့မလဲ။"),
+     b:X("{相手|あいて}が {年賀状|ねんがじょう}の {準備|じゅんび}を はじめる {前|まえ}、11{月|がつ}{中|なか}ごろから 12{月|がつ}の はじめまでに とどくように {出|だ}します。まにあわない ときは、{年|とし}が {明|あ}けてから「{寒中見舞|かんちゅうみま}い」で {知|し}らせます。","Send it so that it arrives from mid-November to early December, before people start preparing their nengajō. If it is too late, let them know with a kanchū mimai (winter greeting) after New Year.","在对方开始准备年贺状之前，也就是11月中旬到12月初送达。来不及的话，新年过后用“寒中问候”告知。","Gửi sao cho đến từ giữa tháng 11 đến đầu tháng 12, trước khi người nhận bắt đầu chuẩn bị nengajō. Nếu không kịp, hãy báo bằng thiệp kanchū mimai sau năm mới.","अर्को व्यक्तिले नेन्गाजो तयार गर्न थाल्नुअघि, नोभेम्बरको मध्यदेखि डिसेम्बरको सुरुसम्म पुग्ने गरी पठाउनुहोस्। ढिलो भए नयाँ वर्षपछि कान्चु मिमाई (जाडोको शुभकामना) बाट जानकारी दिनुहोस्।","တစ်ဖက်လူက နင်ဂါဂျော ပြင်ဆင်ခြင်း မစမီ နိုဝင်ဘာလလယ်မှ ဒီဇင်ဘာလ အစအတွင်း ရောက်အောင် ပို့ပါ။ မမီလျှင် နှစ်သစ်ကူးပြီးနောက် ကန်ချူ မိမိုင် (ဆောင်းရာသီ နှုတ်ခွန်းဆက်) ဖြင့် အသိပေးပါ။")},
+    {h:X("だれが {亡|な}くなったとき？","When who has died?","谁去世的时候寄？","Khi ai qua đời?","कसको मृत्यु हुँदा?","ဘယ်သူ ကွယ်လွန်သည့်အခါ။"),
+     b:X("ふつうは、{夫|おっと}・{妻|つま}、{父母|ふぼ}、{配偶者|はいぐうしゃ}の {父母|ふぼ}、{子|こ}ども、{兄弟姉妹|きょうだいしまい}が {亡|な}くなったときです。{祖父母|そふぼ}などは、いっしょに {住|す}んでいたかどうかなどで ちがいます。まよったら {家族|かぞく}や {年上|としうえ}の {人|ひと}に {相談|そうだん}しましょう。","Usually when your husband or wife, parents, parents-in-law, children, or brothers and sisters have died. For grandparents and others it depends, for example on whether you lived together. If you are unsure, ask your family or older relatives.","一般是配偶、父母、配偶的父母、子女、兄弟姐妹去世的时候。祖父母等要看是否同住等情况而定。拿不准时请和家人或长辈商量。","Thường là khi vợ/chồng, cha mẹ, cha mẹ vợ/chồng, con, anh chị em qua đời. Với ông bà và người khác thì tùy, ví dụ có sống chung hay không. Nếu phân vân, hãy hỏi gia đình hoặc người lớn tuổi.","सामान्यतया श्रीमान्/श्रीमती, आमाबुबा, सासूससुरा, छोराछोरी, दाजुभाइ-दिदीबहिनी बित्दा। हजुरबा-हजुरआमाको हकमा सँगै बस्नुहुन्थ्यो कि जस्ता कुरामा भर पर्छ। अलमल भए परिवार वा ठूलाहरूसँग सोध्नुहोस्।","ပုံမှန်အားဖြင့် ခင်ပွန်း/ဇနီး၊ မိဘ၊ ယောက္ခမ၊ သားသမီး၊ ညီအစ်ကို မောင်နှမ ကွယ်လွန်သည့်အခါ ဖြစ်သည်။ အဘိုးအဘွားများအတွက် အတူနေခဲ့သလား စသည်ဖြင့် ကွာသည်။ မသေချာလျှင် မိသားစု သို့မဟုတ် အကြီးအကဲများနှင့် တိုင်ပင်ပါ။")}
+  ],
+  partsH:X("{書|か}き{方|かた}（{順番|じゅんばん}）","How to write it (order)","写法（顺序）","Cách viết (thứ tự)","लेख्ने तरिका (क्रम)","ရေးနည်း (အစီအစဉ်)"),
+  parts:[
+    X("①あいさつ：「{喪中|もちゅう}につき {年末年始|ねんまつねんし}の ご{挨拶|あいさつ}を ご{遠慮|えんりょ}{申|もう}し{上|あ}げます」。「{年賀|ねんが}」は {祝|いわ}いの ことばなので {使|つか}わず、「{年始|ねんし}」「{年頭|ねんとう}」「{新年|しんねん}」を {使|つか}います。","① Greeting: \"Mochū ni tsuki nenmatsu nenshi no go-aisatsu o go-enryo mōshiagemasu\" (Being in mourning, I refrain from year-end and New Year greetings). Do not use 年賀 (a word of celebration); use 年始, 年頭 or 新年.","①问候语：“喪中につき年末年始のご挨拶をご遠慮申し上げます”（因在丧中，恕不致年末年初问候）。“年贺”是庆祝的词，不用，改用“年始”“年头”“新年”。","① Lời chào: “Mochū ni tsuki nenmatsu nenshi no go-aisatsu o go-enryo mōshiagemasu” (Vì đang để tang, xin phép không chúc cuối năm và đầu năm). Không dùng “年賀” (từ chúc mừng); dùng “年始”, “年頭” hoặc “新年”.","① अभिवादन: “मोचु नि त्सुकि नेन्मात्सु नेन्सि नो गो-आइसात्सु ओ गो-एन्र्यो मोसिआगेमासु” (शोकमा भएकाले वर्षान्त र नयाँ वर्षको शुभकामना दिन सक्दिनँ)। “年賀” (उत्सवको शब्द) प्रयोग नगर्नुहोस्; “年始”, “年頭” वा “新年” प्रयोग गर्नुहोस्।","① နှုတ်ခွန်းဆက်- “မိုချူ နိ ဆုခိ နဲန်မဆု နဲန်ရှိ နို ဂို-အိုင်ဆဆု အို ဂို-အဲန်ရို မိုရှိအာဂဲမာစု” (ဝမ်းနည်းကာလ ဖြစ်၍ နှစ်ကုန်နှစ်ဆန်း နှုတ်ခွန်းဆက်ခြင်းကို ချန်လှပ်ပါသည်)။ “年賀” (ဂုဏ်ပြုစကား) မသုံးဘဲ “年始”၊ “年頭”၊ “新年” ကို သုံးပါ။"),
+    X("②だれが・いつ・{何歳|なんさい}で {亡|な}くなったか（{続柄|つづきがら}と {名前|なまえ}）。{亡|な}くなった {理由|りゆう}は ふつう {書|か}きません。","② Who died, when, and at what age (relationship and name). The cause of death is usually not written.","②谁、什么时候、多少岁去世（关系和姓名）。一般不写去世原因。","② Ai mất, khi nào, bao nhiêu tuổi (quan hệ và tên). Thường không ghi nguyên nhân mất.","② को, कहिले, कति वर्षको उमेरमा बित्नुभयो (नाता र नाम)। मृत्युको कारण सामान्यतया लेखिँदैन।","② ဘယ်သူ၊ ဘယ်တုန်းက၊ အသက်ဘယ်လောက်တွင် ကွယ်လွန်သည် (တော်စပ်ပုံနှင့် အမည်)။ ကွယ်လွန်ရသည့် အကြောင်းရင်းကို ပုံမှန် မရေးပါ။"),
+    X("③お{礼|れい}：{生前|せいぜん}や この1{年|ねん}に お{世話|せわ}に なった お{礼|れい}。","③ Thanks: thanks for the kindness given during the person's life or this year.","③致谢：感谢生前或这一年来的关照。","③ Cảm ơn: cảm ơn sự quan tâm khi người mất còn sống hoặc trong năm qua.","③ धन्यवाद: जीवनकालमा वा यस वर्ष गरेको सहयोगका लागि धन्यवाद।","③ ကျေးဇူးတင်စကား- ကွယ်လွန်သူ သက်ရှိစဉ် သို့မဟုတ် ယခုနှစ်အတွင်း ကူညီခဲ့မှုအတွက် ကျေးဇူးတင်ကြောင်း။"),
+    X("④むすび：これからも よろしく、または {相手|あいて}の しあわせを {祈|いの}る ことば。","④ Closing: words asking for continued friendship, or wishing the other person well.","④结语：希望今后继续交往，或祝愿对方幸福的话。","④ Kết: lời mong tiếp tục quan hệ hoặc chúc người nhận bình an.","④ समापन: आगामी सम्बन्धको अनुरोध वा अर्कोको भलो चाहने शब्द।","④ နိဂုံး- ဆက်လက် ခင်မင်ရန် တောင်းဆိုခြင်း သို့မဟုတ် တစ်ဖက်လူ ကောင်းကျိုး ဆုတောင်းခြင်း။"),
+    X("⑤{日付|ひづけ}：「{令和|れいわ}○{年|ねん} {十一月|じゅういちがつ}」のように {年|とし}と {月|つき}だけ。⑥{差出人|さしだしにん}の {名前|なまえ}。","⑤ Date: only the year and month, such as \"Reiwa ○, November\". ⑥ Sender's name.","⑤日期：只写年和月，如“令和○年十一月”。⑥寄件人姓名。","⑤ Ngày: chỉ ghi năm và tháng, ví dụ “năm Reiwa ○, tháng 11”. ⑥ Tên người gửi.","⑤ मिति: “रेइवा ○ वर्ष, नोभेम्बर” जस्तै वर्ष र महिना मात्र। ⑥ पठाउनेको नाम।","⑤ ရက်စွဲ- “ရေးဝ ○ ခုနှစ်၊ နိုဝင်ဘာ” ကဲ့သို့ နှစ်နှင့် လ သာ။ ⑥ ပို့သူ၏ အမည်။")
+  ],
+  dontH:X("{書|か}かないこと・{気|き}をつけること","What not to write / points to note","不写的内容・注意事项","Điều không viết / điểm cần chú ý","नलेख्ने कुरा / ध्यान दिनुपर्ने कुरा","မရေးရမည့်အရာ / သတိပြုရန်"),
+  dont:[
+    X("「おめでとう」「{賀正|がしょう}」などの {祝|いわ}いの ことばは {書|か}きません。","Do not write words of celebration such as \"omedetō\" or 賀正.","不写“恭喜”“贺正”等庆祝的话。","Không viết lời chúc mừng như “omedetō” hay “賀正”.","“ओमेदेतो”, “賀正” जस्ता बधाईका शब्द नलेख्नुहोस्।","“အိုမဲဒဲတို”၊ “賀正” ကဲ့သို့ ဂုဏ်ပြုစကား မရေးပါ။"),
+    X("「{拝啓|はいけい}」「{敬具|けいぐ}」は いりません。{結婚|けっこん}や {子|こ}どもの {誕生|たんじょう}など、お{祝|いわ}いの {知|し}らせも {書|か}きません。","No 拝啓 / 敬具 (opening/closing words of letters). Do not include happy news such as a wedding or a birth.","不需要“拜启”“敬具”。也不写结婚、孩子出生等喜讯。","Không cần “拝啓”, “敬具”. Không viết tin vui như kết hôn hay sinh con.","“拝啓”, “敬具” आवश्यक छैन। बिहे वा बच्चा जन्मेको जस्ता खुसीका खबर नलेख्नुहोस्।","“拝啓”၊ “敬具” မလိုပါ။ လက်ထပ်ခြင်း၊ ကလေးမွေးခြင်း ကဲ့သို့ ဝမ်းသာစရာ သတင်းကို မရေးပါ။"),
+    X("{縦書|たてが}きが {基本|きほん}です。「、」「。」を {使|つか}わず、1{字|じ}あけて {書|か}くことが {多|おお}いです（{使|つか}っても まちがいでは ありません）。","Vertical writing is standard. People often leave a space instead of using 、 and 。 (using them is not wrong).","以竖写为主。常常不用“、”“。”，而是空一格（用了也不算错）。","Viết dọc là cơ bản. Thường không dùng “、” “。” mà để cách một chữ (dùng cũng không sai).","ठाडो लेखाइ मानक हो। प्रायः “、” “。” को सट्टा एक अक्षर खाली छाडिन्छ (प्रयोग गर्नु गलत होइन)।","ဒေါင်လိုက်ရေးခြင်းက အခြေခံ ဖြစ်သည်။ “、” “。” မသုံးဘဲ တစ်လုံးစာ ခြားရေးလေ့ ရှိသည် (သုံးလည်း မမှားပါ)။"),
+    X("あて{名|な}は {必|かなら}ず {黒|くろ}で {書|か}きます。{切手|きって}は {弔事用|ちょうじよう}（{菊|きく}の {絵|え}）を {使|つか}います。","Always write the address in black. Use the mourning stamp (with a chrysanthemum).","收件人地址姓名一定用黑色写。邮票用吊唁用的（菊花图案）。","Địa chỉ nhất định viết bằng màu đen. Dùng tem tang lễ (hình hoa cúc).","ठेगाना सधैँ कालोमा लेख्नुहोस्। शोकको टिकट (गुलदाउदीको चित्र) प्रयोग गर्नुहोस्।","လိပ်စာကို အမြဲ အနက်ဖြင့် ရေးပါ။ ဈာပနသုံး တံဆိပ်ခေါင်း (ဂန္ဓမာပန်း) ကို သုံးပါ။")
+  ],
+  recvH:X("{喪中|もちゅう}はがきを もらったら","When you receive a mochū postcard","收到丧中明信片时","Khi nhận được thiệp mochū","मोचु पोस्टकार्ड पाउँदा","မိုချူ ပို့စကတ် ရရှိလျှင်"),
+  recv:[
+    X("その {人|ひと}には {年賀状|ねんがじょう}を {出|だ}しません。","Do not send that person a nengajō.","不给这个人寄年贺状。","Không gửi nengajō cho người đó.","त्यो व्यक्तिलाई नेन्गाजो नपठाउनुहोस्।","ထိုသူထံ နင်ဂါဂျော မပို့ပါ။"),
+    X("あいさつを したいときは、{年|とし}が {明|あ}けて 1{月|がつ}8{日|ようか}から {立春|りっしゅん}の {前|まえ}の {日|ひ}までに「{寒中見舞|かんちゅうみま}い」を {出|だ}します（{関西|かんさい}などでは 1{月|がつ}16{日|にち}からの {地域|ちいき}も あります）。{年内|ねんない}に「{喪中見舞|もちゅうみま}い」を {出|だ}す ことも あります。","If you want to greet them, send a kanchū mimai between January 8 and the day before Risshun (in some areas such as Kansai, from January 16). Some people send a mochū mimai (condolence card) before the end of the year.","想问候的话，新年后1月8日到立春前一天寄“寒中问候”（关西等地有的从1月16日起）。也有人在年内寄“丧中慰问”。","Nếu muốn hỏi thăm, hãy gửi kanchū mimai từ ngày 8/1 đến trước ngày Lập xuân (một số vùng như Kansai từ ngày 16/1). Cũng có người gửi thiệp mochū mimai (chia buồn) trong năm.","शुभकामना दिन चाहे जनवरी ८ देखि रिस्सुन (वसन्त आरम्भ) अघिल्लो दिनसम्म कान्चु मिमाई पठाउनुहोस् (कान्साई जस्ता केही क्षेत्रमा जनवरी १६ देखि)। कसैले वर्षभित्रै मोचु मिमाई (समवेदना कार्ड) पनि पठाउँछन्।","နှုတ်ခွန်းဆက်လိုလျှင် ဇန်နဝါရီ ၈ ရက်မှ ရစ်ရှွန် (နွေဦး) မတိုင်မီနေ့အထိ ကန်ချူ မိမိုင် ပို့ပါ (ကန်ဆိုင်း စသော ဒေသအချို့တွင် ဇန်နဝါရီ ၁၆ ရက်မှ)။ နှစ်အတွင်း မိုချူ မိမိုင် (ဝမ်းနည်းကြောင်း ကတ်) ပို့သူလည်း ရှိသည်။"),
+    X("「おめでとう」は {書|か}きません。{相手|あいて}からの {年賀状|ねんがじょう}に ふれるときは、「{賀|が}」を さけて「{年始状|ねんしじょう}」と {言|い}いかえます。","Do not write \"omedetō\". When you mention their New Year card, avoid 賀 and say 年始状 (nenshijō) instead.","不写“恭喜”。提到对方的年贺状时，避开“贺”字，改说“年始状”。","Không viết “omedetō”. Khi nhắc đến thiệp năm mới của họ, tránh chữ “賀” và nói “年始状”.","“ओमेदेतो” नलेख्नुहोस्। उनीहरूको नयाँ वर्षको कार्डबारे लेख्दा “賀” टारेर “年始状” भन्नुहोस्।","“အိုမဲဒဲတို” မရေးပါ။ သူတို့၏ နှစ်သစ်ကတ်ကို ဖော်ပြလျှင် “賀” ကို ရှောင်ပြီး “年始状” ဟု ပြောင်းပြောပါ။")
+  ],
+  mineH:X("{自分|じぶん}が {喪中|もちゅう}のとき","When you are in mourning","自己在丧中时","Khi bạn đang để tang","आफू शोकमा हुँदा","ကိုယ်တိုင် ဝမ်းနည်းကာလ ဖြစ်လျှင်"),
+  mine:[
+    X("{喪中|もちゅう}はがきを {出|だ}していない {人|ひと}から {年賀状|ねんがじょう}が とどいたら、1{月|がつ}8{日|ようか}{以降|いこう}に {寒中見舞|かんちゅうみま}いで {返事|へんじ}を します（お{礼|れい}と、{喪中|もちゅう}だったことを {書|か}く）。","If someone you did not send a mochū postcard to sends you a nengajō, reply with a kanchū mimai after January 8 (thank them and say you were in mourning).","如果没收到你丧中明信片的人寄来了年贺状，1月8日以后用寒中问候回信（写上感谢和自己在丧中）。","Nếu người bạn chưa gửi thiệp mochū gửi nengajō cho bạn, hãy trả lời bằng kanchū mimai sau ngày 8/1 (cảm ơn và cho biết bạn đang để tang).","मोचु पोस्टकार्ड नपठाएको व्यक्तिबाट नेन्गाजो आयो भने जनवरी ८ पछि कान्चु मिमाईबाट जवाफ दिनुहोस् (धन्यवाद र शोकमा भएको कुरा लेख्नुहोस्)।","မိုချူ ပို့စကတ် မပို့ရသေးသူထံမှ နင်ဂါဂျော ရောက်လာလျှင် ဇန်နဝါရီ ၈ ရက်နောက်ပိုင်း ကန်ချူ မိမိုင်ဖြင့် ပြန်စာ ရေးပါ (ကျေးဇူးတင်ကြောင်းနှင့် ဝမ်းနည်းကာလ ဖြစ်ကြောင်း ရေးပါ)။"),
+    X("{買|か}った {年賀|ねんが}はがきが {使|つか}えなくなったら、{販売期間中|はんばいきかんちゅう}なら {郵便局|ゆうびんきょく}の {窓口|まどぐち}で {無料|むりょう}で {切手|きって}や ふつうの はがきに {交換|こうかん}できます（{亡|な}くなった {人|ひと}との {続柄|つづきがら}などを {書|か}きます）。","If you can no longer use New Year postcards you bought, you can exchange them free of charge for stamps or ordinary postcards at a post office counter during the sales period (you write your relationship to the person who died, etc.).","买好的年贺明信片不能用了的话，在销售期间可以在邮局窗口免费换成邮票或普通明信片（要写与去世者的关系等）。","Nếu bưu thiếp năm mới đã mua không dùng được nữa, trong thời gian bán bạn có thể đổi miễn phí lấy tem hoặc bưu thiếp thường tại quầy bưu điện (ghi quan hệ với người đã mất, v.v.).","किनेका नयाँ वर्षका पोस्टकार्ड प्रयोग गर्न नमिले बिक्री अवधिभित्र हुलाक काउन्टरमा निःशुल्क टिकट वा साधारण पोस्टकार्डसँग साट्न सकिन्छ (मृतकसँगको नाता आदि लेख्नुपर्छ)।","ဝယ်ထားသော နှစ်သစ်ပို့စကတ် မသုံးနိုင်တော့လျှင် ရောင်းချချိန်အတွင်း စာတိုက်ကောင်တာတွင် တံဆိပ်ခေါင်း သို့မဟုတ် သာမန်ပို့စကတ်နှင့် အခမဲ့ လဲလှယ်နိုင်သည် (ကွယ်လွန်သူနှင့် တော်စပ်ပုံ စသည် ရေးရသည်)။")
+  ],
+  mkH:X("{文例|ぶんれい}を つくって みよう（れんしゅう）","Make an example (practice)","试着写例文（练习）","Thử làm thư mẫu (luyện tập)","उदाहरण बनाऔँ (अभ्यास)","နမူနာ ရေးကြည့်ရအောင် (လေ့ကျင့်ခန်း)")
+};
+const MC_REL = ["父","母","祖父","祖母","夫","妻","兄","姉","弟","妹"];
+const MC_L3 = ["本年中に賜りましたご厚情に心から深謝いたします","生前に賜りましたご厚情に心から御礼申し上げます"];
+const MC_L4 = ["明年も変わらぬご厚誼のほどお願い申し上げます","みなさまにはどうぞよいお年をお迎えください"];
+const ageK = n => n >= 100 ? "百" + (n % 100 ? kNum(n % 100) : "") : kNum(n);
+const MCQ = [
+  {q:X("{喪中|もちゅう}はがきは、いつごろ とどくように {出|だ}しますか？","Around when should a mochū postcard arrive?","丧中明信片应在什么时候送达？","Thiệp mochū nên đến vào khoảng khi nào?","मोचु पोस्टकार्ड कहिलेतिर पुग्नुपर्छ?","မိုချူ ပို့စကတ်ကို ဘယ်အချိန်လောက် ရောက်အောင် ပို့ရမလဲ။"),
+   o:[X("11{月|がつ}{中|なか}ごろ〜12{月|がつ}の はじめ","Mid-November to early December","11月中旬到12月初","Giữa tháng 11 đến đầu tháng 12","नोभेम्बरको मध्यदेखि डिसेम्बरको सुरुसम्म","နိုဝင်ဘာလလယ်မှ ဒီဇင်ဘာလ အစ"),X("12{月|がつ}25{日|にち}ごろ","Around December 25","12月25日前后","Khoảng ngày 25/12","डिसेम्बर २५ तिर","ဒီဇင်ဘာ ၂၅ ရက်ခန့်"),X("1{月|がつ}1{日|ついたち}","January 1","1月1日","Ngày 1/1","जनवरी १","ဇန်နဝါရီ ၁ ရက်")], a:0},
+  {q:X("{喪中|もちゅう}はがきに {使|つか}わない ことばは？","Which word is NOT used on a mochū postcard?","丧中明信片上不用哪个词？","Từ nào KHÔNG dùng trên thiệp mochū?","मोचु पोस्टकार्डमा कुन शब्द प्रयोग गरिँदैन?","မိုချူ ပို့စကတ်တွင် ဘယ်စကားလုံး မသုံးသလဲ။"),
+   o:[X("{新年|しんねん}","新年 (shinnen)","新年","新年 (shinnen)","新年 (सिन्नेन)","新年 (ရှင်နဲန်)"),X("{年賀|ねんが}","年賀 (nenga)","年贺","年賀 (nenga)","年賀 (नेन्गा)","年賀 (နဲန်ဂါ)"),X("{年始|ねんし}","年始 (nenshi)","年始","年始 (nenshi)","年始 (नेन्सि)","年始 (နဲန်ရှိ)")], a:1},
+  {q:X("{喪中|もちゅう}はがきを くれた {人|ひと}に、{年|とし}が {明|あ}けてから {出|だ}すのは？","What do you send, after New Year, to someone who sent you a mochū postcard?","新年后给寄来丧中明信片的人寄什么？","Sau năm mới, gửi gì cho người đã gửi thiệp mochū cho bạn?","मोचु पोस्टकार्ड पठाउने व्यक्तिलाई नयाँ वर्षपछि के पठाउने?","မိုချူ ပို့စကတ် ပို့ပေးသူထံ နှစ်သစ်ကူးပြီးနောက် ဘာပို့မလဲ။"),
+   o:[X("{年賀状|ねんがじょう}","Nengajō","年贺状","Nengajō","नेन्गाजो","နင်ဂါဂျော"),X("なにも {出|だ}しては いけない","Nothing must be sent","什么都不能寄","Không được gửi gì","केही पठाउनु हुँदैन","ဘာမှ မပို့ရ"),X("{寒中見舞|かんちゅうみま}い","Kanchū mimai","寒中问候","Kanchū mimai","कान्चु मिमाई","ကန်ချူ မိမိုင်")], a:2},
+  {q:X("{喪中|もちゅう}で {使|つか}わなくなった {年賀|ねんが}はがきは？","What about New Year postcards you can no longer use because of mourning?","因丧中而不用的年贺明信片怎么办？","Bưu thiếp năm mới không dùng nữa vì để tang thì sao?","शोकका कारण प्रयोग नहुने नयाँ वर्षका पोस्टकार्ड के गर्ने?","ဝမ်းနည်းကာလကြောင့် မသုံးတော့သော နှစ်သစ်ပို့စကတ်ကို ဘာလုပ်မလဲ။"),
+   o:[X("{販売期間中|はんばいきかんちゅう}なら {郵便局|ゆうびんきょく}で {無料|むりょう}で {交換|こうかん}できる","They can be exchanged free at a post office during the sales period","在销售期间可以在邮局免费更换","Trong thời gian bán có thể đổi miễn phí ở bưu điện","बिक्री अवधिभित्र हुलाकमा निःशुल्क साट्न सकिन्छ","ရောင်းချချိန်အတွင်း စာတိုက်တွင် အခမဲ့ လဲလှယ်နိုင်သည်"),X("すてる","Throw them away","扔掉","Vứt đi","फाल्ने","လွှင့်ပစ်သည်"),X("そのまま {年賀状|ねんがじょう}として {出|だ}す","Send them as nengajō anyway","照样当年贺状寄出","Vẫn gửi như nengajō","जसरी पनि नेन्गाजोको रूपमा पठाउने","နင်ဂါဂျော အဖြစ် ဆက်ပို့သည်")], a:0}
+];
+function mcLines(){
+  const g = k => prGet(k, ""), Y = cardYear();
+  const rel = g("mcRel") || "祖母", name = (g("mcName") || "郵便花子").replace(/\s+/g,""), mon = +g("mcMon") || 10, age = +g("mcAge") || 90;
+  const l1 = "喪中につき年末年始のご挨拶をご遠慮申し上げます";
+  const l2 = `本年${kNum(mon)}月に${rel} ${name}が${ageK(age)}歳にて永眠いたしました`;
+  const l3 = MC_L3[+g("mcL3") || 0], l4 = MC_L4[+g("mcL4") || 0];
+  const date = `${eraPlainJ(Y - 1)}　${prGet("mcSend","11") === "12" ? "十二月" : "十一月"}`;
+  const punct = !!prGet("mcPunct", false), p = s => punct ? s + "。" : s;
+  return {body:[p(l1), p(l2), p(l3), p(l4)], date, from: (g("mcFrom") || "郵便一郎").replace(/\s+/g," ")};
+}
+function mcPreview(forPrint){
+  const m = mcLines();
+  return `<div class="mc-tate${forPrint?" print":""}">${m.body.map(s=>`<p>${esc(s)}</p>`).join("")}<p class="mc-date">${esc(m.date)}</p><p class="mc-from">${esc(m.from)}</p></div>`;
+}
+function renderMochu(){
+  const sel = (k, opts, d) => `<select class="pr-in" data-pr="${k}">${opts.map(([v,t])=>`<option value="${v}"${String(prGet(k,d))===String(v)?" selected":""}>${esc(t)}</option>`).join("")}</select>`;
+  const ans = prGet("mcQ", {});
+  $("#p-mochu").innerHTML = `<div class="lead"><h2>${L(X("{喪中|もちゅう}はがき（{年賀欠礼状|ねんがけつれいじょう}）の {書|か}き{方|かた}","How to write a mochū postcard (notice of mourning)","丧中明信片（年贺欠礼状）的写法","Cách viết thiệp mochū (thiệp báo tang)","मोचु पोस्टकार्ड (शोक सूचना) कसरी लेख्ने","မိုချူ ပို့စကတ် (ဝမ်းနည်းကာလ အသိပေးစာ) ရေးနည်း"))}</h2></div>
+  <div class="card note-card mc-care"><p>${L(MC.care,{tag:"span"})}</p></div>
+  <div class="grid cols">${MC.secs.map((s,i)=>`<article class="card"><h3><span class="num">${i+1}</span><span>${L(s.h)}</span></h3><p>${L(s.b,{tag:"span",say:true})}</p>${sayBtn(kana(s.b.ja),"きく")}</article>`).join("")}</div>
+  <div class="card mc-sec"><h3>${L(MC.partsH)}</h3><ol class="mc-list">${MC.parts.map(x=>`<li>${L(x,{tag:"span",say:true})}</li>`).join("")}</ol>
+   <div class="mc-model"><h4>${rb("{日本郵便|にほんゆうびん}の {文例|ぶんれい}（{年賀欠礼|ねんがけつれい}）")}</h4>
+   <div class="mc-tate"><p>喪中につき年末年始の御挨拶を御遠慮申し上げます</p><p>本年○月に 父○○○○が永眠いたしました</p><p>本年中に賜りました御厚情に対し心から深謝し</p><p>明年も変わらぬ御厚誼のほどお願い申し上げます</p><p class="mc-date">令和○○年○○月</p></div>
+   <p class="src">出典：日本郵便「季節の挨拶の文例 お祝い 年賀欠礼」（句読点を省いて縦書きで表示）</p></div></div>
+  <div class="card mc-sec"><h3>${L(MC.dontH)}</h3><ul class="mc-list">${MC.dont.map(x=>`<li>${L(x,{tag:"span",say:true})}</li>`).join("")}</ul></div>
+  <div class="grid cols">
+   <div class="card"><h3>${L(MC.recvH)}</h3><ul class="mc-list">${MC.recv.map(x=>`<li>${L(x,{tag:"span",say:true})}</li>`).join("")}</ul></div>
+   <div class="card"><h3>${L(MC.mineH)}</h3><ul class="mc-list">${MC.mine.map(x=>`<li>${L(x,{tag:"span",say:true})}</li>`).join("")}</ul></div>
+  </div>
+  <div class="card mc-sec"><h3>${L(MC.mkH)}</h3>
+   <div class="pr-form">
+    <label><span>${L(X("{続柄|つづきがら}","Relationship","关系","Quan hệ","नाता","တော်စပ်ပုံ"))}</span>${sel("mcRel", MC_REL.map(r=>[r,r]), "祖母")}</label>
+    <label><span>${L(X("{名前|なまえ}（つくった {名前|なまえ}で）","Name (use a made-up name)","姓名（用虚构的名字）","Tên (dùng tên giả)","नाम (काल्पनिक नाम)","အမည် (စိတ်ကူးယဉ်အမည်)"))}</span><input type="text" class="pr-in" data-pr="mcName" value="${esc(prGet("mcName","郵便花子"))}" autocomplete="off"></label>
+    <label><span>${L(X("{亡|な}くなった {月|つき}","Month of death","去世的月份","Tháng mất","बितेको महिना","ကွယ်လွန်သည့်လ"))}</span>${sel("mcMon", Array.from({length:12},(_,i)=>[i+1, (i+1)+"月"]), 10)}</label>
+    <label><span>${L(X("{年齢|ねんれい}","Age","年龄","Tuổi","उमेर","အသက်"))}</span><input type="number" min="1" max="120" class="pr-in" data-pr="mcAge" value="${esc(prGet("mcAge",90))}"></label>
+    <label><span>${L(X("{差出人|さしだしにん}（つくった {名前|なまえ}で）","Sender (use a made-up name)","寄件人（用虚构的名字）","Người gửi (dùng tên giả)","पठाउने (काल्पनिक नाम)","ပို့သူ (စိတ်ကူးယဉ်အမည်)"))}</span><input type="text" class="pr-in" data-pr="mcFrom" value="${esc(prGet("mcFrom","郵便一郎"))}" autocomplete="off"></label>
+    <label><span>${L(X("③お{礼|れい}","③ Thanks","③致谢","③ Cảm ơn","③ धन्यवाद","③ ကျေးဇူးတင်စကား"))}</span>${sel("mcL3", MC_L3.map((t,i)=>[i,t]), 0)}</label>
+    <label><span>${L(X("④むすび","④ Closing","④结语","④ Kết","④ समापन","④ နိဂုံး"))}</span>${sel("mcL4", MC_L4.map((t,i)=>[i,t]), 0)}</label>
+    <label><span>${L(X("{出|だ}す {月|つき}","Month of sending","寄出的月份","Tháng gửi","पठाउने महिना","ပို့မည့်လ"))}</span>${sel("mcSend", [["11","十一月"],["12","十二月"]], "11")}</label>
+    <label class="pr-ck"><input type="checkbox" data-prck="mcPunct"${prGet("mcPunct",false)?" checked":""}> <span>${L(X("「。」を つける","Add 。","加“。”","Thêm “。”","“。” थप्ने","“。” ထည့်ရန်"))}</span></label>
+   </div>
+   <div id="mcOut">${mcPreview(false)}</div>
+   <p class="hint">${rb("{年齢|ねんれい}は「{満年齢|まんねんれい}」で {書|か}くとする {資料|しりょう}と「{数|かぞ}え{年|どし}」とする {資料|しりょう}が あります。{家|いえ}の やり{方|かた}に あわせます。")}</p>
+   <button type="button" class="btn" data-mcprint="1">${L(X("はがきの {大|おお}きさで {印刷|いんさつ}","Print at postcard size","按明信片大小打印","In cỡ bưu thiếp","पोस्टकार्ड साइजमा छाप्नुहोस्","ပို့စကတ် အရွယ်ဖြင့် ပုံနှိပ်ရန်"))}</button></div>
+  <div class="card mc-sec"><h3>${L(X("たしかめよう","Check your understanding","确认一下","Kiểm tra","जाँच गरौँ","စစ်ဆေးကြည့်ရအောင်"))}</h3>
+   <div class="quiz">${MCQ.map((q,i)=>{const a = ans[i], done = a !== undefined; return `<div class="card q"><h3><span class="num">${i+1}</span><span>${L(q.q,{say:true})}</span></h3><div class="opts">${q.o.map((o,j)=>`<button type="button" class="opt ${done&&j===q.a?"right":""} ${done&&j===a&&a!==q.a?"wrong":""}" data-mcq="${i}" data-o="${j}" ${done?"disabled":""}><span class="ja">${rb(o.ja)}</span>${TR(o)}</button>`).join("")}</div>${done?`<div class="exp">${a===q.a?`<span class="ok">${rb("せいかい！")}</span>`:`<span class="ng2">${rb("ざんねん")}</span>`}</div>`:""}</div>`}).join("")}</div>
+   <button type="button" class="chip" data-mcqreset="1">${rb("もう{一度|いちど}")}</button></div>
+  <div class="card mc-sec"><h3>先生へ</h3><ul class="mc-list">
+   <li>喪中に該当する生徒や、家族と死別・離別した生徒がいる場合があります。文例づくりは架空の名前で行い、自分の家族について書かせたり発表させたりしないでください。</li>
+   <li>喪中の範囲・年齢の書き方（満年齢か数え年か）・句読点の有無などは、地域や家、資料によって違いがあります。ここでは日本郵便グループの解説にそって一般的な形を示しました。</li>
+   <li>関連リンク：<a href="https://www.post.japanpost.jp/enjoy/culture/howto/navi/288.html" target="_blank" rel="noopener">日本郵便「年賀欠礼」の文例</a>／<a href="https://print.shop.post.japanpost.jp/feature-mochu/article55" target="_blank" rel="noopener">喪中はがきの文例（郵便局のプリントサービス）</a>／<a href="https://print.shop.post.japanpost.jp/feature-mochu/article54" target="_blank" rel="noopener">喪中はがきを出す適切な時期</a>／<a href="https://print.shop.post.japanpost.jp/feature-mochu/article25" target="_blank" rel="noopener">喪中に関するFAQ</a>／<a href="https://nenga.yu-bin.jp/mochu_manners/" target="_blank" rel="noopener">郵便年賀.jp「喪中のマナー」</a>／<a href="https://www.post.japanpost.jp/question/39.html" target="_blank" rel="noopener">服喪による年賀はがきの無料交換</a>／<a href="https://www.shop.post.japanpost.jp/shop/pages/gift_contents_112.aspx" target="_blank" rel="noopener">喪中見舞い（郵便局のネットショップ）</a></li></ul>
+   <p class="src">出典：日本郵便「季節の挨拶の文例 年賀欠礼」／郵便局のプリントサービス「喪中はがきの文例」「喪中になる親戚の範囲・続柄」「喪中はがきを出す適切な時期とは？」「喪中に関するFAQ」「『喪中の人への年賀状』や『喪中にもらった年賀状』はどうする？」／郵便年賀.jp「喪中のマナー」／日本郵便「近親者の不幸によりいらなくなった年賀はがきは交換できますか？」／郵便局のネットショップ「喪中見舞い」／All About「喪中はがきの句読点」（2026年11月26日確認）</p></div>`;
+}
+(function bindMochu(){
+  const root = document.getElementById("p-mochu");
+  const upd = () => { const o = document.getElementById("mcOut"); if(o) o.innerHTML = mcPreview(false); };
+  root.addEventListener("input", e => { const t = e.target; if(t.dataset.pr){ PR()[t.dataset.pr] = t.value; save(); upd(); } });
+  root.addEventListener("change", e => { const t = e.target; if(t.dataset.prck){ PR()[t.dataset.prck] = t.checked; save(); upd(); } else if(t.dataset.pr){ PR()[t.dataset.pr] = t.value; save(); upd(); } });
+  root.addEventListener("click", e => {
+    const q = e.target.closest("[data-mcq]"); if(q){ const a = prGet("mcQ",{}); a[q.dataset.mcq] = +q.dataset.o; save(); renderMochu(); return; }
+    if(e.target.closest("[data-mcqreset]")){ PR().mcQ = {}; save(); renderMochu(); return; }
+    if(e.target.closest("[data-mcprint]")) printSheet(`<div class="mc-card">${mcPreview(true)}</div>`, "@page{size:100mm 148mm;margin:0}");
   });
 })();
 
@@ -2095,7 +2232,7 @@ function renderTeacher(){
     <blockquote>「年賀状の書き方を知り、実際にはがきに書くことができる。」（日本郵便『手紙の書き方体験授業』2026年度 中学生用指導書「6．年賀状の書き方」学習のねらい）</blockquote></div>
    <div class="card"><h3>授業の流れ（例：2コマ）</h3>
     <div class="tbl"><table><tr><th>時</th><th>タブ</th><th>活動</th><th>提示・個別</th></tr>
-    <tr><td>1</td><td>知る</td><td>年賀状とは／出す時期（${cardYear()}年用の日程は下の「年の設定」）／はがき／喪中・寒中見舞い。⑥干支（国による違い・干支の由来）と⑦西暦と旧暦のお正月で、各国の新年を発表し合う。⑧年賀状がとどくまで。</td><td>電子黒板で「おおきい もじ」</td></tr>
+    <tr><td>1</td><td>知る</td><td>年賀状とは／出す時期（${cardYear()}年用の日程は下の「年の設定」）／はがき／喪中・寒中見舞い。⑥干支（国による違い・干支の由来）と⑦太陽暦と旧暦のお正月で、各国の新年を発表し合う。⑧年賀状がとどくまで。</td><td>電子黒板で「おおきい もじ」</td></tr>
     <tr><td>1</td><td>ことば・かたち</td><td>賀詞を音声で聞く→「気をつけよう」4点→手本で4部構成を色で確認。</td><td>提示</td></tr>
     <tr><td>1</td><td>クイズ</td><td>年賀状クイズ9問で確認。時間があれば「せかいの 干支と お正月 クイズ」10問（⑥⑦の内容）も。</td><td>個別でも一斉でも可</td></tr>
     <tr><td>2</td><td>書く</td><td>相手→賀詞→主文→末文→日付・名前→絵。母語メモ欄で伝えたいことを先に書かせる。</td><td>個別（タブレット）</td></tr>
@@ -2111,7 +2248,7 @@ function renderTeacher(){
     <tr><td>中2〔知識及び技能〕(1)カ</td><td>「敬語の働きについて理解し，話や文章の中で使うこと。」</td><td>目上には4字以上の賀詞、「昨年」「様・御中」、「先生様」の誤り（「ことば」「あてな」「クイズ」）。</td></tr>
     <tr><td>中1〔知識及び技能〕(3)エ（書写）</td><td>「ア 字形を整え，文字の大きさ，配列などについて理解して，楷書で書くこと。」</td><td>「なぞりがき」の印刷（中心線つき）、宛名の配置（「あてな」）、実物のはがきへの清書。</td></tr>
     <tr><td>中2〔知識及び技能〕(3)ウ（書写）</td><td>「イ 目的や必要に応じて，楷書又は行書を選んで書くこと。」</td><td>（追加の活動の例：賀詞を行書でも書いてみる）</td></tr>
-    <tr><td>中3〔知識及び技能〕(3)ウ</td><td>「時間の経過による言葉の変化や世代による言葉の違いについて理解すること。」</td><td>「知る」②年始回り→年賀状、⑦旧暦→西暦。（追加の活動の例：手紙とメール・SNSのあいさつの比較）</td></tr>
+    <tr><td>中3〔知識及び技能〕(3)ウ</td><td>「時間の経過による言葉の変化や世代による言葉の違いについて理解すること。」</td><td>「知る」②年始回り→年賀状、⑦太陰太陽暦（旧暦）→太陽暦（グレゴリオ暦）。（追加の活動の例：手紙とメール・SNSのあいさつの比較）</td></tr>
     <tr><td>小1・2 B書くこと(2)イ</td><td>「日記や手紙を書くなど，思ったことや伝えたいことを書く活動。」</td><td>「書く」のかんたんモード（3部構成）。</td></tr>
     <tr><td>小3・4 B書くこと(2)イ</td><td>「行事の案内やお礼の文章を書くなど，伝えたいことを手紙に書く活動。」</td><td>「今年のこと」「お礼」の文例を使って書く。</td></tr>
     <tr><td>小1・2〔知識及び技能〕(1)キ</td><td>「丁寧な言葉と普通の言葉との違いに気を付けて使うとともに，敬体で書かれた文章に慣れること。」</td><td>先生あて・友だちあてで文例が変わることに気づく。</td></tr>
@@ -2157,7 +2294,7 @@ ${teacherYearHTML()}
     <li>日本郵便株式会社『手紙の書き方体験授業』2026年度教材：中学生用テキスト P3（季節のお便り）、P4–5（様々なあて名の書き方）、P14–15（年賀状の書き方）／中学生用指導書 P10–11・P14／小学校高学年用指導書（年賀状・寒中見舞いを出す期間）</li>
     <li>（2027年用の登録データの出典）<a href="https://files.japanpost.jp/assets/34d9d11432734cfaa759e78fe395b688/159168aef19d465baf3350d358e46fa9/20260831_02_06.pdf" target="_blank" rel="noopener">日本郵便 報道資料「2027（令和9）年用年賀はがき等の発行・販売」</a></li>
     <li><a href="https://kumanichi.com/articles/2030915" target="_blank" rel="noopener">熊本日日新聞「年賀はがき、16年連続発行数減 27年、利用促進策も」</a>（85円・差出し目安12/27）</li>
-    <li>西暦と旧暦のお正月：<a href="https://www.ndl.go.jp/koyomi/chapter1/s2.html" target="_blank" rel="noopener">国立国会図書館「日本の暦」</a>（明治5年12月3日が明治6年1月1日に）／<a href="https://eco.mtk.nao.ac.jp/koyomi/wiki/B7EEA4CECBFEA4C1B7E7A4B12FB7EECEF0A4ACC0B8A4DEA4ECA4EBA4DEA4C7.html" target="_blank" rel="noopener">国立天文台 暦Wiki</a>（改暦の布告）／<a href="https://en.wikipedia.org/wiki/Vikram_Samvat" target="_blank" rel="noopener">Vikram Samvat</a>（ネパールの公式の暦、新年はバイサーク月1日）／<a href="https://thehimalayantimes.com/ampArticle/1037913" target="_blank" rel="noopener">The Himalayan Times「Nepal rings in New Year 2083BS」</a>／<a href="https://en.wikipedia.org/wiki/Thingyan" target="_blank" rel="noopener">Thingyan</a>・<a href="https://ich.unesco.org/en/RL/myanmar-traditional-new-year-ata-thingyan-festival-02085" target="_blank" rel="noopener">UNESCO「Atā Thingyan」</a>（ミャンマーの新年、4月中ごろ）。中国の元旦の休日、英語圏の12月31日の夜の祝いは一般的な事実として記載。</li>
+    <li>太陽暦と旧暦のお正月：<a href="https://www.ndl.go.jp/koyomi/chapter1/s2.html" target="_blank" rel="noopener">国立国会図書館「日本の暦」</a>（明治5年12月3日が明治6年1月1日に）／<a href="https://eco.mtk.nao.ac.jp/koyomi/wiki/B7EEA4CECBFEA4C1B7E7A4B12FB7EECEF0A4ACC0B8A4DEA4ECA4EBA4DEA4C7.html" target="_blank" rel="noopener">国立天文台 暦Wiki</a>（改暦の布告）／<a href="https://en.wikipedia.org/wiki/Vikram_Samvat" target="_blank" rel="noopener">Vikram Samvat</a>（ネパールの公式の暦、新年はバイサーク月1日）／<a href="https://thehimalayantimes.com/ampArticle/1037913" target="_blank" rel="noopener">The Himalayan Times「Nepal rings in New Year 2083BS」</a>／<a href="https://en.wikipedia.org/wiki/Thingyan" target="_blank" rel="noopener">Thingyan</a>・<a href="https://ich.unesco.org/en/RL/myanmar-traditional-new-year-ata-thingyan-festival-02085" target="_blank" rel="noopener">UNESCO「Atā Thingyan」</a>（ミャンマーの新年、4月中ごろ）。中国の元旦の休日、英語圏の12月31日の夜の祝いは一般的な事実として記載。</li>
     <li>干支の考え方：<a href="https://www.ndl.go.jp/koyomi/chapter3/s1.html" target="_blank" rel="noopener">国立国会図書館「日本の暦」干支①六十干支</a>（十干と十二支の組み合わせ、60通り、還暦）／<a href="https://eco.mtk.nao.ac.jp/koyomi/wiki/B4B3BBD9.html" target="_blank" rel="noopener">国立天文台 暦Wiki「干支」</a>／<a href="https://hugkum.sho.jp/670865" target="_blank" rel="noopener">小学館HugKum「巳には『ヘビ』の意味はない」</a>（十二支の字と動物の対応、ね・うし・とら…）／<a href="https://www.ihchina.cn/art/detail/id/30798.html" target="_blank" rel="noopener">中国非物質文化遺産網（秦漢の『日書』と十二生肖）</a>。12の動物がそろう最古の文献を後漢・王充『論衡』とする点、かけっこの話を後世の伝説とする点は一般的な説明に基づく（要確認の場合は原典で）。</li>
     <li>国による干支の違い：<a href="https://en.wikipedia.org/wiki/Vietnamese_zodiac" target="_blank" rel="noopener">Vietnamese zodiac</a>・<a href="https://en.wikipedia.org/wiki/Cat_(zodiac)" target="_blank" rel="noopener">Cat (zodiac)</a>（卯＝Mão と mèo の音の類似。ただし公式な説明はないとされる）／<a href="https://www.afpbb.com/articles/-/3329721" target="_blank" rel="noopener">AFPBB「子どもの出産時期にまで影響する中国の干支」</a>（中国は旧暦・春節で区切る、亥は豚）／<a href="https://en.wikipedia.org/wiki/Tamu_Lhosar" target="_blank" rel="noopener">Tamu Lhosar</a>（グルンの12動物）／<a href="https://english.nepalnews.com/?p=192883" target="_blank" rel="noopener">Nepalnews</a>・<a href="https://ekantipur.com/news/2026/01/19/en/today-is-magh-shukla-pratipada-sonam-lhosar-being-celebrated-with-joy-49-17.html" target="_blank" rel="noopener">eKantipur 2026-01-19</a>（タマンのソナム・ロサル）／<a href="https://en.wikipedia.org/wiki/Burmese_zodiac" target="_blank" rel="noopener">Burmese zodiac</a>・<a href="https://www.bbt.org.sg/?p=2878" target="_blank" rel="noopener">bbt.org.sg</a>（ミャンマーの曜日の8つの動物）／<a href="https://en.wikipedia.org/wiki/Western_astrology" target="_blank" rel="noopener">Western astrology</a>（誕生日による星座）</li>
     <li>フィリピン：<a href="https://alpha.pna.gov.ph/articles/1061008" target="_blank" rel="noopener">PNA「Chinese New Year in PH, more than attracting luck」</a>（春節は特別休日、風水・中国の占いを読む）／<a href="https://mb.com.ph/2025/1/22/celebrating-chinese-new-year-as-a-filipino" target="_blank" rel="noopener">Manila Bulletin「Celebrating Chinese New Year as a Filipino」</a>（中国系でない人も風水に関心）／<a href="https://usa.inquirer.net/162935/10-filipino-traditions-to-bring-luck-and-prosperity-for-the-new-year" target="_blank" rel="noopener">Inquirer USA「10 Filipino traditions…」</a>（12の丸い果物・水玉もよう）</li>
@@ -2210,7 +2347,7 @@ function doPrint(kind, mode){
 function renderAll(){
   document.body.classList.toggle("multi", state.langs.length > 1);
   document.documentElement.lang = "ja";
-  renderTabs(); renderLearn(); renderWords(); renderParts(); renderWrite(); renderAddress(); renderQuiz(); renderPractice(); renderPost(); renderTeacher(); renderVoiceStatus();
+  renderTabs(); renderLearn(); renderWords(); renderParts(); renderWrite(); renderAddress(); renderMochu(); renderQuiz(); renderPractice(); renderPost(); renderTeacher(); renderVoiceStatus();
   showTab(state.tab);
 }
 function renderLangBtns(){
