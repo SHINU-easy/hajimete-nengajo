@@ -481,6 +481,7 @@ body.multi .pr-radio .tr[data-l]::before,body.multi .pr-ck .tr[data-l]::before,b
 .mc-care{border-left:4px solid var(--muted)}
 .mc-list{margin:6px 0;padding-left:1.3em}
 .mc-list li{margin:6px 0}
+.mc-list.plain{list-style:none;padding-left:0}
 .mc-model{margin-top:12px}
 .mc-model h4{margin:0 0 6px}
 .mc-tate{writing-mode:vertical-rl;font-family:var(--f-card);font-size:1.1rem;line-height:2.1;letter-spacing:.06em;border:1px solid var(--line);border-radius:8px;background:#fdfdfb;color:#222;padding:16px;height:31em;max-width:100%;overflow-x:auto;margin:8px 0}
@@ -2119,7 +2120,7 @@ function renderMochu(){
   $("#p-mochu").innerHTML = `<div class="lead"><h2>${L(X("{喪中|もちゅう}はがき（{年賀欠礼状|ねんがけつれいじょう}）の {書|か}き{方|かた}","How to write a mochū postcard (notice of mourning)","丧中明信片（年贺欠礼状）的写法","Cách viết thiệp mochū (thiệp báo tang)","मोचु पोस्टकार्ड (शोक सूचना) कसरी लेख्ने","မိုချူ ပို့စကတ် (ဝမ်းနည်းကာလ အသိပေးစာ) ရေးနည်း"))}</h2></div>
   <div class="card note-card mc-care"><p>${L(MC.care,{tag:"span"})}</p></div>
   <div class="grid cols">${MC.secs.map((s,i)=>`<article class="card"><h3><span class="num">${i+1}</span><span>${L(s.h)}</span></h3><p>${L(s.b,{tag:"span",say:true})}</p>${sayBtn(kana(s.b.ja),"きく")}</article>`).join("")}</div>
-  <div class="card mc-sec"><h3><span>${L(MC.partsH)}</span></h3><ol class="mc-list">${MC.parts.map(x=>`<li>${L(x,{tag:"span",say:true})}</li>`).join("")}</ol>
+  <div class="card mc-sec"><h3><span>${L(MC.partsH)}</span></h3><ul class="mc-list plain">${MC.parts.map(x=>`<li>${L(x,{tag:"span",say:true})}</li>`).join("")}</ul>
    <div class="mc-model"><h4>${rb("{日本郵便|にほんゆうびん}の {文例|ぶんれい}（{年賀欠礼|ねんがけつれい}）")}</h4>
    <div class="mc-tate"><p>喪中につき年末年始の御挨拶を御遠慮申し上げます</p><p>本年○月に 父○○○○が永眠いたしました</p><p>本年中に賜りました御厚情に対し心から深謝し</p><p>明年も変わらぬ御厚誼のほどお願い申し上げます</p><p class="mc-date">令和○○年○○月</p></div>
    <p class="src">出典：日本郵便「季節の挨拶の文例 お祝い 年賀欠礼」（句読点を省いて縦書きで表示）</p></div></div>
