@@ -352,6 +352,18 @@ body.multi .opt .tr[data-l]::before{display:none}
 .tdoc th,.tdoc td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .tdoc th{background:var(--surface-2);white-space:nowrap}
 .tbl{overflow-x:auto}
+.ad-chain{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:8px 0 12px}
+.ad-chain .ac{border:1px solid var(--line,#ccc);border-radius:8px;padding:6px 8px;background:#fff;min-width:64px;text-align:center}
+.ad-chain .ac b{display:block;font-family:var(--f-card);font-size:1.05rem}
+.ad-chain .ac small{display:block;font-size:.75rem;color:#555}
+.ad-chain .ar{align-self:center;color:#b33;font-weight:700}
+.atbl{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0 10px}
+.atbl th,.atbl td{border:1px solid #ccc;padding:6px 8px;vertical-align:middle;text-align:left}
+.atbl th{background:#f6f2ea;font-weight:600;width:34%}
+.atbl .tate{writing-mode:vertical-rl;font-family:var(--f-card);font-size:1.05rem;white-space:nowrap;display:inline-block;margin:0 4px;line-height:1.3;vertical-align:top}
+.atbl .yoko{font-family:var(--f-card);font-size:1.05rem}
+.atbl .lbl{display:block;font-size:.72rem;color:#666;white-space:nowrap}
+.atbl .tw{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px}
 .tdoc a{color:var(--pine)}
 blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--line);color:var(--muted);font-size:.88rem}
 
@@ -577,7 +589,7 @@ const SAMPLE_CARD = {partner:"teacher", gashi:"g1", thanks:"b1",
   news:[{id:"n3", fill:"ひらがなが読めること"},{id:"n1", fill:"漢字"}],
   free:"", memo:"", closing:"c1", date:"d1", name:SAMPLE_NAME, pic:"eto", dir:"tate", drawing:null, sample:true};
 const SAMPLE_ADDR = {toZip:"1234567", toAddr1:"東京都みどり区さくら町1-2-3", toAddr2:"みどり夜間中学校", toAddr3:"", toName:"山田 花子", keisho:"先生",
-  fromZip:"1234568", fromAddr1:"東京都みどり区もみじ町4-5-6", fromAddr2:"", fromName:SAMPLE_NAME, kanji:true, real:false, nenga:false, sample:true};
+  fromZip:"1234568", fromAddr1:"東京都みどり区もみじ町4-5-6", fromAddr2:"", fromName:SAMPLE_NAME, kanji:true, tstyle:"bar", real:false, nenga:false, sample:true};
 let state = {langs:["en"], yearOverride:null, furi:true, big:false, tab:"learn", card:clone(SAMPLE_CARD), addr:clone(SAMPLE_ADDR), quiz:{}};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 try{ const s = JSON.parse(localStorage.getItem(KEY) || "null"); if(s && s.card){ state = Object.assign(state, s); if(!Array.isArray(s.langs)) state.langs = (s.lang && s.lang!=="ja") ? [s.lang] : (s.lang==="ja" ? [] : ["en"]); delete state.lang; } }catch(e){}
@@ -1227,7 +1239,13 @@ const QUIZ = [
    e:X("1{月|がつ}1{日|ついたち}に とどくときは「{元旦|がんたん}」、それより あとは「{正月|しょうがつ}」と {書|か}きます。","Write 元旦 if it arrives on Jan 1; if later, write 正月.","1月1日送达写“元旦”，之后送达写“正月”。","Đến ngày 1/1 thì ghi “元旦”, đến sau thì ghi “正月”.","जनवरी १ मा पुग्ने भए “元旦”, त्यसपछि पुग्ने भए “正月” लेख्ने।","ဇန်နဝါရီ ၁ ရက် ရောက်လျှင် “元旦”၊ ထို့နောက် ရောက်လျှင် “正月” ဟု ရေးပါ။")},
   {q:X("1{月|がつ}10{日|とおか}に、{年賀状|ねんがじょう}の へんじを {出|だ}します。なにを {出|だ}しますか？","On Jan 10 you reply to a nengajō. What do you send?","1月10日回复年贺状，要寄什么？","Ngày 10/1 bạn trả lời thiệp năm mới. Bạn gửi gì?","जनवरी १० मा नेन्गाजोको जवाफ पठाउँदै हुनुहुन्छ। के पठाउने?","ဇန်နဝါရီ ၁၀ ရက်နေ့တွင် နင်ဂါဂျောကို ပြန်စာပို့မည်။ ဘာပို့မလဲ။"),
    o:[X("{年賀状|ねんがじょう}","Nengajō","年贺状","Nengajō","नेन्गाजो","နင်ဂါဂျော"),X("{寒中見舞|かんちゅうみま}い","Kanchū mimai (winter greeting)","寒中问候（寒中見舞い）","Kanchū mimai (thiệp hỏi thăm mùa lạnh)","कान्चु मिमाई (जाडोको शुभकामना)","ကန်ချူ မိမိုင် (ဆောင်းရာသီ နှုတ်ခွန်းဆက်)")], a:1,
-   e:X("1{月|がつ}8{日|ようか}からは {年賀状|ねんがじょう}では なく「{寒中見舞|かんちゅうみま}い」に なります。","From Jan 8, send a kanchū mimai instead of a nengajō.","从1月8日起，不再寄年贺状，而是寄“寒中问候”。","Từ ngày 8/1, không gửi nengajō mà gửi “kanchū mimai”.","जनवरी ८ देखि नेन्गाजोको सट्टा “कान्चू मिमाई” पठाइन्छ।","ဇန်နဝါရီ ၈ ရက်မှစ၍ နင်ဂါဂျောအစား “ကန်ချူး မိမိုင်း” ကို ပို့သည်။")}
+   e:X("1{月|がつ}8{日|ようか}からは {年賀状|ねんがじょう}では なく「{寒中見舞|かんちゅうみま}い」に なります。","From Jan 8, send a kanchū mimai instead of a nengajō.","从1月8日起，不再寄年贺状，而是寄“寒中问候”。","Từ ngày 8/1, không gửi nengajō mà gửi “kanchū mimai”.","जनवरी ८ देखि नेन्गाजोको सट्टा “कान्चू मिमाई” पठाइन्छ।","ဇန်နဝါရီ ၈ ရက်မှစ၍ နင်ဂါဂျောအစား “ကန်ချူး မိမိုင်း” ကို ပို့သည်။")},
+  {q:X("「さくら{町|ちょう}1-2-3」の「2」は どれですか？","In さくら町1-2-3, what does the 2 stand for?","“さくら町1-2-3”中的“2”是哪个？","Trong “さくら町1-2-3”, số “2” là gì?","“さくら町1-2-3” मा “2” के हो?","“さくら町1-2-3” တွင် “2” သည် ဘာလဲ။","“さくら町1-2-3”-এ “2” কী বোঝায়?"),
+   o:["{丁目|ちょうめ}","{番|ばん}","{号|ごう}"], a:1,
+   e:X("「1-2-3」は「1{丁目|ちょうめ}2{番|ばん}3{号|ごう}」を みじかく {書|か}いた ものです。","1-2-3 is the short form of 1丁目2番3号 (chōme 1, ban 2, gō 3).","“1-2-3”是“1丁目2番3号”的简写。","“1-2-3” là cách viết ngắn của 1丁目2番3号 (chōme 1, ban 2, gō 3).","“1-2-3” भनेको 1丁目2番3号 (चोउमे १, बान २, गोउ ३) को छोटो रूप हो।","“1-2-3” သည် 1丁目2番3号 (ချိုမဲ ၁၊ ဘန် ၂၊ ဂို ၃) ၏ အတိုရေးပုံ ဖြစ်သည်။","“1-2-3” হলো 1丁目2番3号 (চোমে ১, বান ২, গো ৩)-এর সংক্ষিপ্ত রূপ।")},
+  {q:X("たてがきの {住所|じゅうしょ}で、ただしい ものは どれですか？","Which is correct for an address written vertically?","竖写地址时，哪个是正确的？","Khi viết địa chỉ dọc, cách nào đúng?","ठाडो ठेगानामा कुन सही हो?","ဒေါင်လိုက် လိပ်စာတွင် ဘယ်ဟာ မှန်သလဲ။","উল্লম্ব ঠিকানায় কোনটি সঠিক?"),
+   o:["さくら{町|ちょう}1-2-3","さくら{町|ちょう}一ノ二ノ三","さくら{町|ちょう}一二三"], a:1,
+   e:X("たてがきでは すうじを {漢字|かんじ}に して、「ノ」「の」「ー」で くぎります。くぎらないと、べつの すうじに {見|み}えて しまいます。","In vertical writing, write the numbers in kanji and separate them with ノ, の or ー. Without separators they look like a different number.","竖写时把数字写成汉字，并用“ノ”“の”“ー”隔开。不隔开的话，看起来像别的数字。","Khi viết dọc, viết số bằng chữ Hán và ngăn cách bằng ノ, の hoặc ー. Nếu không ngăn cách, trông như một số khác.","ठाडो लेखाइमा अङ्क कान्जीमा लेखेर ノ, の वा ー ले छुट्याउनुहोस्। नछुट्याए अर्कै अङ्क जस्तो देखिन्छ।","ဒေါင်လိုက်ရေးလျှင် ဂဏန်းကို ခန်းဂျိဖြင့် ရေးပြီး ノ၊ の သို့မဟုတ် ー ဖြင့် ခြားပါ။ မခြားလျှင် အခြားဂဏန်းနှင့် တူသွားသည်။","উল্লম্ব লেখায় সংখ্যা কানজিতে লিখে ノ, の বা ー দিয়ে আলাদা করুন। আলাদা না করলে অন্য সংখ্যা মনে হয়।")}
 ];
 
 const W = {
@@ -1289,6 +1307,55 @@ const A = {
   ]
 };
 const KEISHO = [["様","さま"],["先生","せんせい"],["御中","おんちゅう"],["ちゃん","ちゃん"]];
+// 住所の書き方（丁目・番・号と、「の」「ノ」「-」による省略）2026-12-07。vi/ne/my/bn は試訳。
+const AD = {
+  h:X("{住所|じゅうしょ}の {書|か}き{方|かた}：{丁目|ちょうめ}・{番|ばん}・{号|ごう}","How to write an address: chōme, ban, gō","地址的写法：丁目・番・号","Cách viết địa chỉ: chōme, ban, gō","ठेगाना लेख्ने तरिका: चोउमे, बान, गोउ","လိပ်စာ ရေးပုံ: ချိုမဲ၊ ဘန်၊ ဂို","ঠিকানা লেখার নিয়ম: চোমে, বান, গো"),
+  intro:X("{日本|にほん}の {住所|じゅうしょ}は、{大|おお}きい ところから {小|ちい}さい ところの じゅんに {書|か}きます。","Japanese addresses go from the largest area to the smallest.","日本的地址从大的地方写到小的地方。","Địa chỉ Nhật Bản viết từ khu vực lớn đến khu vực nhỏ.","जापानी ठेगाना ठूलो क्षेत्रबाट सानोतिर लेखिन्छ।","ဂျပန်လိပ်စာကို ကြီးသောနေရာမှ သေးသောနေရာသို့ ရေးသည်။","জাপানি ঠিকানা বড় এলাকা থেকে ছোট এলাকার দিকে লেখা হয়।"),
+  chain:[
+    ["東京都", X("{都道府県|とどうふけん}","Prefecture","都道府县","Tỉnh / thành phố","प्रिफेक्चर","ခရိုင် (prefecture)","প্রিফেকচার")],
+    ["みどり区", X("{市区町村|しくちょうそん}","City / ward / town / village","市区町村","Thành phố / quận / thị trấn / làng","सहर / वडा / नगर / गाउँ","မြို့ / ရပ်ကွက် / မြို့နယ် / ရွာ","শহর / ওয়ার্ড / নগর / গ্রাম")],
+    ["さくら町", X("{町|ちょう}の なまえ","Neighbourhood","町名","Tên khu phố","टोलको नाम","ရပ်ကွက်အမည်","পাড়ার নাম")],
+    ["1丁目", X("{丁目|ちょうめ}","chōme (district)","丁目（街区的大区）","chōme (khu)","चोउमे (खण्ड)","ချိုမဲ (အပိုင်း)","চোমে (অংশ)")],
+    ["2番", X("{番|ばん}","ban (block)","番（街区号）","ban (số khối nhà)","बान (ब्लक नम्बर)","ဘန် (ဘလောက်နံပါတ်)","বান (ব্লক নম্বর)")],
+    ["3号", X("{号|ごう}","gō (building number)","号（住宅号）","gō (số nhà)","गोउ (घर नम्बर)","ဂို (အိမ်နံပါတ်)","গো (বাড়ি নম্বর)")],
+    ["みどり荘101", X("たてもの・{部屋|へや}","Building / room","建筑物・房间","Tòa nhà / phòng","भवन / कोठा","အဆောက်အဦ / အခန်း","ভবন / কক্ষ")]
+  ],
+  same:X("おなじ {住所|じゅうしょ}の いろいろな {書|か}き{方|かた}","Different ways to write the same address","同一个地址的不同写法","Nhiều cách viết cùng một địa chỉ","एउटै ठेगाना लेख्ने विभिन्न तरिका","လိပ်စာ တစ်ခုတည်းကို ရေးနိုင်သော နည်းများ","একই ঠিকানা লেখার বিভিন্ন উপায়"),
+  r1:X("ていねい（{丁目|ちょうめ}・{番|ばん}・{号|ごう}を {書|か}く）","Full form (write chōme, ban, gō)","完整写法（写出丁目・番・号）","Đầy đủ (viết chōme, ban, gō)","पूरा रूप (चोउमे, बान, गोउ लेख्ने)","အပြည့်အစုံ (ချိုမဲ၊ ဘန်၊ ဂို ရေး)","পূর্ণ রূপ (চোমে, বান, গো লেখা)"),
+  r2:X("「の」「ノ」で みじかく","Shortened with の or ノ","用“の”“ノ”简写","Rút gọn bằng の hoặc ノ","の वा ノ ले छोट्याउने","の သို့မဟုတ် ノ ဖြင့် အတိုချုံး","の বা ノ দিয়ে সংক্ষেপে"),
+  r3:X("「-」（ぼう）で みじかく","Shortened with a dash (-)","用“-”（横线）简写","Rút gọn bằng gạch (-)","ड्यास (-) ले छोट्याउने","မျဉ်းတို (-) ဖြင့် အတိုချုံး","ড্যাশ (-) দিয়ে সংক্ষেপে"),
+  tate:X("たてがき","Vertical","竖写","Viết dọc","ठाडो","ဒေါင်လိုက်","উল্লম্ব"),
+  yoko:X("よこがき","Horizontal","横写","Viết ngang","तेर्सो","အလျားလိုက်","আনুভূমিক"),
+  n1:X("どれも おなじ {住所|じゅうしょ}を あらわします。","All of these show the same address.","这些都表示同一个地址。","Tất cả đều chỉ cùng một địa chỉ.","यी सबैले एउटै ठेगाना जनाउँछन्।","အားလုံး လိပ်စာ တစ်ခုတည်းကို ပြသည်။","সবগুলোই একই ঠিকানা বোঝায়।"),
+  n2:X("たてがきでは すうじを {漢字|かんじ}に します。「-」は たての ぼう「ー」に します。","In vertical writing, numbers become kanji and “-” becomes a vertical bar “ー”.","竖写时数字改成汉字，“-”改成竖线“ー”。","Khi viết dọc, số đổi thành chữ Hán và “-” thành gạch dọc “ー”.","ठाडो लेखाइमा अङ्क कान्जी हुन्छ र “-” ठाडो रेखा “ー” हुन्छ।","ဒေါင်လိုက်ရေးလျှင် ဂဏန်းကို ခန်းဂျိ၊ “-” ကို ဒေါင်လိုက်မျဉ်း “ー” ဖြင့် ရေးသည်။","উল্লম্ব লেখায় সংখ্যা কানজি হয় এবং “-” হয় খাড়া দাগ “ー”।"),
+  n3:X("「ノ」（カタカナ）と「の」（ひらがな）は、どちらも つかわれます。","Both ノ (katakana) and の (hiragana) are used.","片假名“ノ”和平假名“の”都可以用。","Cả ノ (katakana) và の (hiragana) đều được dùng.","ノ (काताकाना) र の (हिरागाना) दुवै प्रयोग हुन्छन्।","ノ (ခါတာခါန) နှင့် の (ဟီရာဂါန) နှစ်မျိုးလုံး သုံးသည်။","ノ (কাতাকানা) ও の (হিরাগানা) দুটোই ব্যবহার হয়।"),
+  n4:X("「{丁目|ちょうめ}」が なく、「{番地|ばんち}」を つかう ところも あります。れい：{中町|なかまち}123{番地|ばんち}4 → {中町|なかまち}123-4","Some places have no chōme and use banchi instead. Example: 中町123番地4 → 中町123-4","有的地方没有“丁目”，而用“番地”。例：中町123番地4 → 中町123-4","Có nơi không có chōme mà dùng banchi. Ví dụ: 中町123番地4 → 中町123-4","कतै चोउमे हुँदैन, बान्चि प्रयोग हुन्छ। उदाहरण: 中町123番地4 → 中町123-4","အချို့နေရာတွင် ချိုမဲ မရှိဘဲ ဘန်ချိ ကို သုံးသည်။ ဥပမာ: 中町123番地4 → 中町123-4","কোথাও চোমে নেই, বানচি ব্যবহার হয়। যেমন: 中町123番地4 → 中町123-4"),
+  n5:X("1まいの はがきの {中|なか}では、{書|か}き{方|かた}を そろえましょう。","On one postcard, use the same style throughout.","同一张明信片上，写法要统一。","Trên một tấm bưu thiếp, hãy dùng cùng một kiểu viết.","एउटै पोस्टकार्डमा एउटै शैली प्रयोग गर्नुहोस्।","ပို့စကတ်တစ်ခုတည်းတွင် ရေးပုံ တစ်မျိုးတည်း သုံးပါ။","একটি পোস্টকার্ডে একই ধরনে লিখুন।"),
+  n6:X("{漢字|かんじ}の すうじは「二十三」とも「二三」とも {書|か}きます。","Kanji numbers can be written as 二十三 or 二三 (23).","汉字数字可以写成“二十三”，也可以写成“二三”。","Số bằng chữ Hán có thể viết 二十三 hoặc 二三 (23).","कान्जी अङ्क 二十三 वा 二三 (२३) दुवै लेख्न सकिन्छ।","ခန်းဂျိ ဂဏန်းကို 二十三 သို့မဟုတ် 二三 (၂၃) ဟု ရေးနိုင်သည်။","কানজি সংখ্যা 二十三 বা 二三 (২৩) দুভাবেই লেখা যায়।"),
+  style:X("たてがきの {住所|じゅうしょ}の {書|か}き{方|かた}（{右|みぎ}の みほんが かわります）","Vertical address style (changes the preview)","竖写地址的写法（右边的样例会改变）","Kiểu viết địa chỉ dọc (mẫu bên phải sẽ thay đổi)","ठाडो ठेगानाको शैली (दायाँको नमुना बदलिन्छ)","ဒေါင်လိုက် လိပ်စာ ရေးပုံ (ညာဘက် နမူနာ ပြောင်းမည်)","উল্লম্ব ঠিকানার ধরন (ডানের নমুনা বদলাবে)"),
+  styleNote:X("「すうじを {漢字|かんじ}に する」に ✓が ある ときに かわります。「{丁目|ちょうめ}・{番|ばん}・{号|ごう}」は、すうじが 3つ ならぶ {住所|じゅうしょ}（1-2-3 など）の ときだけ かわります。","Works when “Change numbers to kanji” is ticked. The chōme/ban/gō style applies only to addresses with three numbers (like 1-2-3).","勾选“把数字改成汉字”时才会改变。“丁目・番・号”只对有三个数字的地址（如1-2-3）有效。","Chỉ thay đổi khi đã đánh dấu “Đổi số thành chữ Hán”. Kiểu chōme/ban/gō chỉ áp dụng cho địa chỉ có ba số (như 1-2-3).","“अङ्कलाई कान्जीमा बदल्नुहोस्” मा ✓ हुँदा मात्र बदलिन्छ। चोउमे/बान/गोउ शैली तीन अङ्क भएको ठेगाना (जस्तै 1-2-3) मा मात्र लागू हुन्छ।","“ဂဏန်းကို ခန်းဂျိသို့ ပြောင်းရန်” ကို ✓ ခြစ်ထားမှ ပြောင်းသည်။ ချိုမဲ/ဘန်/ဂို ပုံစံသည် ဂဏန်း ၃ လုံးပါသော လိပ်စာ (1-2-3 ကဲ့သို့) အတွက်သာ။","“সংখ্যাকে কানজিতে বদলান”-এ ✓ থাকলে বদলায়। চোমে/বান/গো ধরন শুধু তিনটি সংখ্যার ঠিকানায় (যেমন 1-2-3) কাজ করে।")
+};
+const TSTYLES = [["bar","一ー二ー三"],["no","一の二の三"],["kno","一ノ二ノ三"],["full","一丁目二番三号"]];
+// たてがき用の住所：区切り方を変えてから数字を漢字にする
+function tateAddr(s, st){
+  const D = "[0-9０-９]+", H = "\\s*[-‐－−―ｰ]\\s*";
+  let t = s || "";
+  if(st === "full") t = t.replace(new RegExp(`(${D})${H}(${D})${H}(${D})`, "g"), "$1丁目$2番$3号");
+  else if(st === "no" || st === "kno") t = t.replace(new RegExp(`(${D})${H}(?=[0-9０-９])`, "g"), "$1" + (st === "no" ? "の" : "ノ"));
+  return numToKanji(t);
+}
+function addrLesson(){
+  const rowT = (a, b) => `<div class="tw"><span class="tate">${a}</span>${b?`<span class="tate">${b}</span>`:""}</div>`;
+  return `<div class="step"><h3>${L(AD.h)}</h3><p>${L(AD.intro)}</p>
+    <div class="ad-chain">${AD.chain.map(([j,o],i)=>`${i?'<span class="ar">→</span>':""}<div class="ac"><b>${esc(j)}</b><small>${rb(o.ja)}</small>${TR(o)}</div>`).join("")}</div>
+    <h3 style="font-size:1rem">${L(AD.same)}</h3>
+    <div class="tbl"><table class="atbl">
+      <tr><th>${L(AD.r1)}</th><td><span class="lbl">${rb(AD.tate.ja)}</span>${rowT("さくら町一丁目二番三号")}</td><td><span class="lbl">${rb(AD.yoko.ja)}</span><span class="yoko">さくら町1丁目2番3号</span></td></tr>
+      <tr><th>${L(AD.r2)}</th><td><span class="lbl">${rb(AD.tate.ja)}</span>${rowT("さくら町一の二の三","さくら町一ノ二ノ三")}</td><td><span class="lbl">${rb(AD.yoko.ja)}</span><span>${L(X("よこがきでは あまり つかいません","Rarely used in horizontal writing","横写时不太用","Ít dùng khi viết ngang","तेर्सो लेखाइमा कमै प्रयोग हुन्छ","အလျားလိုက်ရေးရာတွင် သိပ်မသုံးပါ","আনুভূমিক লেখায় কম ব্যবহৃত"))}</span></td></tr>
+      <tr><th>${L(AD.r3)}</th><td><span class="lbl">${rb(AD.tate.ja)}</span>${rowT("さくら町一ー二ー三")}</td><td><span class="lbl">${rb(AD.yoko.ja)}</span><span class="yoko">さくら町1-2-3</span></td></tr>
+    </table></div>
+    <ul class="plain">${[AD.n1,AD.n2,AD.n3,AD.n6,AD.n4,AD.n5].map(o=>`<li>${L(o)}</li>`).join("")}</ul></div>`;
+}
 
 /* ---------- original illustrations (SVG) ---------- */
 const PICS = {
@@ -1664,7 +1731,7 @@ function zipBoxes(zip, small){
   return [...d].map((ch,i)=>`<i style="left:${xs[i]}cqw">${ch.trim()?esc(ch):""}</i>`).join("") + `<b style="left:${xs[2]+w}cqw;width:${xs[3]-xs[2]-w}cqw"></b>`;
 }
 function addrHTML(mode){
-  const a = state.addr, K = a.kanji ? numToKanji : (s=>s);
+  const a = state.addr, K = a.kanji ? (t => tateAddr(t, a.tstyle || "bar")) : (s=>s);
   const name = (a.toName||"").trim(), name2 = (a.toName2||"").trim(), ke = a.keisho||"";
   // 連名：2人目は下の名前だけを入れ、1人目の名字の分だけ下げて名前の頭をそろえる
   const parts = name.split(/\s+/), sur = parts.length > 1 ? parts[0] : "";
@@ -1695,9 +1762,11 @@ function renderAddress(){
       <p class="hint" style="font-size:.85rem;margin:8px 0 0">${L(A.unknown,{say:true})}</p></div>
     <div class="step">
       <label class="check" for="optKanji"><input type="checkbox" id="optKanji" data-opt="kanji" ${a.kanji?"checked":""}><span>${L(A.kanji)}</span></label>
+      <div class="field" style="margin:6px 0 10px"><span>${L(AD.style)}</span><div class="choices">${TSTYLES.map(([k,v])=>radio("tstyle",k,(a.tstyle||"bar")===k,`<span style="font-family:var(--f-card);font-size:1.05rem">${v}</span>`)).join("")}</div><p class="hint" style="font-size:.8rem;margin:4px 0 0">${L(AD.styleNote)}</p></div>
       <label class="check" for="optNenga"><input type="checkbox" id="optNenga" data-opt="nenga" ${a.nenga?"checked":""}><span>${L(A.nenga)}</span></label>
       <label class="check" for="optReal"><input type="checkbox" id="optReal" data-opt="real" ${a.real?"checked":""}><span>${L(A.real)}</span></label>
     </div>
+    ${addrLesson()}
     <div class="step"><h3>${L(X("ポイント","Key points","要点","Điểm chính","मुख्य कुरा","အဓိကအချက်"))}</h3><ol class="tips">${A.tips.map((t,i)=>`<li><b>${i+1}</b><span>${L(t,{say:true})}</span></li>`).join("")}</ol>
       <p class="src">出典：中学生用テキストP4「様々なあて名の書き方」・P5（縦書きのポイント①〜⑥、「様」「先生」「御中」の使い方）／日本郵便『楽しい年賀状を作ろう！』令和9年版 中・高学年用④（連名「村上 和夫様／美知子様」の手本、「相手の名前を先に書くとバランスよく書けるよ」）</p></div>
   </div>
@@ -1708,7 +1777,7 @@ function renderAddress(){
 }
 function updateAddr(){ const p = $("#addrPreview"); if(p) p.innerHTML = addrHTML("preview"); const f = $("#addrExample"); if(f) f.hidden = !state.addr.sample; }
 $("#p-address").addEventListener("input", e => { const t = e.target; if(t.dataset.a){ state.addr[t.dataset.a] = t.value; state.addr.sample = false; save(); updateAddr(); } });
-$("#p-address").addEventListener("change", e => { const t = e.target; if(t.dataset.opt){ state.addr[t.dataset.opt] = t.checked; save(); updateAddr(); } else if(t.name==="keisho"){ state.addr.keisho = t.value; state.addr.sample=false; save(); updateAddr(); } });
+$("#p-address").addEventListener("change", e => { const t = e.target; if(t.dataset.opt){ state.addr[t.dataset.opt] = t.checked; save(); updateAddr(); } else if(t.name==="keisho"){ state.addr.keisho = t.value; state.addr.sample=false; save(); updateAddr(); } else if(t.name==="tstyle"){ state.addr.tstyle = t.value; save(); updateAddr(); } });
 $("#p-address").addEventListener("click", e => { if(e.target.closest("[data-aprint]")) doPrint("addr"); });
 
 /* ---------- quiz ---------- */
