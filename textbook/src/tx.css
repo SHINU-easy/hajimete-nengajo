@@ -1,0 +1,32 @@
+@page{size:A4}
+html,body{background:#fff!important}
+body.tx::before{display:none!important}
+body.tx{font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.chap{break-before:page}
+.chap .panel{display:block!important;padding:0!important;max-width:none!important}
+h2.ch{font-size:17pt;border-bottom:2.5pt solid #c8312a;padding-bottom:2mm;margin:0 0 4mm;display:flex;align-items:center;gap:3mm}
+h2.ch .no{display:inline-flex;width:10mm;height:10mm;border-radius:50%;background:#c8312a;color:#fff;align-items:center;justify-content:center;font-size:13pt}
+.q,.lead,.opt,li,tr,figure,.hagaki{break-inside:avoid}
+.card,.step,details{break-inside:auto}
+details{display:block}
+details>summary{list-style:none}
+.wline{border-bottom:.8pt solid #888;min-height:9mm;margin:1mm 0 3mm}
+textarea,input{display:none}
+.cover{height:265mm;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:14mm;box-sizing:border-box}
+.cover .seal{width:26mm;height:26mm;border-radius:4mm;background:#c8312a;color:#fff;font-size:15pt;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;letter-spacing:2mm;font-weight:700}
+.cover h1{font-size:30pt;margin:6mm 0 2mm;letter-spacing:2mm}
+.cover .sub{font-size:13pt;margin:0}
+.cover .lv{font-size:12pt;color:#444;margin:3mm 0 6mm}
+.cover .qr{display:flex;align-items:center;gap:5mm;margin:2mm 0 6mm}
+.cover .qr img{width:28mm;height:28mm}
+.cover .qr p{text-align:left;font-size:9.5pt;margin:0}
+.cover .toc{text-align:left;width:120mm;border:1pt solid #ccc;border-radius:3mm;padding:3mm 6mm}
+.cover .toc h2{font-size:13pt;margin:0 0 2mm}
+.cover .toc ol{list-style:none;margin:0;padding:0;font-size:11.5pt}
+.cover .toc li{margin:1.2mm 0}.cover .toc b{display:inline-block;width:8mm;color:#c8312a}
+.cover .note{font-size:9pt;color:#444;width:140mm;margin:6mm 0 2mm;text-align:left}
+.cover .cr{font-size:8.5pt;color:#666;margin-top:auto}
+.ans ol{padding-left:7mm}.ans li{margin:0 0 2mm;break-inside:avoid}
+.ans .trq{display:block;font-size:8.5pt;color:#444}
+.ans h3{font-size:12pt;margin:4mm 0 2mm}
+.papernote{font-size:9.5pt;background:#fff7e0;border:1pt solid #e0b000;border-radius:2mm;padding:1.5mm 3mm;margin:0 0 3mm}

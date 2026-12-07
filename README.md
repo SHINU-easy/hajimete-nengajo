@@ -9,15 +9,42 @@
 
 ## 主な内容
 
-- 知る・ことば・かたち（前文・主文・末文・後付け）・書く・あてな・クイズ・先生へ の7タブ
-- やさしい日本語（ふりがな付き）に、英語・中国語（簡体字）・ベトナム語・ネパール語・ミャンマー語の訳を複数選んで併記。ブラウザの音声合成で読み上げ（使える言語は端末によります）
+- 知る・ことば・かたち（前文・主文・末文・後付け）・書く・あてな（住所の書き方：丁目・番・号と省略）・喪中・クイズ・れんしゅう・郵便局・先生へ の10タブ
+- やさしい日本語（ふりがな付き）に、英語・中国語（簡体字）・ベトナム語・ネパール語・ミャンマー語・ベンガル語の訳を複数選んで併記。ブラウザの音声合成で読み上げ（使える言語は端末によります）
 - 「かんたん（3つの部分）」「ふつう（4つの部分）」の2つの書き方
 - はがきサイズ（100×148mm）で印刷：完成版・なぞりがき（中心線つき）・ふりがなつき・宛名面
 - 干支・和暦は日付から毎年自動で切り替え。郵便の日程・料金は年ごとに `index.html` 内の `CONFIG` へ登録（未登録の年は一般的な案内を表示）
 
+## ダウンロード（PDF・A4）
+
+アプリがなくても授業ができるように、印刷用の教材を公開しています。生徒の母語に合わせて版を選んでください。
+
+### 授業用テキスト（アプリの全タブの内容を紙にしたもの）
+
+- [日本語のみ](https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-textbook-ja.pdf)
+- [日本語＋英語](https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-textbook-en.pdf)
+- [日本語＋中国語](https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-textbook-zh.pdf)
+- [日本語＋ベトナム語](https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-textbook-vi.pdf)
+- [日本語＋ネパール語](https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-textbook-ne.pdf)
+- [日本語＋ミャンマー語](https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-textbook-my.pdf)
+- [日本語＋ベンガル語](https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-textbook-bn.pdf)
+
+### 印刷用ワークシート（12ページ・実寸のはがき見本つき）
+
+- [日本語のみ](https://shinu-easy.github.io/hajimete-nengajo/worksheets/nengajo-worksheet-ja.pdf)
+- [日本語＋英語](https://shinu-easy.github.io/hajimete-nengajo/worksheets/nengajo-worksheet-en.pdf)
+- [日本語＋中国語](https://shinu-easy.github.io/hajimete-nengajo/worksheets/nengajo-worksheet-zh.pdf)
+- [日本語＋ベトナム語](https://shinu-easy.github.io/hajimete-nengajo/worksheets/nengajo-worksheet-vi.pdf)
+- [日本語＋ネパール語](https://shinu-easy.github.io/hajimete-nengajo/worksheets/nengajo-worksheet-ne.pdf)
+- [日本語＋ミャンマー語](https://shinu-easy.github.io/hajimete-nengajo/worksheets/nengajo-worksheet-my.pdf)
+- [日本語＋ベンガル語](https://shinu-easy.github.io/hajimete-nengajo/worksheets/nengajo-worksheet-bn.pdf)
+- [解答例・先生用（学習指導要領との対応表・定期考査の出題例つき）](https://shinu-easy.github.io/hajimete-nengajo/worksheets/nengajo-worksheet-key-teacher.pdf)
+
+ワークシートの実寸ページは「実際のサイズ（100%）」で印刷してください。PDFの作り直し用スクリプトは `textbook/src`・`worksheets/src` にあります。
+
 ## ご注意
 
-- ベトナム語・ネパール語・ミャンマー語の訳は、母語話者による確認の前の試訳です。
+- ベトナム語・ネパール語・ミャンマー語・ベンガル語の訳は、母語話者による確認の前の試訳です。
 - 文字の表示にGoogleフォントを読み込みます。インターネットにつながらない場合は、端末のフォントで表示されます。
 - 内容は、日本郵便の教材『手紙の書き方体験授業』（2026年度）・『楽しい年賀状を作ろう！』（令和9年版）などを参考に作成しました。教材のイラストや文章はそのまま使っていません。出典はアプリの「先生へ」タブにあります。
 
