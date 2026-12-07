@@ -19,6 +19,10 @@
 
 アプリがなくても授業ができるように、印刷用の教材を公開しています。生徒の母語に合わせて版を選んでください。
 
+### 指導案（A4・1枚）
+
+- [指導案：2コマの流れ・準備物・テキストとワークシートの対応・評価・配慮](https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-lesson-plan.pdf)
+
 ### 授業用テキスト（アプリの全タブの内容を紙にしたもの）
 
 - [日本語のみ](https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-textbook-ja.pdf)

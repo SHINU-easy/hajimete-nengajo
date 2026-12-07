@@ -30,3 +30,16 @@ textarea,input{display:none}
 .ans .trq{display:block;font-size:8.5pt;color:#444}
 .ans h3{font-size:12pt;margin:4mm 0 2mm}
 .papernote{font-size:9.5pt;background:#fff7e0;border:1pt solid #e0b000;border-radius:2mm;padding:1.5mm 3mm;margin:0 0 3mm}
+/* 2026-12-07 ページ数を減らす調整 */
+html{font-size:13.5px!important}
+body.tx{line-height:1.55!important}
+.tx .card{padding:10px 12px!important}
+.tx .grid{gap:8px!important}
+.tx .hagaki{max-width:300px!important;margin:0 auto!important;box-shadow:none!important;border:1px solid #bbb}
+.tx #p-parts .hagaki{max-width:330px!important}
+.tx .lead{margin-bottom:6px!important}
+.tx .lead h2{margin:0 0 2px!important}
+.tx .opts{gap:6px!important}
+.tx .opt{padding:6px 10px!important}
+.tx .step{padding:10px 12px!important;margin-bottom:8px!important}
+.tx .src,.tx .srcs{font-size:.78rem!important}
