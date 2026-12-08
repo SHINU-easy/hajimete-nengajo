@@ -1,7 +1,7 @@
 // 授業用テキスト（アプリ「はじめての年賀状」準拠）を、アプリの各タブの内容からPDFにする
 // 使い方: node tx.js [ja|en|zh|vi|ne|my|bn]（省略で全部）  APP=アプリのindex.html
-const {chromium}=require('playwright');const fs=require('fs');const {execSync}=require('child_process');
-const APP=process.env.APP||'/home/claude/gh/hajimete-nengajo/index.html';
+const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const {execSync}=require('child_process');
+const APP=process.env.APP||path.resolve(__dirname,'../../index.html');
 const only=process.argv[2];
 const app=fs.readFileSync(APP,'utf8');
 const k=app.lastIndexOf('renderAll();\n})();');if(k<0)throw 'anchor';

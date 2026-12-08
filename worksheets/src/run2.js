@@ -1,8 +1,8 @@
 // 使い方: node run2.js [ja|en|zh|vi|ne|my|bn]   （省略で全部＋解答例）
-const {chromium}=require('playwright');const fs=require('fs');
+const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const css=fs.readFileSync(__dirname+'/ws2.css','utf8'), js=fs.readFileSync(__dirname+'/ws2.js','utf8');
 const only=process.argv[2];
-const APP=process.env.APP||'/home/claude/nengajo/hajimete-nengajo.html';
+const APP=process.env.APP||path.resolve(__dirname,'../../index.html');
 const app=fs.readFileSync(APP,'utf8');
 const k=app.lastIndexOf('renderAll();\n})();');if(k<0)throw 'anchor';
 fs.writeFileSync(__dirname+'/app-ws2.html',app.slice(0,k)+'renderAll();\n'+js+'\n})();'+app.slice(k+'renderAll();\n})();'.length));
