@@ -160,6 +160,7 @@ const S = {
 };
 
 const S2 = {
+  appQ:T("アプリで {音声|おんせい}を {聞|き}こう","Listen in the app","用应用听声音","Nghe âm thanh trong ứng dụng","एपमा आवाज सुन्नुहोस्","အက်ပ်တွင် အသံ နားထောင်ပါ","অ্যাপে শব্দ শুনুন"),
   adH0:T("","How to write addresses","地址的写法","Cách viết địa chỉ","ठेगाना लेख्ने तरिका","လိပ်စာ ရေးပုံ","ঠিকানা লেখার নিয়ম"),
   o5b:T("「1-2-3」は「1{丁目|ちょうめ}2{番|ばん}3{号|ごう}」を みじかく {書|か}いた もの。","“1-2-3” is the short form of 1丁目2番3号.","“1-2-3”是“1丁目2番3号”的简写。","“1-2-3” là cách viết ngắn của 1丁目2番3号.","“1-2-3” भनेको 1丁目2番3号 को छोटो रूप हो।","“1-2-3” သည် 1丁目2番3号 ၏ အတိုရေးပုံ ဖြစ်သည်။","“1-2-3” হলো 1丁目2番3号-এর সংক্ষিপ্ত রূপ।"),
   obo:T("おぼえよう（テストに でます）","Remember (this will be on the test)","要记住（考试会考）","Hãy nhớ (sẽ có trong bài kiểm tra)","सम्झनुहोस् (परीक्षामा आउँछ)","မှတ်ထားပါ (စာမေးပွဲတွင် ပါမည်)","মনে রাখুন (পরীক্ষায় আসবে)"),
@@ -308,7 +309,7 @@ const page1 = `<section class="page">${head(1, S.p1)}
  <div class="q"><span class="qn">3</span><div><p class="qt">${J(S.cq3)}</p>${opts(etoRot.map(e=>`${e.a}（${e.k}）`), 1)}</div></div>
  ${obo(S2.o1a, S2.o1b)}
  <h3 class="sub">${J(S.myc)}</h3><p class="note">${J(S.anyLang)}</p>
- <div class="mybox"></div>
+ <div class="mywrap"><div class="mybox"></div>${window.__WS_QR?`<div class="qrbox"><img src="data:image/png;base64,${window.__WS_QR}" alt=""><div class="qrt"><b>${rb(S2.appQ.ja)}</b>${tr(S2.appQ)}<small>shinu-easy.github.io/<br>hajimete-nengajo</small></div></div>`:""}</div>
 </section>`;
 
 const onCardBlock = `<div class="oncard"><div class="ocl"><h3 class="sub">${J(S.onCard)}</h3><ul class="pl2"><li>${J(S.n2a)}</li><li>${J(S.n2b)}</li></ul></div>

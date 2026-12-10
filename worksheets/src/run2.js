@@ -2,6 +2,7 @@
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const css=fs.readFileSync(__dirname+'/ws2.css','utf8'), js=fs.readFileSync(__dirname+'/ws2.js','utf8');
 const only=process.argv[2];
+const QR=require('child_process').execSync(`python3 -c "import qrcode,io,base64;img=qrcode.make('https://shinu-easy.github.io/hajimete-nengajo/',border=1,box_size=8);b=io.BytesIO();img.save(b,format='PNG');print(base64.b64encode(b.getvalue()).decode())"`).toString().trim();
 const APP=process.env.APP||path.resolve(__dirname,'../../index.html');
 const app=fs.readFileSync(APP,'utf8');
 const k=app.lastIndexOf('renderAll();\n})();');if(k<0)throw 'anchor';
@@ -12,7 +13,7 @@ for(const [lg,tag] of sets){ for(const key of [false,true]){
   if(only && only!==tag) continue; if(key && lg) continue;
   const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.clock.setFixedTime(new Date('2026-12-06T10:00:00+09:00'));
-  await p.addInitScript(([lg,key])=>{window.__WS_LANG=lg;window.__WS_KEY=key;try{localStorage.clear()}catch(e){}},[lg,key]);
+  await p.addInitScript(([lg,key,qr])=>{window.__WS_LANG=lg;window.__WS_KEY=key;window.__WS_QR=qr;try{localStorage.clear()}catch(e){}},[lg,key,QR]);
   await p.goto('file://'+__dirname+'/app-ws2.html');await p.waitForTimeout(300);
   const bodyHTML=await p.evaluate(()=>document.body.innerHTML), bodyCls=await p.evaluate(()=>document.body.className);
   await p.setContent(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>${css}</style></head><body class="${bodyCls}">${bodyHTML}</body></html>`);
