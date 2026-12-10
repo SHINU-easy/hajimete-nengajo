@@ -188,7 +188,7 @@ body.has-tr .ev td{height:8mm}
 .tg{flex:0 0 auto;font-size:7.5pt;border-radius:1mm;padding:.3mm 1.5mm;margin-top:.8mm;font-weight:normal;color:#fff}
 .tg.k{background:#2a6fdb}.tg.s{background:#1a7f37}
 .prs{display:grid;grid-template-columns:1fr 1fr;gap:1mm 6mm;padding-left:9mm}
-.pr{display:flex;flex-direction:column}.prl{font-size:9.5pt}
+.pr{display:flex;flex-direction:column}.pr.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:3mm}.pr.wide .prl{flex:0 1 auto}.pr.wide .opts{flex:0 0 auto}.prl{font-size:9.5pt}
 .pr .opts{margin:.5mm 0;gap:3mm}.pr .opt{font-size:11pt;padding:.5mm 3mm}
 .rw,.seq{padding-left:9mm}
 .rw p,.seq p{margin:0 0 1.5mm;font-size:12pt;display:flex;align-items:center}
@@ -305,10 +305,10 @@ body.lg-vi .facts li{font-size:10pt}
 .opts .apref{align-self:center;margin-left:auto}
 .tqh .tqt{flex:1}
 .tqh .apref{flex:0 0 auto;max-width:48mm;margin-top:.4mm}
-.card.mini{zoom:.52}
-.mini-w{width:52mm;height:77mm;flex-basis:52mm}
-body.has-tr .card.mini{zoom:.42}
-body.has-tr .mini-w{width:42mm;height:62.5mm;flex-basis:42mm}
+.card.mini{zoom:.50}
+.mini-w{width:50mm;height:74mm;flex-basis:50mm}
+body.has-tr .card.mini{zoom:.40}
+body.has-tr .mini-w{width:40mm;height:59.5mm;flex-basis:40mm}
 .ws-h .apref{max-width:95mm}
 body.lg-vi .tq{margin-bottom:.8mm}
 body.lg-vi .lines div{height:7mm}

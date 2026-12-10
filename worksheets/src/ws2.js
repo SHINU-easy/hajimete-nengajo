@@ -185,6 +185,7 @@ const S2 = {
   tq1b:T("{先生|せんせい}への あてな","Addressing a teacher","写给老师的收件人姓名","Tên người nhận là thầy cô","शिक्षकलाई ठेगाना","ဆရာထံ လိပ်စာ","শিক্ষকের নাম লেখা"),
   tq1c:T("「さくら{町|ちょう}1-2-3」の「2」","The “2” in さくら町1-2-3","“さくら町1-2-3”中的“2”","Số “2” trong さくら町1-2-3","さくら町1-2-3 मा “2”","さくら町1-2-3 ရှိ “2”","さくら町1-2-3-এর “2”"),
   tq1d:T("あいての なまえを {書|か}く {面|めん}","The side for their name","写对方名字的一面","Mặt viết tên người nhận","उनको नाम लेख्ने भाग","တစ်ဖက်လူ၏ အမည် ရေးသည့်ဘက်","প্রাপকের নাম লেখার দিক"),
+  tq1e:T("{郵便番号|ゆうびんばんごう}を ただしく {書|か}けば、{書|か}かなくても いい ところ","What you may leave out if the postcode is correct","邮编写对了就可以不写的部分","Phần có thể không viết nếu mã bưu chính đúng","हुलाक कोड सही भए नलेखे पनि हुने भाग","စာပို့သင်္ကေတ မှန်လျှင် မရေးလည်း ရသည့် အပိုင်း","পোস্টাল কোড সঠিক হলে যে অংশ না লিখলেও চলে"),
   tq2:T("ていねいな いいかたに なおそう。","Change these into the polite form.","改成礼貌的说法。","Đổi sang cách nói lịch sự.","शिष्ट रूपमा बदल्नुहोस्।","ယဉ်ကျေးသော ပြောပုံသို့ ပြောင်းပါ။","ভদ্র রূপে বদলান।"),
   tq3:T("{年賀状|ねんがじょう}の じゅんばんに なるように、（　）に 1〜5を {書|か}こう。","Write 1–5 in the brackets to show the order on a nengajō.","按年贺状的顺序在（　）里写1～5。","Viết 1–5 vào ngoặc theo thứ tự trên nengajō.","नेन्गाजोको क्रमअनुसार（　）मा १–५ लेख्नुहोस्।","နင်ဂါဂျော၏ အစီအစဉ်အတိုင်း（　）တွင် ၁–၅ ရေးပါ။","নেনগাজোর ক্রম অনুযায়ী（　）-এ ১–৫ লিখুন।"),
   tq4:T("{先生|せんせい}に {出|だ}す {年賀状|ねんがじょう}です。なおした ほうが いい ところが 3つ あります。どう なおしますか。","This nengajō is for a teacher. There are 3 things to fix. How would you fix them?","这是寄给老师的年贺状。有3处需要修改。怎么改？","Đây là nengajō gửi thầy cô. Có 3 chỗ cần sửa. Bạn sửa thế nào?","यो शिक्षकलाई पठाउने नेन्गाजो हो। सच्याउनुपर्ने ३ ठाउँ छन्। कसरी सच्याउने?","ဆရာထံ ပို့မည့် နင်ဂါဂျောဖြစ်သည်။ ပြင်သင့်သည့်နေရာ ၃ ခု ရှိသည်။ ဘယ်လို ပြင်မလဲ။","এটি শিক্ষককে পাঠানোর নেনগাজো। ঠিক করার মতো ৩টি জায়গা আছে। কীভাবে ঠিক করবেন?"),
@@ -422,7 +423,7 @@ const page10 = `<section class="page">${head(11, S.p10, ap(["write","address"]))
 /* ---------- ⑪ たしかめ問題 ---------- */
 const tagK = `<span class="tg k">${rb(S2.tag1.ja)}</span>`, tagS = `<span class="tg s">${rb(S2.tag2.ja)}</span>`;
 const tq = (n, tag, o, body, ref) => `<div class="tq"><div class="tqh"><span class="qn">${n}</span>${tag}<div class="tqt">${J(o)}</div></div>${body}</div>`;
-const pair = (lab, a, b, ok) => `<div class="pr"><span class="prl">${J(lab)}</span>${opts(Array.isArray(a)?a:[a,b], Array.isArray(a)?b:ok)}</div>`;
+const pair = (lab, a, b, ok, cls) => `<div class="pr${cls?" "+cls:""}"><span class="prl">${J(lab)}</span>${opts(Array.isArray(a)?a:[a,b], Array.isArray(a)?b:ok)}</div>`;
 function errCard(){
   const B = BACK; let h = `<div class="card back mini">`;
   h += vc("あけまして", B.c1) + vc("おめでとうございます。", B.c2);
@@ -432,7 +433,7 @@ function errCard(){
 }
 const SEQ = [["ことしも よろしく おねがいします。",3],["あけまして おめでとうございます",1],[SN,5],["いつも ありがとうございます。",2],[DATE_PLAIN,4]];
 const page11 = `<section class="page">${head(12, S2.p11, `<span class="apref"><b>${rb(AP.ja)}▶</b>1 ${rb(TABN.words.ja)}・${rb(TABN.address.ja)}　2 ${rb(TABN.words.ja)}・${rb(TABN.quiz.ja)}　3 ${rb(TABN.parts.ja)}　4 ${rb(TABN.words.ja)}・${rb(TABN.parts.ja)}・${rb(TABN.write.ja)}　5 ${rb(TABN.write.ja)}</span>`)}
- ${tq(1, tagK, S2.tq1, `<div class="prs">${pair(S2.tq1a,"あけましておめでとうございます。","あけましておめでとうございます",1)}${pair(S2.tq1b,"{山田|やまだ}{花子|はなこ}　{先生様|せんせいさま}","{山田|やまだ}{花子|はなこ}　{先生|せんせい}",1)}${pair(S2.tq1c,["{丁目|ちょうめ}","{番|ばん}","{号|ごう}"],1)}${pair(S2.tq1d,"うら","おもて",1)}</div>`, ap(["words","address"]))}
+ ${tq(1, tagK, S2.tq1, `<div class="prs">${pair(S2.tq1a,"あけましておめでとうございます。","あけましておめでとうございます",1,"wide")}${pair(S2.tq1b,"{山田|やまだ}{花子|はなこ}　{先生様|せんせいさま}","{山田|やまだ}{花子|はなこ}　{先生|せんせい}",1)}${pair(S2.tq1c,["{丁目|ちょうめ}","{番|ばん}","{号|ごう}"],1)}${pair(S2.tq1d,"うら","おもて",1)}${pair(S2.tq1e,"{都道府県|とどうふけん}・{市区町村|しくちょうそん}","{丁目|ちょうめ}・{番|ばん}・{号|ごう}",0)}</div>`, ap(["words","address"]))}
  ${tq(2, tagK, S2.tq2, `<div class="rw"><p>いつも ありがとう。　→　<span class="hb l">${ans("いつも ありがとうございます。")}</span></p><p>ことしも よろしくね。　→　<span class="hb l">${ans("ことしも よろしく おねがいします。")}</span></p></div>`, ap(["words","quiz"]))}
  ${tq(3, tagS, S2.tq3, `<div class="seq">${SEQ.map(([t,n])=>`<p>（<span class="sq">${ans(n)}</span>）${esc(t)}</p>`).join("")}</div>`, ap(["parts"]))}
  ${tq(4, tagS, S2.tq4, `<div class="t4"><div class="mini-w">${errCard()}</div><div class="t4a">${[1,2,3].map(i=>`<p>${i}．<span class="hb m">${ans(["「おめでとうございます」の あとの「。」を とる","「よろしくね。」→「よろしく おねがいします。」（先生には ていねいに）","なまえは ひづけの {下|した}、{行|ぎょう}の いちばん {下|した}に {書|か}く"].map(rb)[i-1])}</span></p>`).join("")}</div></div>`, ap(["words","parts","write"]))}
@@ -447,7 +448,7 @@ const teacherPage = `<section class="page tp">
  <tr><td>②③</td><td>なぞり書き・ます目での書写</td><td>知・技</td><td>中1〔知識及び技能〕(3)エ(ア)　字形・文字の大きさ・配列</td><td>縦書きの順序、「。」の位置、賀詞に句点を付けない（⑪-1）</td></tr>
  <tr><td>③</td><td>ていねいな言い方</td><td>知・技</td><td>中2〔知識及び技能〕(1)カ　敬語の働き</td><td>普通の言い方→ていねいな言い方の書き換え（⑪-2）</td></tr>
  <tr><td>④</td><td>相手を選び、伝えたいことを決めて文を選ぶ</td><td>思・判・表</td><td>中1 B書くこと(1)ア／中2 B書くこと(2)イ</td><td>相手に合う表現の選択と理由／がんばりたいことを伝える1文（⑪-5）</td></tr>
- <tr><td>⑤</td><td>あて名の準備・敬称・住所の表記（丁目・番・号、の・ノ・ー）</td><td>知・技</td><td>中2(1)カ（敬称の使い分け。関連）／中1(3)エ(ア)（配列）</td><td>「先生様」の誤り、住所の表記（1-2-3の「2」は「番」、丁目・番・号／の・ノ・ーの言い換え）（⑪-1）</td></tr>
+ <tr><td>⑤</td><td>あて名の準備・敬称・住所の表記（丁目・番・号、の・ノ・ー）</td><td>知・技</td><td>中2(1)カ（敬称の使い分け。関連）／中1(3)エ(ア)（配列）</td><td>「先生様」の誤り、住所の表記（1-2-3の「2」は「番」、丁目・番・号／の・ノ・ーの言い換え、郵便番号を正しく書けば省略できる部分＝都道府県・市区町村）（⑪-1）</td></tr>
  <tr><td>⑥〜⑨</td><td>実寸見本と型による下書き</td><td>知・技／思・判・表</td><td>中1(3)エ(ア)／中2 B書くこと(2)イ</td><td>構成の順序（⑪-3）、誤りを見つけて直す（⑪-4）</td></tr>
  <tr><td>⑩</td><td>清書・投函前の点検・振り返り</td><td>思・判・表</td><td>中2 B書くこと(2)イ</td><td>実作品をルーブリックで評価（下記）</td></tr></table>
  <h3 class="sub">引用（告示本文）</h3>
