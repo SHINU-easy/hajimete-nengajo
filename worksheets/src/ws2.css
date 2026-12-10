@@ -293,3 +293,6 @@ body.has-tr .qrbox img{width:15mm;height:15mm;flex-basis:15mm}
 body.has-tr .mywrap .mybox{height:16mm}
 body.has-tr .p1top{gap:4mm}
 body.lg-vi .facts li{font-size:10pt}
+/* 2026-12-10 住所2行の補助線・日付と名前の行の区切り */
+.guide.box.two i{position:absolute;left:50%;bottom:0;border-left:.5pt dotted #bbb}
+.guide.sep{border:0;border-top:.5pt dotted #ccc;height:0}

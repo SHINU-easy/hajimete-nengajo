@@ -114,7 +114,7 @@ const S = {
   a2:T("なか：④で えらんだ ことば","Middle: the sentences you chose in ④","中间：在④选的句子","Giữa: câu bạn đã chọn ở ④","बीच: ④ मा छानेका वाक्य","အလယ်: ④ တွင် ရွေးထားသော စာကြောင်း","মাঝ: ④-এ বেছে নেওয়া বাক্য"),
   a3:T("おわり：ことしも よろしく…","Closing: ことしも よろしく…","结尾：ことしも よろしく…","Kết: ことしも よろしく…","अन्त्य: ことしも よろしく…","အဆုံး: ことしも よろしく…","শেষ: ことしも よろしく…"),
   a4:T("ひづけ：すこし {下|した}から {書|か}く","Date: start a little lower","日期：从稍低的位置开始写","Ngày tháng: bắt đầu thấp hơn một chút","मिति: अलि तलबाट सुरु गर्ने","ရက်စွဲ: နည်းနည်း အောက်မှ စရေး","তারিখ: একটু নিচ থেকে শুরু"),
-  a5:T("なまえ：いちばん ひだり。{下|した}に そろえる","Name: leftmost, lined up at the bottom","名字：最左边，向下对齐","Tên: ngoài cùng bên trái, căn dưới","नाम: सबैभन्दा बायाँ, तल मिलाएर","အမည်: ဘယ်ဘက်အစွန်ဆုံး၊ အောက်ခြေညှိ","নাম: একদম বাঁয়ে, নিচে মিলিয়ে"),
+  a5:T("なまえ：ひづけと おなじ {行|ぎょう}の いちばん {下|した}","Name: at the bottom of the same line as the date","名字：和日期在同一行，写在最下面","Tên: ở cuối, cùng dòng với ngày tháng","नाम: मितिकै लहरमा, सबैभन्दा तल","အမည်: ရက်စွဲနှင့် တစ်ကြောင်းတည်း၊ အောက်ဆုံးတွင်","নাম: তারিখের একই লাইনে, একদম নিচে"),
   a6:T(`え：あいている ところに {描|か}いても いい（${E.a} など）`,`Picture: you may draw in the empty space (e.g. a ${E.en.toLowerCase()})`,`画：可以画在空着的地方（如${E.zh}）`,`Tranh: có thể vẽ vào chỗ trống (ví dụ con ${E.vJ})`,`चित्र: खाली ठाउँमा कोर्न सकिन्छ (जस्तै ${E.ne})`,`ပုံ: နေရာလွတ်တွင် ဆွဲနိုင်သည် (ဥပမာ ${E.my})`,`ছবি: ফাঁকা জায়গায় আঁকতে পারেন (যেমন ${E.bn})`),
   m1:T("うえと したは 1cm ぐらい あける。","Leave about 1 cm at the top and bottom.","上下各留约1厘米。","Chừa khoảng 1 cm ở trên và dưới.","माथि र तल करिब १ सेमी खाली छोड्ने।","အပေါ်နှင့် အောက်တွင် ၁ စင်တီမီတာခန့် ချန်ပါ။","ওপরে ও নিচে প্রায় ১ সেমি ফাঁকা রাখুন।"),
   m2:T("あおい ちいさい もじ（よみかた）は {書|か}きません。","Don't copy the small blue letters (readings).","蓝色小字（读音）不用写。","Không chép chữ nhỏ màu xanh (cách đọc).","नीलो साना अक्षर (उच्चारण) नसार्नुहोस्।","အပြာရောင် စာလုံးသေး (အသံထွက်) ကို မကူးပါနှင့်။","নীল ছোট অক্ষর (উচ্চারণ) নকল করবেন না।"),
@@ -160,6 +160,7 @@ const S = {
 };
 
 const S2 = {
+  two:T("じゅうしょが ながい ときは 2{行|ぎょう}に わけます（{点線|てんせん}が 2{行|ぎょう}めの めやす）。2{行|ぎょう}めは すこし {下|した}から {書|か}きます。","If the address is long, split it into 2 lines (the dotted line shows where the 2nd line goes). Start the 2nd line a little lower.","地址长的话分成两行（虚线是第二行的位置）。第二行从稍低的位置开始写。","Nếu địa chỉ dài, chia làm 2 dòng (đường chấm là chỗ của dòng thứ 2). Dòng thứ 2 bắt đầu thấp hơn một chút.","ठेगाना लामो भए २ लहरमा बाँड्नुहोस् (थोप्ला रेखा दोस्रो लहरको ठाउँ हो)। दोस्रो लहर अलि तलबाट सुरु गर्नुहोस्।","လိပ်စာ ရှည်လျှင် ၂ ကြောင်း ခွဲပါ (အစက်မျဉ်းသည် ဒုတိယကြောင်း နေရာ)။ ဒုတိယကြောင်းကို နည်းနည်း အောက်မှ စပါ။","ঠিকানা লম্বা হলে ২ লাইনে ভাগ করুন (ডট দাগটি দ্বিতীয় লাইনের জায়গা)। দ্বিতীয় লাইন একটু নিচ থেকে শুরু করুন।"),
   appQ:T("アプリで {音声|おんせい}を {聞|き}こう","Listen in the app","用应用听声音","Nghe âm thanh trong ứng dụng","एपमा आवाज सुन्नुहोस्","အက်ပ်တွင် အသံ နားထောင်ပါ","অ্যাপে শব্দ শুনুন"),
   adH0:T("","How to write addresses","地址的写法","Cách viết địa chỉ","ठेगाना लेख्ने तरिका","လိပ်စာ ရေးပုံ","ঠিকানা লেখার নিয়ম"),
   o5b:T("「1-2-3」は「1{丁目|ちょうめ}2{番|ばん}3{号|ごう}」を みじかく {書|か}いた もの。","“1-2-3” is the short form of 1丁目2番3号.","“1-2-3”是“1丁目2番3号”的简写。","“1-2-3” là cách viết ngắn của 1丁目2番3号.","“1-2-3” भनेको 1丁目2番3号 को छोटो रूप हो।","“1-2-3” သည် 1丁目2番3号 ၏ အတိုရေးပုံ ဖြစ်သည်။","“1-2-3” হলো 1丁目2番3号-এর সংক্ষিপ্ত রূপ।"),
@@ -239,8 +240,8 @@ const addrParts = a => [tateNum(a.toAddr1||""), a.toAddr2||""];
 const BACK = { // うらの 列の 位置（みほんと 型で 共通）
   c1:{r:8, w:14.5, t:13, s:12.2}, c2:{r:22.5, w:14.5, t:13, s:12.2},
   c3:{r:41, w:9.5, t:17, s:6.9}, c4:{r:50.5, w:9.5, t:17, s:6.9}, c5:{r:60, w:9.5, t:17, s:6.9},
-  c6:{r:73, w:9, t:62, s:6}, c7:{r:82, w:11, b:12, s:7.6},
-  pic:{l:7, t:12, w:24, h:42}
+  c6:{r:81, w:11, t:40, s:6}, c7:{r:81, w:11, b:12, s:7.6},
+  pic:{l:7, t:9, w:24, h:27}
 };
 function cardBack(model){
   const B = BACK; let h = `<div class="card back">`;
@@ -249,11 +250,12 @@ function cardBack(model){
     h += vc("いつもありがとうございます。", B.c3) + vc(`ことしがんばりたいことは${MODEL_WORD}です。`, B.c4) + vc(X1.ja, B.c5);
     h += vc(rb(EASY.date), Object.assign({cls:"date"}, B.c6)) + vc(rb(SNR), Object.assign({cls:"nm"}, B.c7));
     h += `<div class="pic" style="left:${B.pic.l}mm;top:${B.pic.t}mm;width:${B.pic.w}mm;height:${B.pic.h}mm">${sheep()}</div>`;
-    h += badge("①", 100-B.c2.r-B.c2.w+6, 4.5) + badge("②", 100-B.c4.r-4, 8.5) + badge("③", 100-B.c5.r-B.c5.w+2.2, 8.5) + badge("④", 100-B.c6.r-B.c6.w+2, 55) + badge("⑤", 100-B.c7.r-B.c7.w+2.5, 99) + badge("⑥", 1.2, 4.5);
+    h += badge("①", 100-B.c2.r-B.c2.w+6, 4.5) + badge("②", 100-B.c4.r-4, 8.5) + badge("③", 100-B.c5.r-B.c5.w+2.2, 8.5) + badge("④", 100-B.c6.r-B.c6.w-4.5, 40) + badge("⑤", 100-B.c7.r-B.c7.w-4.5, 104) + badge("⑥", 1.2, 4.5);
   }else{
     // 型：列の めやす（うすい線）と 番号
     const cols = [["c1","①"],["c2",""],["c3","②"],["c4",""],["c5","③"],["c6","④"],["c7","⑤"]];
-    cols.forEach(([k, n]) => { const c = B[k]; h += `<div class="guide" style="right:${c.r}mm;width:${c.w}mm;top:${k==="c6"?c.t:11}mm;bottom:${k==="c7"?10:12}mm"></div>`; if(n) h += `<span class="gn" style="right:${c.r + (k==="c1"? c.w : 0) + (k==="c1"?-3:c.w/2-2)}mm;top:4.6mm">${n}</span>`; });
+    cols.filter(([k])=>k!=="c6"&&k!=="c7").forEach(([k, n]) => { const c = B[k]; h += `<div class="guide" style="right:${c.r}mm;width:${c.w}mm;top:11mm;bottom:12mm"></div>`; if(n) h += `<span class="gn" style="right:${c.r + (k==="c1"? c.w : 0) + (k==="c1"?-3:c.w/2-2)}mm;top:4.6mm">${n}</span>`; });
+    { const c = B.c6; h += `<div class="guide" style="right:${c.r}mm;width:${c.w}mm;top:${c.t}mm;bottom:10mm"></div><div class="guide sep" style="right:${c.r}mm;width:${c.w}mm;top:${c.t+54}mm"></div><span class="gn" style="right:${c.r+c.w/2-2}mm;top:${c.t-5}mm">④</span><span class="gn" style="right:${c.r+c.w+0.5}mm;bottom:28mm">⑤</span>`; }
     h += `<div class="pic g" style="left:${B.pic.l}mm;top:${B.pic.t}mm;width:${B.pic.w}mm;height:${B.pic.h}mm"><span>⑥ ${rb(S.picL.ja)}</span></div>`;
   }
   return h + `</div>`;
@@ -270,9 +272,9 @@ function cardFront(model){
     h += `<div class="nenga" style="left:10.5mm;top:34.5mm">${"年賀"}</div>`;
     h += badge("①", 52, 4.5) + badge("②", 89.5, 20) + badge("③", 44, 19.5) + badge("④", 30, 59) + badge("⑤", 17.5, 95) + badge("⑥", 20, 133) + badge("⑦", 4, 34);
   }else{
-    h += `<div class="guide box" style="right:8.5mm;width:17.5mm;top:24mm;bottom:22mm"><span>②</span></div>`;
+    h += `<div class="guide box two" style="right:8.5mm;width:17.5mm;top:24mm;bottom:22mm"><span>②</span><i style="top:13mm"></i></div>`;
     h += `<div class="guide box" style="right:41.5mm;width:17mm;top:24mm;bottom:16mm"><span>③</span></div>`;
-    h += `<div class="guide box" style="right:69mm;width:8mm;top:62mm;bottom:12mm"><span>④</span></div>`;
+    h += `<div class="guide box two" style="right:64mm;width:13mm;top:62mm;bottom:12mm"><span>④</span><i style="top:9mm"></i></div>`;
     h += `<div class="guide box" style="right:77mm;width:10mm;top:86mm;bottom:12mm"><span>⑤</span></div>`;
     h += `<div class="nenga g" style="left:10.5mm;top:34.5mm">⑦</div>`;
     h += `<span class="gn" style="right:20mm;top:4.5mm">①</span><span class="gn" style="right:63mm;top:131.5mm">⑥</span>`;
@@ -398,7 +400,7 @@ const page8 = `<section class="page fix">${head(9, S.p8)}
  ${kot(S2.k4,S2.k1)}${ruler()}
 </section>`;
 const page9 = `<section class="page fix">${head(10, S.p9)}<p class="lead">${J(S.lead9)}</p>
- <div class="cw">${cardFront(false)}<div class="side"><h4 class="oh">${J(S.order)}</h4>${annot([["①",S.b1],["②",S.b2],["③",S.b3],["④",S.b4],["⑤",S.b5],["⑥",S.b6]])}</div></div>${ruler()}
+ <div class="cw">${cardFront(false)}<div class="side"><h4 class="oh">${J(S.order)}</h4>${annot([["①",S.b1],["②",S.b2],["③",S.b3],["④",S.b4],["⑤",S.b5],["⑥",S.b6]])}<ul class="pl2"><li>${J(S2.two)}</li></ul></div></div>${ruler()}
 </section>`;
 const page10 = `<section class="page">${head(11, S.p10)}
  <ol class="steps">${[S.s1,S.s2,S.s3,S.s4].map(o=>`<li>${J(o)}</li>`).join("")}</ol>
@@ -420,7 +422,7 @@ function errCard(){
   const B = BACK; let h = `<div class="card back mini">`;
   h += vc("あけまして", B.c1) + vc("おめでとうございます。", B.c2);
   h += vc("いつもありがとうございます。", B.c3) + vc(`ことしがんばりたいことは${MODEL_WORD}です。`, B.c4) + vc("ことしもよろしくね。", B.c5);
-  h += vc(DATE_PLAIN, B.c6) + vc(SN, {r:82, w:11, t:14, s:7.6});
+  h += vc(SN, {r:81, w:11, t:14, s:7.6}) + vc(DATE_PLAIN, {r:81, w:11, t:52, s:6});
   return h + `</div>`;
 }
 const SEQ = [["ことしも よろしく おねがいします。",3],["あけまして おめでとうございます",1],[SN,5],["いつも ありがとうございます。",2],[DATE_PLAIN,4]];
@@ -428,7 +430,7 @@ const page11 = `<section class="page">${head(12, S2.p11)}
  ${tq(1, tagK, S2.tq1, `<div class="prs">${pair(S2.tq1a,"あけましておめでとうございます。","あけましておめでとうございます",1)}${pair(S2.tq1b,"{山田|やまだ}{花子|はなこ}　{先生様|せんせいさま}","{山田|やまだ}{花子|はなこ}　{先生|せんせい}",1)}${pair(S2.tq1c,["{丁目|ちょうめ}","{番|ばん}","{号|ごう}"],1)}${pair(S2.tq1d,"うら","おもて",1)}</div>`)}
  ${tq(2, tagK, S2.tq2, `<div class="rw"><p>いつも ありがとう。　→　<span class="hb l">${ans("いつも ありがとうございます。")}</span></p><p>ことしも よろしくね。　→　<span class="hb l">${ans("ことしも よろしく おねがいします。")}</span></p></div>`)}
  ${tq(3, tagS, S2.tq3, `<div class="seq">${SEQ.map(([t,n])=>`<p>（<span class="sq">${ans(n)}</span>）${esc(t)}</p>`).join("")}</div>`)}
- ${tq(4, tagS, S2.tq4, `<div class="t4"><div class="mini-w">${errCard()}</div><div class="t4a">${[1,2,3].map(i=>`<p>${i}．<span class="hb m">${ans(["「おめでとうございます」の あとの「。」を とる","「よろしくね。」→「よろしく おねがいします。」（先生には ていねいに）","なまえを いちばん ひだりの {下|した}の ほうに {書|か}く"].map(rb)[i-1])}</span></p>`).join("")}</div></div>`)}
+ ${tq(4, tagS, S2.tq4, `<div class="t4"><div class="mini-w">${errCard()}</div><div class="t4a">${[1,2,3].map(i=>`<p>${i}．<span class="hb m">${ans(["「おめでとうございます」の あとの「。」を とる","「よろしくね。」→「よろしく おねがいします。」（先生には ていねいに）","なまえは ひづけの {下|した}、{行|ぎょう}の いちばん {下|した}に {書|か}く"].map(rb)[i-1])}</span></p>`).join("")}</div></div>`)}
  ${tq(5, tagS, S2.tq5, `<p class="note">（れい）ことしは ＿＿＿＿を がんばります。</p><div class="lines">${KEY?`<div><span class="ans">（れい）ことしは かんじを がんばります。※「です・ます」で、がんばりたい ことが 1つ はっきり {書|か}けて いれば よい。</span></div><div></div>`.replace("{書|か}","書"):"<div></div><div></div>"}</div>`)}
 </section>`;
 
