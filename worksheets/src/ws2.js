@@ -375,7 +375,9 @@ const page5 = `<section class="page">${head(5, P5A, ap(["address"],"あいて／
 </section>`;
 const page5b = `<section class="page">${head(6, P5B, ap(["address"],"{住所|じゅうしょ}の {書|か}き{方|かた}：{丁目|ちょうめ}・{番|ばん}・{号|ごう}"))}
  <p class="lead">${J(AD.intro)}</p>
- <div class="chain">${AD.chain.map(([j,o],i)=>`${i?'<span class="car">→</span>':""}<div class="cbx"><b>${esc(j)}</b><small>${rb(o.ja)}</small>${LG&&o[LG]?`<em lang="${LG}">${esc(o[LG])}</em>`:""}</div>`).join("")}</div>
+ <div class="chain">${AD.chain.map(([j,o],i)=>`${i?'<span class="car">→</span>':""}<div class="cbx ${i<3?"zz":"mm"}"><b>${esc(j)}</b><small>${rb(o.ja)}</small>${LG&&o[LG]?`<em lang="${LG}">${esc(o[LG])}</em>`:""}</div>`).join("")}</div>
+ <div class="zrng"><span class="zz">${J(AD.zA)}</span><span class="mm">${J(AD.zB)}</span></div>
+ <ul class="pl2 zl">${[AD.z1,AD.z2,AD.z3].map(o=>`<li>${J(o)}</li>`).join("")}</ul>
  <h3 class="sub">${J(AD.same)}</h3><p class="note">${J(S.kansu)}</p>
  <div class="kanw">${kanTbl}<div class="adsm">${[["一丁目二番三号","{丁目|ちょうめ}・{番|ばん}・{号|ごう}"],["一の二の三","の"],["一ノ二ノ三","ノ"],["一ー二ー三","ー"]].map(([v,l])=>`<figure><span class="vt">${v}</span><figcaption>${rb(l)}</figcaption></figure>`).join("")}</div></div>
  <p class="note">1-2-3（よこがき）＝ ${rb("{上|うえ}")}の 4つ。${J(AD.n1)}</p><p class="note">${J(AD.n7)}</p>

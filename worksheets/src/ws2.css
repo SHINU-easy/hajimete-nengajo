@@ -313,3 +313,21 @@ body.has-tr .mini-w{width:42mm;height:62.5mm;flex-basis:42mm}
 body.lg-vi .tq{margin-bottom:.8mm}
 body.lg-vi .lines div{height:7mm}
 body.lg-vi .t4a p{margin-bottom:1.2mm}
+/* 2026-12-10 郵便番号の範囲と、かならず書くところ */
+.cbx.zz{background:#eaf2ff;border-color:#7fa3e0}
+.cbx.mm{background:#fff0ee;border-color:#e09a8f}
+.zrng{display:flex;gap:3mm;margin:-1mm 0 1.5mm;font-size:9pt}
+.zrng span{border-radius:1.5mm;padding:.5mm 2mm}
+.zrng .tr{display:inline;margin-left:1.5mm;font-size:7.5pt}
+.zrng .zz{background:#eaf2ff;border:.6pt solid #7fa3e0}
+.zrng .mm{background:#fff0ee;border:.6pt solid #e09a8f}
+.zl{font-size:9.5pt;margin-top:0}
+.zl li{margin-bottom:.6mm}
+.zl .tr{font-size:7.8pt}
+body.has-tr .vbox2{height:24mm}
+body.has-tr .adsm .vt{font-size:10.5pt;padding:.8mm .6mm}
+body.has-tr .cbx{padding:.5mm 1.5mm;min-width:15mm}
+body.has-tr .cbx b{font-size:10.5pt}
+body.has-tr .chain{margin:1mm 0 2mm}
+body.has-tr .zl li{margin-bottom:.2mm}
+body.has-tr .kq .hb{height:8mm}
