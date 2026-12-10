@@ -200,11 +200,11 @@ const PARTL = {
 };
 
 /* ---------- parts ---------- */
-const head = (n, o) => `<header class="wh"><div class="wt">${rb(S.title.ja)}${LG?`<small lang="${LG}">${esc(S.title[LG])}</small>`:""}</div>
+const head = (n, o, ref) => `<header class="wh"><div class="wt">${rb(S.title.ja)}${LG?`<small lang="${LG}">${esc(S.title[LG])}</small>`:""}</div>
   <div class="prog">${Array.from({length:NPAGE},(_,i)=>`<i class="${i+1===n?"on":i+1<n?"done":""}"></i>`).join("")}</div>
   <div class="wn"><span class="lab">${rb(S.kumi.ja)}</span><span class="fill k"></span><span class="lab">${rb(S.name.ja)}</span><span class="fill n">${KEY?'<span class="ans">（解答例）</span>':""}</span></div></header>
-  <h2 class="ws-h">${J(o)}</h2>`;
-const box = (ch, cls) => `<span class="mb ${cls||""}">${ch ? `<b>${esc(ch)}</b>` : ""}</span>`;
+  <h2 class="ws-h">${ref||""}${J(o)}</h2>`;
+const box = (ch, cls) => `<span class="mb ${cls==="tr"?"tc":(cls||"")}">${ch ? `<b>${esc(ch)}</b>` : ""}</span>`;
 // たての ますの 列：chars を cls（mi=みほん / tr=なぞる / ""=かく）で 並べる
 const mcol = (chars, n, cls, label) => `<div class="mcol">${label?`<div class="ml">${label}</div>`:""}<div class="mcb">${Array.from({length:n},(_,i)=>box(chars[i]||"", cls)).join("")}</div></div>`;
 const LBL = {mi:"みほん", tr:"なぞる", w:"かく"};
@@ -215,6 +215,9 @@ const lines = n => `<div class="lines">${"<div></div>".repeat(n)}</div>`;
 const ck = on => `<span class="ckb">${KEY&&on?'<span class="ans">✓</span>':""}</span>`;
 
 const kot = (...os) => `<div class="obo kt"><div class="obh">✎ ${J(S2.kotsu)}</div><ul>${os.map(o=>`<li>${J(o)}</li>`).join("")}</ul></div>`;
+const TABN = Object.fromEntries(UI.tabs);
+const AP = T("アプリ","App","应用","Ứng dụng","एप","အက်ပ်","অ্যাপ");
+const ap = (tabs, sec) => `<span class="apref"><b>${rb(AP.ja)}▶</b>${tabs.map(t=>`${rb(TABN[t].ja)}${LG&&TABN[t][LG]?`<small lang="${LG}">(${esc(TABN[t][LG])})</small>`:""}`).join("・")}${sec?`<span class="sec">「${rb(sec)}」</span>`:""}</span>`;
 const obo = (...os) => `<div class="obo"><div class="obh">★ ${J(S2.obo)}</div><ul>${os.map(o=>`<li>${J(o)}</li>`).join("")}</ul></div>`;
 /* ---------- postcard (100×148mm) ---------- */
 // 縦書きの列：r=右端からの位置(mm), w=列の幅, t=上端, b=下端(下そろえ), s=文字の大きさ
@@ -268,9 +271,9 @@ function cardFront(model){
     const [l1, l2] = addrParts(a);
     h += vc(l1, {r:9, w:8.5, t:25, s:6.1}) + vc(l2, {r:17.5, w:8.5, t:37, s:6.1});
     h += vc(`${esc(a.toName.replace(/\s+/," "))}　${a.keisho}`, {r:42.5, w:15, t:26, s:11.4, ls:0.4});
-    h += vc(tateNum(a.fromAddr1), {r:70, w:6.5, t:66, s:4.3}) + vc(rb(SNR), {r:77, w:9, b:13.5, s:6.6, cls:"nm"});
+    h += vc(tateNum(a.fromAddr1), {r:64.5, w:6.5, t:64, s:4.2}) + (a.fromAddr2 ? vc(tateNum(a.fromAddr2), {r:71, w:6.5, t:76, s:4.2}) : "") + vc(rb(SNR), {r:77.5, w:9, b:13.5, s:6.6, cls:"nm"});
     h += `<div class="nenga" style="left:10.5mm;top:34.5mm">${"年賀"}</div>`;
-    h += badge("①", 52, 4.5) + badge("②", 89.5, 20) + badge("③", 44, 19.5) + badge("④", 30, 59) + badge("⑤", 17.5, 95) + badge("⑥", 20, 133) + badge("⑦", 4, 34);
+    h += badge("①", 52, 4.5) + badge("②", 89.5, 20) + badge("③", 44, 19.5) + badge("④", 29.5, 57) + badge("⑤", 17.5, 95) + badge("⑥", 20, 133) + badge("⑦", 4, 34);
   }else{
     h += `<div class="guide box two" style="right:8.5mm;width:17.5mm;top:24mm;bottom:22mm"><span>②</span><i style="top:13mm"></i></div>`;
     h += `<div class="guide box" style="right:41.5mm;width:17mm;top:24mm;bottom:16mm"><span>③</span></div>`;
@@ -298,7 +301,7 @@ const ICON_HOME = `<svg viewBox="0 0 52 48" width="17mm" height="16mm"><path d="
 
 const etoOpts = [E, ETO[(ETO.indexOf(E)+3)%12], ETO[(ETO.indexOf(E)+9)%12]];
 const etoRot = [etoOpts[1], etoOpts[0], etoOpts[2]];
-const page1 = `<section class="page">${head(1, S.p1)}
+const page1 = `<section class="page">${head(1, S.p1, ap(["learn"],"一 {年賀状|ねんがじょう}って なに？／四 どんな はがき？"))}
  <div class="p1top">
   <ul class="facts"><li>${J(S.f1)}</li><li>${J(S.f2)}</li><li>${J(S.f3)}</li><li>${J(S.f4)}</li></ul>
   <div class="thumbs"><figure><div class="thumb">${cardBack(true)}</div><figcaption><b>${rb(S.back.ja)}</b>${tr(S.back)}<span>${rb(S.backD.ja)}</span>${tr(S.backD)}</figcaption></figure>
@@ -306,17 +309,17 @@ const page1 = `<section class="page">${head(1, S.p1)}
  </div>
  <div class="tline"><div class="tl">${ICON_POST}<div>${J(S.tl1)}</div></div><div class="arr">➜</div><div class="tl">${ICON_HOME}<div>${J(S.tl2)}</div></div></div>
  <h3 class="sub">${J(S.circle)}</h3>
- <div class="q"><span class="qn">1</span><div><p class="qt">${J(S.cq1)}</p>${opts(["12{月|がつ}25{日|にち}","1{月|がつ}1{日|ついたち}","2{月|がつ}1{日|ついたち}"],1)}</div></div>
- <div class="q"><span class="qn">2</span><div><p class="qt">${J(S.cq2)}</p>${opts([`12{月|がつ}${BY}{日|にち}`,"1{月|がつ}7{日|なのか}"],0)}</div></div>
- <div class="q"><span class="qn">3</span><div><p class="qt">${J(S.cq3)}</p>${opts(etoRot.map(e=>`${e.a}（${e.k}）`), 1)}</div></div>
+ <div class="q"><span class="qn">1</span><div><p class="qt">${J(S.cq1)}</p>${opts(["12{月|がつ}25{日|にち}","1{月|がつ}1{日|ついたち}","2{月|がつ}1{日|ついたち}"],1).replace(/<\/div>$/, ap(["learn"],"三 いつ {出|だ}す？")+"</div>")}</div></div>
+ <div class="q"><span class="qn">2</span><div><p class="qt">${J(S.cq2)}</p>${opts([`12{月|がつ}${BY}{日|にち}`,"1{月|がつ}7{日|なのか}"],0).replace(/<\/div>$/, ap(["learn"],"三 いつ {出|だ}す？／八 とどくまで")+"</div>")}</div></div>
+ <div class="q"><span class="qn">3</span><div><p class="qt">${J(S.cq3)}</p>${opts(etoRot.map(e=>`${e.a}（${e.k}）`), 1).replace(/<\/div>$/, ap(["learn"],"六 {干支|えと}と あなたの {国|くに}の {新年|しんねん}")+"</div>")}</div></div>
  ${obo(S2.o1a, S2.o1b)}
- <h3 class="sub">${J(S.myc)}</h3><p class="note">${J(S.anyLang)}</p>
+ <h3 class="sub">${ap(["learn"],"六・七")}${J(S.myc)}</h3><p class="note">${J(S.anyLang)}</p>
  <div class="mywrap"><div class="mybox"></div>${window.__WS_QR?`<div class="qrbox"><img src="data:image/png;base64,${window.__WS_QR}" alt=""><div class="qrt"><b>${rb(S2.appQ.ja)}</b>${tr(S2.appQ)}<small>shinu-easy.github.io/<br>hajimete-nengajo</small></div></div>`:""}</div>
 </section>`;
 
 const onCardBlock = `<div class="oncard"><div class="ocl"><h3 class="sub">${J(S.onCard)}</h3><ul class="pl2"><li>${J(S.n2a)}</li><li>${J(S.n2b)}</li></ul></div>
   <div class="bands">${mcol([..."あけまして"],10,"mi","みほん")}${mcol([..."おめでとうございます"],10,"mi","みほん")}${mcol([],10,"","かく")}${mcol([],10,"","かく")}</div></div>`;
-const page2 = `<section class="page">${head(2, S.p2)}
+const page2 = `<section class="page">${head(2, S.p2, ap(["words","parts"],"{賀詞|がし}／{気|き}を つけよう"))}
  <p class="lead">${J(S.lead2)}</p><p class="lead s">↓ ${J(S.tate)}</p>${LG?`<p class="legend" lang="${LG}">${esc(S.legend[LG])}</p>`:""}
  <div class="bands">${band("あけまして",["mi","tr","tr","w"],13)}${band("おめでとう",["mi","tr","tr","w"],13)}${band("ございます",["mi","tr","tr","w"],13)}</div>
  ${meanLine(G1.m)}
@@ -324,7 +327,7 @@ const page2 = `<section class="page">${head(2, S.p2)}
  ${obo(S2.o2a, S.tate, S2.o2c)}
 </section>`;
 
-const page3 = `<section class="page">${head(3, S.p3)}
+const page3 = `<section class="page">${head(3, S.p3, ap(["words","write"],"{結|むす}びの ことば／{日付|ひづけ}と なまえ"))}
  <div class="bands b3">${band("ことしも",["mi","tr","w"],12)}${band("よろしく",["mi","tr","w"],12)}${band("おねがい",["mi","tr","w"],12)}${band("します。",["mi","tr","w"],12)}</div>
  ${meanLine(X1.m)}<p class="note">・${J(S.maru)}</p><p class="note">・${J(S.friend)}</p>
  <div class="dn">
@@ -339,7 +342,7 @@ const page3 = `<section class="page">${head(3, S.p3)}
 
 const midItem = (p, i) => `<li><span class="ckb">${KEY&&i===0?'<span class="ans">✓</span>':""}</span><div><span class="ja big">${rb(p.ja.replace(/＿＿/g,"＿＿＿"))}</span>${tr(p.m)}
   ${p.chips?`<div class="chips">${p.chips.map(c=>`<span class="chip${KEY&&i===0&&c===MODEL_WORD?" ok":""}">${esc(c)}${LG&&CH[c]&&CH[c][LG]?`<small lang="${LG}">${esc(CH[c][LG])}</small>`:""}</span>`).join("")}</div>`:""}</div></li>`;
-const page4 = `<section class="page">${head(4, S.p4)}
+const page4 = `<section class="page">${head(4, S.p4, ap(["write"],"だれに {書|か}きますか？／{主文|しゅぶん}／{末文|まつぶん}を えらぶ"))}
  <h3 class="sub">${J(S.who)}</h3><div class="opts">${PARTNERS.map((p,i)=>`<span class="opt${KEY&&i===0?" ok":""}">${rb(p.l.ja)}${LG?`<small lang="${LG}">${esc(p.l[LG]||"")}</small>`:""}</span>`).join("")}</div>
  <h3 class="sub">${J(S.pick)}</h3>
  <ul class="mids">${[E1,E2,E3].map((p,i)=>midItem(p, i===0?0:(i===1?0:2))).join("")}<li><span class="ckb"></span><div>${J(S.own)}<div class="ownl"></div></div></li></ul>
@@ -355,14 +358,14 @@ const kanTbl = `<table class="kan"><tr>${[1,2,3,4,5,6,7,8,9,0].map(n=>`<td>${n}<
 const zipRow = (z) => `<span class="zrow">〒${Array.from({length:7},(_,i)=>`<span class="zc">${KEY&&z?`<span class="ans">${z[i]}</span>`:""}</span>${i===2?'<span class="zd">−</span>':""}`).join("")}</span>`;
 const P5A = Object.fromEntries(Object.entries(S.p5).map(([k,v])=>[k, k==="ja" ? v+"（1）" : v+" (1)"]));
 const P5B = Object.fromEntries(Object.entries(S.p5).map(([k,v])=>[k, k==="ja" ? v+"（2）：じゅうしょの {書|か}き{方|かた}" : v+" (2): "+(S2.adH0[k]||"")]));
-const page5 = `<section class="page">${head(5, P5A)}
+const page5 = `<section class="page">${head(5, P5A, ap(["address"],"あいて／じぶん／ポイント"))}
  <p class="lead">${J(S.lead5)}</p>
  <table class="at">
   <tr><th rowspan="3" class="who">${J(S.rowTo)}</th><th>${J(S.zip)}</th><td>${zipRow(SA.toZip)}</td></tr>
   <tr><th>${J(S.addr)}</th><td class="tall">${KEY?`<span class="ans">${esc(SA.toAddr1)}　${esc(SA.toAddr2)}</span>`:""}</td></tr>
   <tr><th>${J(S.nm)}</th><td class="nmcell">${KEY?`<span class="ans">${esc(SA.toName)}</span>`:""}<span class="ke">${rb("{先生|せんせい}")}・${rb("{様|さま}")}</span></td></tr>
   <tr><th rowspan="3" class="who me">${J(S.rowMe)}</th><th>${J(S.zip)}</th><td>${zipRow(SA.fromZip)}</td></tr>
-  <tr><th>${J(S.addr)}</th><td class="tall">${KEY?`<span class="ans">${esc(SA.fromAddr1)}</span>`:""}</td></tr>
+  <tr><th>${J(S.addr)}</th><td class="tall">${KEY?`<span class="ans">${esc(SA.fromAddr1)}　${esc(SA.fromAddr2||"")}</span>`:""}</td></tr>
   <tr><th>${J(S.nm)}</th><td class="nmcell">${KEY?`<span class="ans">${esc(SN)}</span>`:""}</td></tr>
  </table>
  <h3 class="sub">${J(S.sama)}</h3>
@@ -370,12 +373,12 @@ const page5 = `<section class="page">${head(5, P5A)}
   <div class="samat">${J(S.noSama)}</div></div>
  ${obo(S2.o5a, S.b3)}
 </section>`;
-const page5b = `<section class="page">${head(6, P5B)}
+const page5b = `<section class="page">${head(6, P5B, ap(["address"],"{住所|じゅうしょ}の {書|か}き{方|かた}：{丁目|ちょうめ}・{番|ばん}・{号|ごう}"))}
  <p class="lead">${J(AD.intro)}</p>
  <div class="chain">${AD.chain.map(([j,o],i)=>`${i?'<span class="car">→</span>':""}<div class="cbx"><b>${esc(j)}</b><small>${rb(o.ja)}</small>${LG&&o[LG]?`<em lang="${LG}">${esc(o[LG])}</em>`:""}</div>`).join("")}</div>
  <h3 class="sub">${J(AD.same)}</h3><p class="note">${J(S.kansu)}</p>
  <div class="kanw">${kanTbl}<div class="adsm">${[["一丁目二番三号","{丁目|ちょうめ}・{番|ばん}・{号|ごう}"],["一の二の三","の"],["一ノ二ノ三","ノ"],["一ー二ー三","ー"]].map(([v,l])=>`<figure><span class="vt">${v}</span><figcaption>${rb(l)}</figcaption></figure>`).join("")}</div></div>
- <p class="note">1-2-3（よこがき）＝ ${rb("{上|うえ}")}の 4つ。${J(AD.n1)}</p>
+ <p class="note">1-2-3（よこがき）＝ ${rb("{上|うえ}")}の 4つ。${J(AD.n1)}</p><p class="note">${J(AD.n7)}</p>
  <p class="note">${J(S.adEx)}</p><div class="adx"><span class="vbox2">${KEY?'<span class="ans vt">四丁目五番六号</span>':""}</span><span class="vbox2">${KEY?'<span class="ans vt">四ー五ー六</span>':""}</span></div>
  <p class="note">${J(S.kansuQ)}</p><div class="kq"><span class="hb"></span>→<span class="hb"></span></div>
  ${obo(S2.o5b, S.kansu)}
@@ -387,22 +390,22 @@ const modelMeans = () => LG ? `<div class="mm"><h4>${J(S.modelMean)}</h4><ol>
   <li><b>③</b> <span lang="${LG}">${esc(X1.m[LG]||"")}</span></li>
   <li><b>④</b> <span lang="${LG}">${esc(D1 && D1.m[LG] || "")}</span></li>
   <li><b>⑤</b> <span lang="${LG}">${esc(S.nm[LG])}</span></li></ol></div>` : "";
-const page6 = `<section class="page fix">${head(7, S.p6)}
+const page6 = `<section class="page fix">${head(7, S.p6, ap(["parts","write"],"4つの ぶぶん／{日付|ひづけ}と なまえ"))}
  <div class="cw">${cardBack(true)}<div class="side">${annot([["①",S.a1],["②",S.a2],["③",S.a3],["④",S.a4],["⑤",S.a5],["⑥",S.a6]])}<ul class="pl2"><li>${J(S.m1)}</li><li>${J(S.m2)}</li></ul></div></div>
  ${modelMeans()}${kot(S2.k1,S2.k2,S2.k3)}${ruler()}
 </section>`;
-const page7 = `<section class="page fix">${head(8, S.p7)}<p class="lead">${J(S.lead7)}</p>
+const page7 = `<section class="page fix">${head(8, S.p7, ap(["parts","write"]))}<p class="lead">${J(S.lead7)}</p>
  <div class="cw">${cardBack(false)}<div class="side"><h4 class="oh">${J(S.order)}</h4><ol class="ann">${[["①",PARTL.hajime],["②",PARTL.naka],["③",PARTL.owari],["④",PARTL.hiduke],["⑤",PARTL.namae],["⑥",S.picL]].map(([n,o])=>`<li><span class="bdg s">${n}</span><div>${J(o)}</div></li>`).join("")}</ol>
  <ul class="pl2"><li>${J(S.a1)}</li><li>${J(S.m1)}</li></ul></div></div>${ruler()}
 </section>`;
-const page8 = `<section class="page fix">${head(9, S.p8)}
+const page8 = `<section class="page fix">${head(9, S.p8, ap(["address"],"ポイント"))}
  <div class="cw">${cardFront(true)}<div class="side">${annot([["①",S.b1],["②",S.b2],["③",S.b3],["④",S.b4],["⑤",S.b5],["⑥",S.b6],["⑦",S.b7]])}<ul class="pl2"><li>${J(S.noSama)}</li><li>${J(S.kansu)}</li></ul></div></div>
  ${kot(S2.k4,S2.k1)}${ruler()}
 </section>`;
-const page9 = `<section class="page fix">${head(10, S.p9)}<p class="lead">${J(S.lead9)}</p>
+const page9 = `<section class="page fix">${head(10, S.p9, ap(["address"]))}<p class="lead">${J(S.lead9)}</p>
  <div class="cw">${cardFront(false)}<div class="side"><h4 class="oh">${J(S.order)}</h4>${annot([["①",S.b1],["②",S.b2],["③",S.b3],["④",S.b4],["⑤",S.b5],["⑥",S.b6]])}<ul class="pl2"><li>${J(S2.two)}</li></ul></div></div>${ruler()}
 </section>`;
-const page10 = `<section class="page">${head(11, S.p10)}
+const page10 = `<section class="page">${head(11, S.p10, ap(["write","address"]))}
  <ol class="steps">${[S.s1,S.s2,S.s3,S.s4].map(o=>`<li>${J(o)}</li>`).join("")}</ol>
  <h3 class="sub">${J(S.check)}</h3>
  <ul class="cklist">${S.checks.map(c=>`<li>${ck(false)}<div>${J(c)}</div></li>`).join("")}</ul>
@@ -416,7 +419,7 @@ const page10 = `<section class="page">${head(11, S.p10)}
 
 /* ---------- ⑪ たしかめ問題 ---------- */
 const tagK = `<span class="tg k">${rb(S2.tag1.ja)}</span>`, tagS = `<span class="tg s">${rb(S2.tag2.ja)}</span>`;
-const tq = (n, tag, o, body) => `<div class="tq"><div class="tqh"><span class="qn">${n}</span>${tag}<div>${J(o)}</div></div>${body}</div>`;
+const tq = (n, tag, o, body, ref) => `<div class="tq"><div class="tqh"><span class="qn">${n}</span>${tag}<div class="tqt">${J(o)}</div></div>${body}</div>`;
 const pair = (lab, a, b, ok) => `<div class="pr"><span class="prl">${J(lab)}</span>${opts(Array.isArray(a)?a:[a,b], Array.isArray(a)?b:ok)}</div>`;
 function errCard(){
   const B = BACK; let h = `<div class="card back mini">`;
@@ -426,12 +429,12 @@ function errCard(){
   return h + `</div>`;
 }
 const SEQ = [["ことしも よろしく おねがいします。",3],["あけまして おめでとうございます",1],[SN,5],["いつも ありがとうございます。",2],[DATE_PLAIN,4]];
-const page11 = `<section class="page">${head(12, S2.p11)}
- ${tq(1, tagK, S2.tq1, `<div class="prs">${pair(S2.tq1a,"あけましておめでとうございます。","あけましておめでとうございます",1)}${pair(S2.tq1b,"{山田|やまだ}{花子|はなこ}　{先生様|せんせいさま}","{山田|やまだ}{花子|はなこ}　{先生|せんせい}",1)}${pair(S2.tq1c,["{丁目|ちょうめ}","{番|ばん}","{号|ごう}"],1)}${pair(S2.tq1d,"うら","おもて",1)}</div>`)}
- ${tq(2, tagK, S2.tq2, `<div class="rw"><p>いつも ありがとう。　→　<span class="hb l">${ans("いつも ありがとうございます。")}</span></p><p>ことしも よろしくね。　→　<span class="hb l">${ans("ことしも よろしく おねがいします。")}</span></p></div>`)}
- ${tq(3, tagS, S2.tq3, `<div class="seq">${SEQ.map(([t,n])=>`<p>（<span class="sq">${ans(n)}</span>）${esc(t)}</p>`).join("")}</div>`)}
- ${tq(4, tagS, S2.tq4, `<div class="t4"><div class="mini-w">${errCard()}</div><div class="t4a">${[1,2,3].map(i=>`<p>${i}．<span class="hb m">${ans(["「おめでとうございます」の あとの「。」を とる","「よろしくね。」→「よろしく おねがいします。」（先生には ていねいに）","なまえは ひづけの {下|した}、{行|ぎょう}の いちばん {下|した}に {書|か}く"].map(rb)[i-1])}</span></p>`).join("")}</div></div>`)}
- ${tq(5, tagS, S2.tq5, `<p class="note">（れい）ことしは ＿＿＿＿を がんばります。</p><div class="lines">${KEY?`<div><span class="ans">（れい）ことしは かんじを がんばります。※「です・ます」で、がんばりたい ことが 1つ はっきり {書|か}けて いれば よい。</span></div><div></div>`.replace("{書|か}","書"):"<div></div><div></div>"}</div>`)}
+const page11 = `<section class="page">${head(12, S2.p11, `<span class="apref"><b>${rb(AP.ja)}▶</b>1 ${rb(TABN.words.ja)}・${rb(TABN.address.ja)}　2 ${rb(TABN.words.ja)}・${rb(TABN.quiz.ja)}　3 ${rb(TABN.parts.ja)}　4 ${rb(TABN.words.ja)}・${rb(TABN.parts.ja)}・${rb(TABN.write.ja)}　5 ${rb(TABN.write.ja)}</span>`)}
+ ${tq(1, tagK, S2.tq1, `<div class="prs">${pair(S2.tq1a,"あけましておめでとうございます。","あけましておめでとうございます",1)}${pair(S2.tq1b,"{山田|やまだ}{花子|はなこ}　{先生様|せんせいさま}","{山田|やまだ}{花子|はなこ}　{先生|せんせい}",1)}${pair(S2.tq1c,["{丁目|ちょうめ}","{番|ばん}","{号|ごう}"],1)}${pair(S2.tq1d,"うら","おもて",1)}</div>`, ap(["words","address"]))}
+ ${tq(2, tagK, S2.tq2, `<div class="rw"><p>いつも ありがとう。　→　<span class="hb l">${ans("いつも ありがとうございます。")}</span></p><p>ことしも よろしくね。　→　<span class="hb l">${ans("ことしも よろしく おねがいします。")}</span></p></div>`, ap(["words","quiz"]))}
+ ${tq(3, tagS, S2.tq3, `<div class="seq">${SEQ.map(([t,n])=>`<p>（<span class="sq">${ans(n)}</span>）${esc(t)}</p>`).join("")}</div>`, ap(["parts"]))}
+ ${tq(4, tagS, S2.tq4, `<div class="t4"><div class="mini-w">${errCard()}</div><div class="t4a">${[1,2,3].map(i=>`<p>${i}．<span class="hb m">${ans(["「おめでとうございます」の あとの「。」を とる","「よろしくね。」→「よろしく おねがいします。」（先生には ていねいに）","なまえは ひづけの {下|した}、{行|ぎょう}の いちばん {下|した}に {書|か}く"].map(rb)[i-1])}</span></p>`).join("")}</div></div>`, ap(["words","parts","write"]))}
+ ${tq(5, tagS, S2.tq5, `<p class="note">（れい）ことしは ＿＿＿＿を がんばります。</p><div class="lines">${KEY?`<div><span class="ans">（れい）ことしは かんじを がんばります。※「です・ます」で、がんばりたい ことが 1つ はっきり {書|か}けて いれば よい。</span></div><div></div>`.replace("{書|か}","書"):"<div></div><div></div>"}</div>`, ap(["write"],"{主文|しゅぶん}：お{礼|れい}と {今年|ことし}の こと"))}
 </section>`;
 
 /* ---------- 先生用（解答例PDFのみ） ---------- */

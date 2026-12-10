@@ -72,7 +72,7 @@ body.has-tr .mybox{height:26mm}
 .mb::before{left:50%;top:0;bottom:0;border-left-width:.4pt}
 .mb::after{top:50%;left:0;right:0;border-top-width:.4pt}
 .mb b{position:relative;z-index:1;font-family:"Klee One",serif;font-weight:600;font-size:calc(var(--m,11mm)*.78);line-height:1}
-.mb.tr b{color:#c4c4c4;font-weight:400}
+.mb.tc b{color:#c4c4c4;font-weight:400}
 .mb.t{background:#fffbea}
 .oncard{display:flex;gap:6mm;align-items:flex-start;margin-top:2mm}
 .ocl{flex:1}
@@ -296,3 +296,20 @@ body.lg-vi .facts li{font-size:10pt}
 /* 2026-12-10 住所2行の補助線・日付と名前の行の区切り */
 .guide.box.two i{position:absolute;left:50%;bottom:0;border-left:.5pt dotted #bbb}
 .guide.sep{border:0;border-top:.5pt dotted #ccc;height:0}
+/* 2026-12-10 アプリの参照 */
+.apref{display:inline-block;font-size:7.3pt;font-weight:normal;color:#1d4f9c;background:#eef4ff;border:.5pt solid #9db8e8;border-radius:1.2mm;padding:0 1.5mm;line-height:1.5;white-space:normal;vertical-align:middle}
+.apref b{color:#1d4f9c;margin-right:.6mm}
+.apref small{font-size:6.3pt;color:#3a5a8c;margin-left:.3mm}
+.apref .sec{margin-left:.5mm}
+.ws-h .apref,.sub .apref{float:right;margin:.6mm 0 0 3mm;max-width:80mm}
+.opts .apref{align-self:center;margin-left:auto}
+.tqh .tqt{flex:1}
+.tqh .apref{flex:0 0 auto;max-width:48mm;margin-top:.4mm}
+.card.mini{zoom:.52}
+.mini-w{width:52mm;height:77mm;flex-basis:52mm}
+body.has-tr .card.mini{zoom:.42}
+body.has-tr .mini-w{width:42mm;height:62.5mm;flex-basis:42mm}
+.ws-h .apref{max-width:95mm}
+body.lg-vi .tq{margin-bottom:.8mm}
+body.lg-vi .lines div{height:7mm}
+body.lg-vi .t4a p{margin-bottom:1.2mm}
