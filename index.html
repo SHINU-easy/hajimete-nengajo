@@ -2340,19 +2340,33 @@ function renderPost(){
   </div>`;
 }
 const APP_URL = "https://shinu-easy.github.io/hajimete-nengajo/";
+let appDl = null; // Claudeのアーティファクト内で表示したときだけ使う保存の仕組み（ほかの環境では null のまま）
+try{ if(window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then(d=>{ appDl = d; }, ()=>{}); }catch(e){}
+async function getAppHtml(){
+  const urls = [APP_URL]; if(/^https?:$/.test(location.protocol)) urls.push(location.href.split("#")[0]);
+  for(const u of urls){
+    try{ const r = await fetch(u, {cache:"no-store"}); if(!r.ok) continue; const t = await r.text(); if(t.indexOf("renderTeacher") >= 0) return t; }catch(e){}
+  }
+  return null;
+}
 document.addEventListener("click", async e=>{
   const a = e.target.closest && e.target.closest("#app-dl-btn"); if(!a) return;
   e.preventDefault();
-  try{
-    const r = await fetch(APP_URL, {cache:"no-store"}); if(!r.ok) throw new Error(r.status);
-    const html = await r.text(); if(html.indexOf("renderTeacher") < 0) throw new Error("bad");
-    const u = URL.createObjectURL(new Blob([html], {type:"text/html;charset=utf-8"}));
-    const d = document.createElement("a"); d.href = u; d.download = "hajimete-nengajo.html";
-    document.body.appendChild(d); d.click(); d.remove(); setTimeout(()=>URL.revokeObjectURL(u), 4000);
-  }catch(err){
-    window.open(APP_URL, "_blank", "noopener");
-    toast("ダウンロードできませんでした。開いたウェブ版で Ctrl＋S（Macは ⌘＋S）を押し、「ウェブページ、HTMLのみ」で保存してください。");
+  const html = await getAppHtml();
+  if(html){
+    if(appDl){
+      try{ await appDl.save({filename:"hajimete-nengajo.html", data:html}); return; }
+      catch(err){ if(err && err.code === "declined") return; }
+    }else{
+      try{
+        const u = URL.createObjectURL(new Blob([html], {type:"text/html;charset=utf-8"}));
+        const d = document.createElement("a"); d.href = u; d.download = "hajimete-nengajo.html";
+        document.body.appendChild(d); d.click(); d.remove(); setTimeout(()=>URL.revokeObjectURL(u), 4000); return;
+      }catch(err){}
+    }
   }
+  try{ window.open(APP_URL, "_blank", "noopener"); }catch(err){}
+  toast("ダウンロードできませんでした。ウェブ版（shinu-easy.github.io/hajimete-nengajo/）を開いて Ctrl＋S（Macは ⌘＋S）を押し、「ウェブページ、HTMLのみ」で保存してください。");
 });
 function renderTeacher(){
   $("#p-teacher").innerHTML = `<div class="lead"><h2>先生へ：授業での使い方</h2></div>${missingBanner()}
