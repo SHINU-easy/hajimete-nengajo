@@ -2339,12 +2339,38 @@ function renderPost(){
     <p class="src">出典：日本郵便「手紙の書き方体験授業」サイト（トップ、はじめに（小学校）、中学校・高等学校トップ、教材紹介（中学校）、よくあるご質問（中学校）、特別支援学校・夜間中学・インターナショナルスクール向け教材申込）。2026年11月26日確認。</p></div>
   </div>`;
 }
+const APP_URL = "https://shinu-easy.github.io/hajimete-nengajo/";
+document.addEventListener("click", async e=>{
+  const a = e.target.closest && e.target.closest("#app-dl-btn"); if(!a) return;
+  e.preventDefault();
+  try{
+    const r = await fetch(APP_URL, {cache:"no-store"}); if(!r.ok) throw new Error(r.status);
+    const html = await r.text(); if(html.indexOf("renderTeacher") < 0) throw new Error("bad");
+    const u = URL.createObjectURL(new Blob([html], {type:"text/html;charset=utf-8"}));
+    const d = document.createElement("a"); d.href = u; d.download = "hajimete-nengajo.html";
+    document.body.appendChild(d); d.click(); d.remove(); setTimeout(()=>URL.revokeObjectURL(u), 4000);
+  }catch(err){
+    window.open(APP_URL, "_blank", "noopener");
+    toast("ダウンロードできませんでした。開いたウェブ版で Ctrl＋S（Macは ⌘＋S）を押し、「ウェブページ、HTMLのみ」で保存してください。");
+  }
+});
 function renderTeacher(){
   $("#p-teacher").innerHTML = `<div class="lead"><h2>先生へ：授業での使い方</h2></div>${missingBanner()}
   <div class="tdoc">
    <div class="card"><h3>ねらい</h3>
     <p>日本の正月文化と年賀状の習慣を知り、相手を決めて、4つの部分（前文・主文・末文・後付け）からなる年賀状を実際に書く。宛名の書き方も知り、実物のはがきに清書して投函する。</p>
     <blockquote>「年賀状の書き方を知り、実際にはがきに書くことができる。」（日本郵便『手紙の書き方体験授業』2026年度 中学生用指導書「6．年賀状の書き方」学習のねらい）</blockquote></div>
+   <div class="card" id="app-dl"><h3>アプリ本体（HTML・ダウンロードしてオフラインでも使えます）</h3>
+    <p>このアプリは1つのHTMLファイルでできています。ダウンロードしたファイルをダブルクリックすると、インターネットにつながっていないパソコンでも、ブラウザ（Chrome・Edge・Safariなど）で使えます。USBメモリや校内の共有フォルダで配ることもできます。</p>
+    <p><a class="btn primary" id="app-dl-btn" style="text-decoration:none" href="https://shinu-easy.github.io/hajimete-nengajo/" download="hajimete-nengajo.html">最新版のHTMLをダウンロード（約0.5MB）</a></p>
+    <ul style="font-size:.88rem">
+     <li>オフラインでは、字の形（フォント）がその端末にある字になります（Windowsなら UDデジタル教科書体・游教科書体など）。内容と使い方は同じです。</li>
+     <li>読み上げは、その端末に入っている音声を使います。音声の入っていない言語は読み上げられません（下の「音声（多言語の読み上げ）」の表で確かめられます）。</li>
+     <li>書いた年賀状は、その端末のブラウザに保存されます。ウェブ版とダウンロード版では保存先が別なので、引き継がれません。共用の端末では、生徒の名前や住所が残るので、使い終わったらブラウザの「閲覧履歴データの削除」で「Cookie と他のサイトデータ」を消してください。</li>
+     <li>テキスト・ワークシート（PDF）や出典のリンクを開くときは、インターネットが必要です。</li>
+     <li>ボタンでダウンロードできないときは、<a href="https://shinu-easy.github.io/hajimete-nengajo/" target="_blank" rel="noopener">ウェブ版</a>を開いて Ctrl＋S（Macは ⌘＋S）を押し、形式で「ウェブページ、HTMLのみ」を選んで保存してください。</li>
+    </ul>
+   </div>
    <div class="card" id="tx-dl"><h3>授業用テキスト（PDF・アプリなしで授業ができます）</h3>
     <p>このアプリの全タブ（知る・ことば・かたち・書く・あてな・喪中・クイズ・れんしゅう・郵便局・先生へ）の内容を、そのまま紙のテキストにしたものです。表紙にもくじとアプリのQRコード、最後にクイズの答えがあります。タブレットがない教室や、ほかの先生の授業でも使えます（音声だけはアプリで聞いてください）。ワークシートと組み合わせて使ってください。</p>
     <p><b>まず <a href="https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-lesson-plan.pdf" target="_blank" rel="noopener">指導案（A4・1枚：2コマの流れ・準備物・テキストとワークシートの対応・評価・配慮）</a> をご覧ください。</b></p>
