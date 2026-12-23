@@ -14,6 +14,7 @@
 - ダウンロード：アプリの「先生へ」タブにある「最新版のHTMLをダウンロード」ボタン（[アプリを開く](https://shinu-easy.github.io/hajimete-nengajo/)）
 - ボタンが使えないとき：[公開ページ](https://shinu-easy.github.io/hajimete-nengajo/)を開いて Ctrl＋S（Macは ⌘＋S）を押し、「ウェブページ、HTMLのみ」で保存
 - **iPad・iPhone では、ダウンロードしたファイルは動きません。**「ファイル」アプリやロイロノートなどで開くとプレビュー表示になり、プレビューではJavaScriptが動かないためです（開くと説明が出ます）。iPadでは[公開ページ](https://shinu-easy.github.io/hajimete-nengajo/)をSafariで開いてください。
+- **GitHubが見られない学校のiPadでは**、Microsoft 365 の SharePoint「HTMLページ」（サイトのページに `index.html` をアップロードして発行）で配れます。ただし、その画面では書いた内容は保存されません（アプリに案内が出ます）。
 - オフラインでは、フォントと読み上げの音声はその端末にあるものを使います。PDFや出典のリンクを開くときはインターネットが必要です。
 - 書いた内容はその端末のブラウザに保存されます（ウェブ版とは別）。共用の端末では、使い終わったら閲覧データ（Cookie と他のサイトデータ）を消してください。
 
