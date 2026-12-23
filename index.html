@@ -581,6 +581,18 @@ body.multi .pr-radio .tr[data-l]::before,body.multi .pr-ck .tr[data-l]::before,b
 
 <script>
 (function(){ var n=document.getElementById("nojs"); if(n) n.parentNode.removeChild(n); })();
+// 保存できない画面（SharePointのHTMLページなどのサンドボックス）で開いたときの案内
+(function(){
+  var ok = true;
+  try{ var k = "__nengajo_test"; localStorage.setItem(k, "1"); localStorage.removeItem(k); }catch(e){ ok = false; }
+  if(ok) return;
+  var d = document.createElement("div"); d.id = "nosave"; d.setAttribute("role", "note");
+  d.style.cssText = "margin:8px 16px 0;padding:10px 14px;border:2px solid #b26a00;border-radius:10px;background:#fff8e6;color:#1d1b1a;font:15px/1.7 'BIZ UDPGothic','Hiragino Kaku Gothic ProN',sans-serif";
+  d.innerHTML = '<b style="color:#8a4f00">この がめんでは、書いた ことは のこりません。</b> ページを とじたり ひらきなおしたり すると きえます。書きおわったら、その ばで いんさつ するか、がめんを しゃしんに とって ください。'
+    + '<br><span style="font-size:13px;color:#555">Your work is not saved on this screen. It disappears when you close or reload the page. Print it or take a screenshot when you finish.</span>';
+  var top = document.getElementById("topBar");
+  if(top && top.parentNode) top.parentNode.insertBefore(d, top.nextSibling); else document.body.insertBefore(d, document.body.firstChild);
+})();
 (function(){
 "use strict";
 
