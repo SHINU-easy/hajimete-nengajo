@@ -44,7 +44,7 @@
 - [日本語＋ミャンマー語](https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-textbook-my.pdf)
 - [日本語＋ベンガル語](https://shinu-easy.github.io/hajimete-nengajo/textbook/nengajo-textbook-bn.pdf)
 
-### 印刷用ワークシート（12ページ・実寸のはがき見本・アプリのQRコードつき）
+### 印刷用ワークシート（18ページ・実寸のはがき見本・アプリのQRコードつき。喪中はがき・寒中見舞い、メール・SNSとの書き比べも）
 
 - [日本語のみ](https://shinu-easy.github.io/hajimete-nengajo/worksheets/nengajo-worksheet-ja.pdf)
 - [日本語＋英語](https://shinu-easy.github.io/hajimete-nengajo/worksheets/nengajo-worksheet-en.pdf)
