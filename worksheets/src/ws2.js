@@ -13,7 +13,7 @@ const ans = t => KEY ? `<span class="ans">${t}</span>` : "";
 const Y = cardYear(), P = CONFIG.posts[Y] || {}, E = etoOf(Y);
 const by = new Date((P.by || `${Y-1}-12-25`) + "T00:00:00"), st = new Date((P.start || `${Y-1}-12-15`) + "T00:00:00");
 const BY = by.getDate(), ST = st.getDate();
-const NPAGE = 12;
+const NPAGE = 18;
 const SN = SAMPLE_NAME, SNR = SAMPLE_NAME_RUBY, SA = SAMPLE_ADDR;
 const find = (arr, id) => arr.find(x => x.id === id);
 const D1 = find(DATES, "d1");
@@ -320,7 +320,7 @@ const page1 = `<section class="page">${head(1, S.p1, ap(["learn"],"一 {年賀�
 
 const onCardBlock = `<div class="oncard"><div class="ocl"><h3 class="sub">${J(S.onCard)}</h3><ul class="pl2"><li>${J(S.n2a)}</li><li>${J(S.n2b)}</li></ul></div>
   <div class="bands">${mcol([..."あけまして"],10,"mi","みほん")}${mcol([..."おめでとうございます"],10,"mi","みほん")}${mcol([],10,"","かく")}${mcol([],10,"","かく")}</div></div>`;
-const page2 = `<section class="page">${head(2, S.p2, ap(["words","parts"],"{賀詞|がし}／{気|き}を つけよう"))}
+const page2 = `<section class="page">${head(3, S.p2, ap(["words","parts"],"{賀詞|がし}／{気|き}を つけよう"))}
  <p class="lead">${J(S.lead2)}</p><p class="lead s">↓ ${J(S.tate)}</p>${LG?`<p class="legend" lang="${LG}">${esc(S.legend[LG])}</p>`:""}
  <div class="bands">${band("あけまして",["mi","tr","tr","w"],13)}${band("おめでとう",["mi","tr","tr","w"],13)}${band("ございます",["mi","tr","tr","w"],13)}</div>
  ${meanLine(G1.m)}
@@ -328,7 +328,7 @@ const page2 = `<section class="page">${head(2, S.p2, ap(["words","parts"],"{賀�
  ${obo(S2.o2a, S.tate, S2.o2c)}
 </section>`;
 
-const page3 = `<section class="page">${head(3, S.p3, ap(["words","write"],"{結|むす}びの ことば／{日付|ひづけ}と なまえ"))}
+const page3 = `<section class="page">${head(4, S.p3, ap(["words","write"],"{結|むす}びの ことば／{日付|ひづけ}と なまえ"))}
  <div class="bands b3">${band("ことしも",["mi","tr","w"],12)}${band("よろしく",["mi","tr","w"],12)}${band("おねがい",["mi","tr","w"],12)}${band("します。",["mi","tr","w"],12)}</div>
  ${meanLine(X1.m)}<p class="note">・${J(S.maru)}</p><p class="note">・${J(S.friend)}</p>
  <div class="dn">
@@ -343,7 +343,7 @@ const page3 = `<section class="page">${head(3, S.p3, ap(["words","write"],"{結|
 
 const midItem = (p, i) => `<li><span class="ckb">${KEY&&i===0?'<span class="ans">✓</span>':""}</span><div><span class="ja big">${rb(p.ja.replace(/＿＿/g,"＿＿＿"))}</span>${tr(p.m)}
   ${p.chips?`<div class="chips">${p.chips.map(c=>`<span class="chip${KEY&&i===0&&c===MODEL_WORD?" ok":""}">${esc(c)}${LG&&CH[c]&&CH[c][LG]?`<small lang="${LG}">${esc(CH[c][LG])}</small>`:""}</span>`).join("")}</div>`:""}</div></li>`;
-const page4 = `<section class="page">${head(4, S.p4, ap(["write"],"だれに {書|か}きますか？／{主文|しゅぶん}／{末文|まつぶん}を えらぶ"))}
+const page4 = `<section class="page">${head(5, S.p4, ap(["write"],"だれに {書|か}きますか？／{主文|しゅぶん}／{末文|まつぶん}を えらぶ"))}
  <h3 class="sub">${J(S.who)}</h3><div class="opts">${PARTNERS.map((p,i)=>`<span class="opt${KEY&&i===0?" ok":""}">${rb(p.l.ja)}${LG?`<small lang="${LG}">${esc(p.l[LG]||"")}</small>`:""}</span>`).join("")}</div>
  <h3 class="sub">${J(S.pick)}</h3>
  <ul class="mids">${[E1,E2,E3].map((p,i)=>midItem(p, i===0?0:(i===1?0:2))).join("")}<li><span class="ckb"></span><div>${J(S.own)}<div class="ownl"></div></div></li></ul>
@@ -359,7 +359,7 @@ const kanTbl = `<table class="kan"><tr>${[1,2,3,4,5,6,7,8,9,0].map(n=>`<td>${n}<
 const zipRow = (z) => `<span class="zrow">〒${Array.from({length:7},(_,i)=>`<span class="zc">${KEY&&z?`<span class="ans">${z[i]}</span>`:""}</span>${i===2?'<span class="zd">−</span>':""}`).join("")}</span>`;
 const P5A = Object.fromEntries(Object.entries(S.p5).map(([k,v])=>[k, k==="ja" ? v+"（1）" : v+" (1)"]));
 const P5B = Object.fromEntries(Object.entries(S.p5).map(([k,v])=>[k, k==="ja" ? v+"（2）：じゅうしょの {書|か}き{方|かた}" : v+" (2): "+(S2.adH0[k]||"")]));
-const page5 = `<section class="page">${head(5, P5A, ap(["address"],"あいて／じぶん／ポイント"))}
+const page5 = `<section class="page">${head(8, P5A, ap(["address"],"あいて／じぶん／ポイント"))}
  <p class="lead">${J(S.lead5)}</p>
  <table class="at">
   <tr><th rowspan="3" class="who">${J(S.rowTo)}</th><th>${J(S.zip)}</th><td>${zipRow(SA.toZip)}</td></tr>
@@ -374,7 +374,7 @@ const page5 = `<section class="page">${head(5, P5A, ap(["address"],"あいて／
   <div class="samat">${J(S.noSama)}</div></div>
  ${obo(S2.o5a, S.b3)}
 </section>`;
-const page5b = `<section class="page">${head(6, P5B, ap(["address"],"{住所|じゅうしょ}の {書|か}き{方|かた}：{丁目|ちょうめ}・{番|ばん}・{号|ごう}"))}
+const page5b = `<section class="page">${head(9, P5B, ap(["address"],"{住所|じゅうしょ}の {書|か}き{方|かた}：{丁目|ちょうめ}・{番|ばん}・{号|ごう}"))}
  <p class="lead">${J(AD.intro)}</p>
  <div class="chain">${AD.chain.map(([j,o],i)=>`${i?'<span class="car">→</span>':""}<div class="cbx ${i<3?"zz":"mm"}"><b>${esc(j)}</b><small>${rb(o.ja)}</small>${LG&&o[LG]?`<em lang="${LG}">${esc(o[LG])}</em>`:""}</div>`).join("")}</div>
  <div class="zrng"><span class="zz">${J(AD.zA)}</span><span class="mm">${J(AD.zB)}</span></div>
@@ -393,22 +393,22 @@ const modelMeans = () => LG ? `<div class="mm"><h4>${J(S.modelMean)}</h4><ol>
   <li><b>③</b> <span lang="${LG}">${esc(X1.m[LG]||"")}</span></li>
   <li><b>④</b> <span lang="${LG}">${esc(D1 && D1.m[LG] || "")}</span></li>
   <li><b>⑤</b> <span lang="${LG}">${esc(S.nm[LG])}</span></li></ol></div>` : "";
-const page6 = `<section class="page fix">${head(7, S.p6, ap(["parts","write"],"4つの ぶぶん／{日付|ひづけ}と なまえ"))}
+const page6 = `<section class="page fix">${head(10, S.p6, ap(["parts","write"],"4つの ぶぶん／{日付|ひづけ}と なまえ"))}
  <div class="cw">${cardBack(true)}<div class="side">${annot([["①",S.a1],["②",S.a2],["③",S.a3],["④",S.a4],["⑤",S.a5],["⑥",S.a6]])}<ul class="pl2"><li>${J(S.m1)}</li><li>${J(S.m2)}</li></ul></div></div>
  ${modelMeans()}${kot(S2.k1,S2.k2,S2.k3)}${ruler()}
 </section>`;
-const page7 = `<section class="page fix">${head(8, S.p7, ap(["parts","write"]))}<p class="lead">${J(S.lead7)}</p>
+const page7 = `<section class="page fix">${head(11, S.p7, ap(["parts","write"]))}<p class="lead">${J(S.lead7)}</p>
  <div class="cw">${cardBack(false)}<div class="side"><h4 class="oh">${J(S.order)}</h4><ol class="ann">${[["①",PARTL.hajime],["②",PARTL.naka],["③",PARTL.owari],["④",PARTL.hiduke],["⑤",PARTL.namae],["⑥",S.picL]].map(([n,o])=>`<li><span class="bdg s">${n}</span><div>${J(o)}</div></li>`).join("")}</ol>
  <ul class="pl2"><li>${J(S.a1)}</li><li>${J(S.m1)}</li></ul></div></div>${ruler()}
 </section>`;
-const page8 = `<section class="page fix">${head(9, S.p8, ap(["address"],"ポイント"))}
+const page8 = `<section class="page fix">${head(12, S.p8, ap(["address"],"ポイント"))}
  <div class="cw">${cardFront(true)}<div class="side">${annot([["①",S.b1],["②",S.b2],["③",S.b3],["④",S.b4],["⑤",S.b5],["⑥",S.b6],["⑦",S.b7]])}<ul class="pl2"><li>${J(S.noSama)}</li><li>${J(S.kansu)}</li></ul></div></div>
  ${kot(S2.k4,S2.k1)}${ruler()}
 </section>`;
-const page9 = `<section class="page fix">${head(10, S.p9, ap(["address"]))}<p class="lead">${J(S.lead9)}</p>
+const page9 = `<section class="page fix">${head(13, S.p9, ap(["address"]))}<p class="lead">${J(S.lead9)}</p>
  <div class="cw">${cardFront(false)}<div class="side"><h4 class="oh">${J(S.order)}</h4>${annot([["①",S.b1],["②",S.b2],["③",S.b3],["④",S.b4],["⑤",S.b5],["⑥",S.b6]])}<ul class="pl2"><li>${J(S2.two)}</li></ul></div></div>${ruler()}
 </section>`;
-const page10 = `<section class="page">${head(11, S.p10, ap(["write","address"]))}
+const page10 = `<section class="page">${head(14, S.p10, ap(["write","address"]))}
  <ol class="steps">${[S.s1,S.s2,S.s3,S.s4].map(o=>`<li>${J(o)}</li>`).join("")}</ol>
  <h3 class="sub">${J(S.check)}</h3>
  <ul class="cklist">${S.checks.map(c=>`<li>${ck(false)}<div>${J(c)}</div></li>`).join("")}</ul>
@@ -432,7 +432,7 @@ function errCard(){
   return h + `</div>`;
 }
 const SEQ = [["ことしも よろしく おねがいします。",3],["あけまして おめでとうございます",1],[SN,5],["いつも ありがとうございます。",2],[DATE_PLAIN,4]];
-const page11 = `<section class="page">${head(12, S2.p11, `<span class="apref"><b>${rb(AP.ja)}▶</b>1 ${rb(TABN.words.ja)}・${rb(TABN.address.ja)}　2 ${rb(TABN.words.ja)}・${rb(TABN.quiz.ja)}　3 ${rb(TABN.parts.ja)}　4 ${rb(TABN.words.ja)}・${rb(TABN.parts.ja)}・${rb(TABN.write.ja)}　5 ${rb(TABN.write.ja)}</span>`)}
+const page11 = `<section class="page">${head(17, S2.p11, `<span class="apref"><b>${rb(AP.ja)}▶</b>1 ${rb(TABN.words.ja)}・${rb(TABN.address.ja)}　2 ${rb(TABN.words.ja)}・${rb(TABN.quiz.ja)}　3 ${rb(TABN.parts.ja)}　4 ${rb(TABN.words.ja)}・${rb(TABN.parts.ja)}・${rb(TABN.write.ja)}　5 ${rb(TABN.write.ja)}</span>`)}
  ${tq(1, tagK, S2.tq1, `<div class="prs">${pair(S2.tq1a,"あけましておめでとうございます。","あけましておめでとうございます",1,"wide")}${pair(S2.tq1b,"{山田|やまだ}{花子|はなこ}　{先生様|せんせいさま}","{山田|やまだ}{花子|はなこ}　{先生|せんせい}",1)}${pair(S2.tq1c,["{丁目|ちょうめ}","{番|ばん}","{号|ごう}"],1)}${pair(S2.tq1d,"うら","おもて",1)}${pair(S2.tq1e,"{都道府県|とどうふけん}・{市区町村|しくちょうそん}","{丁目|ちょうめ}・{番|ばん}・{号|ごう}",0)}</div>`, ap(["words","address"]))}
  ${tq(2, tagK, S2.tq2, `<div class="rw"><p>いつも ありがとう。　→　<span class="hb l">${ans("いつも ありがとうございます。")}</span></p><p>ことしも よろしくね。　→　<span class="hb l">${ans("ことしも よろしく おねがいします。")}</span></p></div>`, ap(["words","quiz"]))}
  ${tq(3, tagS, S2.tq3, `<div class="seq">${SEQ.map(([t,n])=>`<p>（<span class="sq">${ans(n)}</span>）${esc(t)}</p>`).join("")}</div>`, ap(["parts"]))}
@@ -440,25 +440,189 @@ const page11 = `<section class="page">${head(12, S2.p11, `<span class="apref"><b
  ${tq(5, tagS, S2.tq5, `<p class="note">（れい）ことしは ＿＿＿＿を がんばります。</p><div class="lines">${KEY?`<div><span class="ans">（れい）ことしは かんじを がんばります。※「です・ます」で、がんばりたい ことが 1つ はっきり {書|か}けて いれば よい。</span></div><div></div>`.replace("{書|か}","書"):"<div></div><div></div>"}</div>`, ap(["write"],"{主文|しゅぶん}：お{礼|れい}と {今年|ことし}の こと"))}
 </section>`;
 
+/* ---------- 追加ページ（2026-12-25：アプリで学ぶのに、ワークシートになかった内容） ---------- */
+const S3 = {
+  p1b:T("①（2） お{正月|しょうがつ}と {年賀状|ねんがじょう}の こと","① (2) More about New Year and nengajō","①（2）关于新年和年贺状","① (2) Thêm về năm mới và nengajō","① (२) नयाँ वर्ष र नेन्गाजोबारे थप","① (၂) နှစ်သစ်နှင့် နင်ဂါဂျောအကြောင်း ထပ်မံ","① (২) নববর্ষ ও নেনগাজো সম্পর্কে আরও"),
+  hist:T("むかしは、お{正月|しょうがつ}に お{世話|せわ}に なった {人|ひと}の {家|いえ}へ あいさつに {行|い}きました。{遠|とお}くて {会|あ}えない {人|ひと}には、あいさつの {手紙|てがみ}を {書|か}きました。これが {年賀状|ねんがじょう}の はじまりと いわれます。",
+    "Long ago, people visited the homes of those who had helped them to greet them at New Year. To people who lived too far away to visit, they wrote greeting letters. This is said to be the beginning of nengajō.",
+    "从前，新年时人们会去关照过自己的人家里拜年。对住得远、见不到的人，就写问候信。据说这就是年贺状的起源。",
+    "Ngày xưa, dịp năm mới người ta đến nhà những người đã giúp đỡ mình để chúc Tết. Với người ở xa không gặp được thì viết thư chúc mừng. Người ta cho rằng đó là khởi nguồn của nengajō.",
+    "पहिले नयाँ वर्षमा मानिसहरू आफूलाई सहयोग गर्ने व्यक्तिको घरमा शुभकामना दिन जान्थे। टाढा भएर भेट्न नसकिनेलाई शुभकामना पत्र लेख्थे। यसैलाई नेन्गाजोको सुरुवात भनिन्छ।",
+    "ရှေးက နှစ်သစ်ကူးတွင် မိမိကို ကူညီခဲ့သူများ၏ အိမ်သို့ နှုတ်ခွန်းဆက်ရန် သွားကြသည်။ အဝေးရောက်၍ မတွေ့နိုင်သူများထံ နှုတ်ခွန်းဆက်စာ ရေးကြသည်။ ယင်းသည် နင်ဂါဂျော၏ အစဟု ဆိုကြသည်။",
+    "আগে নববর্ষে মানুষ যাঁরা সাহায্য করেছেন তাঁদের বাড়িতে শুভেচ্ছা জানাতে যেত। দূরে থাকায় দেখা করা যায় না এমন মানুষকে শুভেচ্ছার চিঠি লিখত। এটিকেই নেনগাজোর শুরু বলা হয়।"),
+  hCard:T("{年賀|ねんが}はがきと ふつうの はがき","Nenga hagaki and ordinary postcards","年贺明信片和普通明信片","Bưu thiếp năm mới và bưu thiếp thường","नेन्गा हागाकी र साधारण पोस्टकार्ड","နှစ်သစ်ပို့စကတ်နှင့် သာမန်ပို့စကတ်","নেনগা হাগাকি ও সাধারণ পোস্টকার্ড"),
+  card1:T("{切手|きって}が {印刷|いんさつ}されて います（{切手|きって}を はらなくて いい）。","The stamp is already printed on it (no stamp needed).","已经印好邮票（不用贴邮票）。","Đã in sẵn tem (không cần dán tem).","टिकट छापिएको हुन्छ (टिकट टाँस्नु पर्दैन)।","တံဆိပ်ခေါင်း ပုံနှိပ်ပြီးသား ဖြစ်သည် (ကပ်ရန် မလို)။","ডাকটিকিট আগেই ছাপা থাকে (লাগাতে হয় না)।"),
+  card2:T("「{年賀|ねんが}」と {書|か}いて あるので、1{月|がつ}1{日|ついたち}に とどきます。","It is marked 年賀, so it is delivered on January 1.","上面写着“年贺”，所以会在1月1日送到。","Có ghi chữ “年賀” nên được phát vào ngày 1/1.","यसमा “年賀” लेखिएको हुनाले जनवरी १ मा पुग्छ।","“年賀” ဟု ရေးထားသဖြင့် ဇန်နဝါရီ ၁ ရက်တွင် ရောက်သည်။","এতে “年賀” লেখা থাকে, তাই ১ জানুয়ারি পৌঁছায়।"),
+  card3:T("お{年玉|としだま}くじの {番号|ばんごう}が ついて います。","It has a New Year lottery number.","附有压岁钱抽奖号码。","Có số xổ số năm mới.","यसमा नयाँ वर्षको चिट्ठा नम्बर हुन्छ।","နှစ်သစ် ထီနံပါတ် ပါသည်။","এতে নববর্ষের লটারি নম্বর থাকে।"),
+  cardH:T("{年賀|ねんが}はがき（{郵便局|ゆうびんきょく}・コンビニで {買|か}う）","Nenga hagaki (sold at post offices and convenience stores)","年贺明信片（在邮局、便利店买）","Bưu thiếp năm mới (mua ở bưu điện, cửa hàng tiện lợi)","नेन्गा हागाकी (हुलाक कार्यालय र कन्भिनियन्स स्टोरमा पाइन्छ)","နှစ်သစ်ပို့စကတ် (စာတိုက်၊ ကွန်ဗီနီယန့်စတိုးတွင် ဝယ်ရ)","নেনগা হাগাকি (ডাকঘর ও কনভেনিয়েন্স স্টোরে কেনা যায়)"),
+  cardQ:T("ふつうの はがきで {出|だ}す ときは、{切手|きって}を はって、{切手|きって}の {下|した}に {赤|あか}で なんと {書|か}きますか。","When you send an ordinary postcard, you put on a stamp. What do you write in red under the stamp?","用普通明信片寄时，贴上邮票，在邮票下方用红字写什么？","Khi gửi bằng bưu thiếp thường, bạn dán tem. Bạn viết gì bằng màu đỏ dưới tem?","साधारण पोस्टकार्ड पठाउँदा टिकट टाँसेर टिकटमुनि रातोले के लेख्ने?","သာမန်ပို့စကတ်ဖြင့် ပို့လျှင် တံဆိပ်ခေါင်းကပ်ပြီး ယင်းအောက်တွင် အနီဖြင့် ဘာရေးမလဲ။","সাধারণ পোস্টকার্ডে পাঠালে ডাকটিকিট লাগিয়ে তার নিচে লাল কালিতে কী লিখবেন?"),
+  hEto:T("{干支|えと}（{十二支|じゅうにし}）","The zodiac (the twelve signs)","干支（十二生肖）","Can chi (12 con giáp)","बाह्र राशि जनावर","၁၂ ရာသီ တိရစ္ဆာန်","বারো রাশির প্রাণী"),
+  eto1:T("{十二支|じゅうにし}は 12の {動物|どうぶつ}です。{年|とし}ごとに じゅんばんに かわります。{年賀状|ねんがじょう}には、その {年|とし}の {動物|どうぶつ}の {絵|え}を よく かきます。","The twelve signs are 12 animals that change in order every year. People often draw that year's animal on their nengajō.","十二支是12种动物，每年按顺序轮换。年贺状上常画当年的动物。","Mười hai chi là 12 con vật, lần lượt thay đổi theo từng năm. Trên nengajō người ta thường vẽ con vật của năm đó.","बाह्र राशिमा १२ जनावर छन्, हरेक वर्ष क्रमैसँग बदलिन्छन्। नेन्गाजोमा प्रायः त्यस वर्षको जनावरको चित्र कोरिन्छ।","၁၂ ရာသီသည် နှစ်စဉ် အစဉ်လိုက် ပြောင်းသော တိရစ္ဆာန် ၁၂ မျိုး ဖြစ်သည်။ နင်ဂါဂျောတွင် ထိုနှစ်၏ တိရစ္ဆာန်ပုံကို မကြာခဏ ဆွဲသည်။","বারো রাশি হলো ১২টি প্রাণী, প্রতি বছর ক্রমানুসারে বদলায়। নেনগাজোতে প্রায়ই সেই বছরের প্রাণীর ছবি আঁকা হয়।"),
+  etoQ:T(`${Y}{年|ねん}は「${E.a}」です。${Y+1}{年|ねん}は なんですか。`,`${Y} is the ${E.en}. What is ${Y+1}?`,`${Y}年是${E.zh}。${Y+1}年是什么？`,`Năm ${Y} là con ${E.vJ}. Năm ${Y+1} là con gì?`,`सन् ${ld(Y,"ne")} ${E.ne} हो। सन् ${ld(Y+1,"ne")} कुन हो?`,`${ld(Y,"my")} ခုနှစ်သည် ${E.my} ဖြစ်သည်။ ${ld(Y+1,"my")} ခုနှစ်က ဘာလဲ။`,`${ld(Y,"bn")} সাল ${E.bn}। ${ld(Y+1,"bn")} সাল কী?`),
+  hKoyomi:T("こよみと お{正月|しょうがつ}","Calendars and New Year","历法与新年","Lịch và năm mới","पात्रो र नयाँ वर्ष","ပြက္ခဒိန်နှင့် နှစ်သစ်","পঞ্জিকা ও নববর্ষ"),
+  ko1:T("{日本|にほん}は 1873{年|ねん}（{明治|めいじ}6{年|ねん}）から {太陽暦|たいようれき}（グレゴリオ{暦|れき}）を {使|つか}って います。だから お{正月|しょうがつ}は 1{月|がつ}1{日|ついたち}です。","Since 1873 (Meiji 6), Japan has used the solar (Gregorian) calendar, so New Year is January 1.","日本从1873年（明治6年）起使用太阳历（格里高利历），所以新年是1月1日。","Từ năm 1873 (Minh Trị thứ 6), Nhật Bản dùng dương lịch (lịch Gregory), nên năm mới là ngày 1/1.","जापानले सन् १८७३ (मेइजी ६) देखि सौर्य (ग्रेगोरियन) पात्रो प्रयोग गर्छ, त्यसैले नयाँ वर्ष जनवरी १ हो।","ဂျပန်သည် ၁၈၇၃ ခုနှစ် (မေဂျိ ၆) မှစ၍ နေပြက္ခဒိန် (ဂရီဂိုရီယန်) ကို သုံးသဖြင့် နှစ်သစ်ကူးမှာ ဇန်နဝါရီ ၁ ရက် ဖြစ်သည်။","জাপান ১৮৭৩ সাল (মেইজি ৬) থেকে সৌর (গ্রেগরীয়) পঞ্জিকা ব্যবহার করে, তাই নববর্ষ ১ জানুয়ারি।"),
+  ko2:T("{中国|ちゅうごく}の {春節|しゅんせつ}や ベトナムの テトは、{旧暦|きゅうれき}の お{正月|しょうがつ}です（1{月|がつ}の おわり〜2{月|がつ}ごろ）。","China's Spring Festival and Vietnam's Tết are New Year in the traditional (lunar) calendar (late January to February).","中国的春节和越南的“Tết”是旧历（农历）新年（1月下旬至2月前后）。","Xuân Tiết của Trung Quốc và Tết của Việt Nam là năm mới theo âm lịch (khoảng cuối tháng 1 đến tháng 2).","चीनको वसन्त उत्सव र भियतनामको तेत पुरानो (चन्द्र) पात्रोको नयाँ वर्ष हुन् (जनवरीको अन्त्यदेखि फेब्रुअरीतिर)।","တရုတ်၏ နွေဦးပွဲတော်နှင့် ဗီယက်နမ်၏ တက်ပွဲသည် လပြက္ခဒိန် နှစ်သစ်ကူး ဖြစ်သည် (ဇန်နဝါရီလကုန်မှ ဖေဖော်ဝါရီလခန့်)။","চীনের বসন্ত উৎসব ও ভিয়েতনামের তেত হলো পুরোনো (চান্দ্র) পঞ্জিকার নববর্ষ (জানুয়ারির শেষ থেকে ফেব্রুয়ারি)।"),
+  o1c:T("{年賀|ねんが}はがきは {切手|きって}が いらない。ふつうの はがきは {切手|きって}の {下|した}に {赤|あか}で「{年賀|ねんが}」。","Nenga hagaki need no stamp. On an ordinary postcard, write 年賀 in red under the stamp.","年贺明信片不用贴邮票。普通明信片要在邮票下方用红字写“年贺”。","Bưu thiếp năm mới không cần tem. Bưu thiếp thường thì viết “年賀” màu đỏ dưới tem.","नेन्गा हागाकीमा टिकट चाहिँदैन। साधारण पोस्टकार्डमा टिकटमुनि रातोले “年賀”।","နှစ်သစ်ပို့စကတ်တွင် တံဆိပ်ခေါင်း မလို။ သာမန်ပို့စကတ်တွင် တံဆိပ်ခေါင်းအောက် အနီဖြင့် “年賀”။","নেনগা হাগাকিতে ডাকটিকিট লাগে না। সাধারণ পোস্টকার্ডে টিকিটের নিচে লাল কালিতে “年賀”।"),
+  // ④（2）
+  p4b:T("④（2） ことばの きまり","④ (2) Rules for words","④（2）用词的规则","④ (2) Quy tắc dùng từ","④ (२) शब्दका नियम","④ (၂) စကားလုံး စည်းမျဉ်း","④ (২) শব্দের নিয়ম"),
+  hParts:T("{年賀状|ねんがじょう}の 4つの ぶぶんの なまえ","The names of the four parts of a nengajō","年贺状四个部分的名称","Tên 4 phần của nengajō","नेन्गाजोका चार भागका नाम","နင်ဂါဂျော၏ အပိုင်း ၄ ပိုင်း၏ အမည်","নেনগাজোর চার অংশের নাম"),
+  hGashi:T("はじめの ことば（{賀詞|がし}）の いろいろ","Different opening greetings (gashi)","各种开头的话（贺词）","Các lời mở đầu (lời chúc) khác nhau","विभिन्न सुरुका शब्द (शुभकामना)","အစစကား (နှုတ်ခွန်းဆက်) အမျိုးမျိုး","বিভিন্ন শুরুর কথা (শুভেচ্ছা)"),
+  gUp:T("だれにでも（{先生|せんせい}にも）","anyone (teachers too)","对谁都可以（也可写给老师）","ai cũng được (cả thầy cô)","जोसुकैलाई (शिक्षकलाई पनि)","မည်သူမဆို (ဆရာထံလည်း)","যে কাউকে (শিক্ষককেও)"),
+  gPeer:T("ともだち・かぞくに","to friends and family","给朋友、家人","gửi bạn bè, gia đình","साथी र परिवारलाई","သူငယ်ချင်း၊ မိသားစုထံ","বন্ধু ও পরিবারকে"),
+  hNg:T("{気|き}を つける ことば","Words to be careful with","要注意的词","Những từ cần chú ý","ध्यान दिनुपर्ने शब्द","သတိထားရမည့် စကားလုံး","সাবধানে ব্যবহারের শব্দ"),
+  ngQ:T("「{去年|きょねん}」の かわりに {書|か}く ことばは？","What word do you write instead of 去年?","用什么词代替“去年”？","Viết từ gì thay cho “去年”?","去年 को सट्टा कुन शब्द लेख्ने?","去年 အစား ဘာစကားလုံး ရေးမလဲ။","去年-এর বদলে কোন শব্দ লিখবেন?"),
+  hDate:T("ひづけ：「{元旦|がんたん}」と「{正月|しょうがつ}」","The date: 元旦 and 正月","日期：“元旦”和“正月”","Ngày tháng: 元旦 và 正月","मिति: 元旦 र 正月","ရက်စွဲ: 元旦 နှင့် 正月","তারিখ: 元旦 ও 正月"),
+  hDir:T("たてがきと よこがき","Vertical and horizontal writing","竖写和横写","Viết dọc và viết ngang","ठाडो र तेर्सो लेखाइ","ဒေါင်လိုက်နှင့် အလျားလိုက် ရေးခြင်း","উল্লম্ব ও আনুভূমিক লেখা"),
+  dir:T("{年賀状|ねんがじょう}は たてがきが {多|おお}いですが、よこがきで {書|か}いても いいです。","Nengajō are usually written vertically, but you may also write horizontally.","年贺状多为竖写，但横写也可以。","Nengajō thường viết dọc, nhưng viết ngang cũng được.","नेन्गाजो प्रायः ठाडो लेखिन्छ, तर तेर्सो लेखे पनि हुन्छ।","နင်ဂါဂျောကို ဒေါင်လိုက် ရေးလေ့ရှိသော်လည်း အလျားလိုက် ရေးလည်း ရသည်။","নেনগাজো সাধারণত উল্লম্বভাবে লেখা হয়, তবে আনুভূমিকভাবেও লেখা যায়।"),
+  hFutsu:T("{先生|せんせい}には、こんな ことばも {使|つか}えます（ふつうの {書|か}き{方|かた}）","For teachers, you can also use these (standard style)","写给老师，还可以用这些话（普通写法）","Với thầy cô, cũng có thể dùng những câu này (cách viết thông thường)","शिक्षकलाई यी शब्द पनि प्रयोग गर्न सकिन्छ (साधारण शैली)","ဆရာထံ ဤစကားများကိုလည်း သုံးနိုင်သည် (ပုံမှန်ရေးနည်း)","শিক্ষককে এগুলোও লিখতে পারেন (সাধারণ রীতি)"),
+  o4c:T("{目上|めうえ}の {人|ひと}（{先生|せんせい}など）には、4{文字|もじ}{以上|いじょう}の {賀詞|がし}。","For people above you (such as teachers), use a greeting of 4 or more characters.","写给长辈或老师，用四个字以上的贺词。","Với người trên (như thầy cô), dùng lời chúc từ 4 chữ trở lên.","ठूला मानिसलाई (जस्तै शिक्षक) ४ वा बढी अक्षरको शुभकामना।","အထက်လူကြီး (ဆရာ စသည်) ထံ စာလုံး ၄ လုံးနှင့်အထက် နှုတ်ခွန်းဆက်။","বড়দের (যেমন শিক্ষক) ৪ বা তার বেশি অক্ষরের শুভেচ্ছা।"),
+  o4d:T("「{去年|きょねん}」では なく「{昨年|さくねん}」。","Not 去年, but 昨年.","不用“去年”，用“昨年”。","Không dùng 去年 mà dùng 昨年.","去年 होइन, 昨年।","去年 မဟုတ်ဘဲ 昨年။","去年 নয়, 昨年।"),
+  o4e:T("4つの ぶぶん：{前文|ぜんぶん}・{主文|しゅぶん}・{末文|まつぶん}・{後付|あとづ}け","The four parts: zenbun, shubun, matsubun, atozuke","四个部分：前文、主文、末文、后附","4 phần: 前文・主文・末文・後付け","चार भाग: 前文・主文・末文・後付け","အပိုင်း ၄ ပိုင်း: 前文・主文・末文・後付け","চার অংশ: 前文・主文・末文・後付け"),
+  p4c:T("④（3） ひづけと、もっと ていねいな {書|か}き{方|かた}","④ (3) The date and a more formal style","④（3）日期和更礼貌的写法","④ (3) Ngày tháng và cách viết trang trọng hơn","④ (३) मिति र अझ शिष्ट शैली","④ (၃) ရက်စွဲနှင့် ပို၍ ယဉ်ကျေးသော ရေးနည်း","④ (৩) তারিখ ও আরও ভদ্র রীতি"),
+  futsuW:T("{先生|せんせい}への {年賀状|ねんがじょう}の なか（{主文|しゅぶん}）を、ふつうの {書|か}き{方|かた}で {書|か}いて みよう。","Write the main text of a nengajō to your teacher in the standard style.","用普通写法写一写给老师的年贺状的中间部分（主文）。","Viết thử phần chính của nengajō gửi thầy cô theo cách viết thông thường.","शिक्षकलाई पठाउने नेन्गाजोको मुख्य भाग साधारण शैलीमा लेखेर हेर्नुहोस्।","ဆရာထံ ပို့မည့် နင်ဂါဂျော၏ အလယ်ပိုင်း (主文) ကို ပုံမှန်ရေးနည်းဖြင့် ရေးကြည့်ပါ။","শিক্ষককে পাঠানো নেনগাজোর মূল অংশ সাধারণ রীতিতে লিখে দেখুন।"),
+  o4f:T("1{月|がつ}1{日|ついたち}に とどくなら「{元旦|がんたん}」、それより あとなら「{正月|しょうがつ}」。","If it arrives on Jan 1, write 元旦; if later, write 正月.","1月1日送达写“元旦”，之后送达写“正月”。","Đến ngày 1/1 thì ghi 元旦, đến sau thì ghi 正月.","जनवरी १ मा पुग्ने भए 元旦, पछि पुग्ने भए 正月।","ဇန်နဝါရီ ၁ ရက်တွင် ရောက်လျှင် 元旦၊ နောက်ကျလျှင် 正月။","১ জানুয়ারিতে পৌঁছালে 元旦, পরে হলে 正月।"),
+  // ⑩（2）
+  p10b:T("⑩（2） {喪中|もちゅう}はがきと {寒中見舞|かんちゅうみま}い","⑩ (2) Mourning notices and midwinter greetings","⑩（2）丧中明信片与寒中问候","⑩ (2) Thiệp báo tang và thiệp thăm hỏi mùa đông","⑩ (२) शोक सूचना र जाडोको शुभकामना","⑩ (၂) ဝမ်းနည်းကြောင်းကတ်နှင့် ဆောင်းရာသီကတ်","⑩ (২) শোকের কার্ড ও শীতের শুভেচ্ছা"),
+  mo1:T("この 1{年|ねん}の あいだに {家族|かぞく}が {亡|な}くなった {人|ひと}は、{年賀状|ねんがじょう}を {出|だ}しません。","People whose family member died within the past year do not send nengajō.","这一年里有家人去世的人，不寄年贺状。","Người có người thân qua đời trong năm không gửi nengajō.","यो एक वर्षभित्र परिवारका सदस्य बितेका मानिसले नेन्गाजो पठाउँदैनन्।","ယခုနှစ်အတွင်း မိသားစုဝင် ကွယ်လွန်ခဲ့သူသည် နင်ဂါဂျော မပို့ပါ။","এ বছরের মধ্যে পরিবারের কেউ মারা গেলে নেনগাজো পাঠানো হয় না।"),
+  mo2:T("かわりに 11{月|がつ}{中|なか}ごろ〜12{月|がつ}の はじめに「{喪中|もちゅう}はがき」を {出|だ}して、{新年|しんねん}の あいさつを しない ことを しらせます。","Instead, from mid-November to early December, they send a mochū hagaki to say they will not send New Year greetings.","而是在11月中旬到12月初寄出“丧中明信片”，告知对方不进行新年问候。","Thay vào đó, từ giữa tháng 11 đến đầu tháng 12, họ gửi “thiệp báo tang” để báo rằng sẽ không gửi lời chúc năm mới.","बरु नोभेम्बरको मध्यदेखि डिसेम्बरको सुरुसम्म “मोचू हागाकी” पठाएर नयाँ वर्षको शुभकामना नदिने जानकारी दिन्छन्।","ယင်းအစား နိုဝင်ဘာလလယ်မှ ဒီဇင်ဘာအစောပိုင်းအတွင်း “မိုချူး ဟာဂါကိ” ပို့၍ နှစ်သစ်နှုတ်ခွန်းဆက် မပြုကြောင်း အသိပေးသည်။","বদলে নভেম্বরের মাঝামাঝি থেকে ডিসেম্বরের শুরুতে “মোচু হাগাকি” পাঠিয়ে জানান যে নববর্ষের শুভেচ্ছা দেবেন না।"),
+  mo3:T("{喪中|もちゅう}はがきを もらったら、その {人|ひと}には {年賀状|ねんがじょう}を {出|だ}しません。1{月|がつ}8{日|ようか}から 2{月|がつ}3{日|みっか}ごろ（{立春|りっしゅん}の {前|まえ}の {日|ひ}）までに「{寒中見舞|かんちゅうみま}い」を {出|だ}します。","If you receive a mochū hagaki, don't send that person a nengajō. Send a kanchū mimai (midwinter greeting) between Jan 8 and about Feb 3 (the day before Risshun).","收到丧中明信片后，不给对方寄年贺状，而在1月8日至2月3日左右（立春前一天）之间寄“寒中问候”。","Nếu nhận được thiệp báo tang, đừng gửi nengajō cho người đó. Hãy gửi “kanchū mimai” (thiệp thăm hỏi mùa đông) từ ngày 8/1 đến khoảng 3/2 (ngày trước Lập xuân).","मोचू हागाकी पाउनुभयो भने ती व्यक्तिलाई नेन्गाजो नपठाउनुहोस्। जनवरी ८ देखि फेब्रुअरी ३ तिर (रिस्सुनको अघिल्लो दिन) सम्म “कान्चू मिमाई” पठाउनुहोस्।","မိုချူး ဟာဂါကိ ရရှိလျှင် ထိုသူထံ နင်ဂါဂျော မပို့ပါနှင့်။ ဇန်နဝါရီ ၈ ရက်မှ ဖေဖော်ဝါရီ ၃ ရက်ခန့် (ရစ်ရှွန်း မတိုင်မီနေ့) အထိ “ကန်ချူး မိမိုင်း” ပို့ပါ။","মোচু হাগাকি পেলে সেই ব্যক্তিকে নেনগাজো পাঠাবেন না। ৮ জানুয়ারি থেকে প্রায় ৩ ফেব্রুয়ারি (রিশশুনের আগের দিন) পর্যন্ত “কানচু মিমাই” পাঠান।"),
+  mo4:T("1{月|がつ}7{日|なのか}を すぎて {年賀状|ねんがじょう}の {返事|へんじ}を {出|だ}す ときも、「{寒中見舞|かんちゅうみま}い」に します。","When you reply to a nengajō after Jan 7, also send a kanchū mimai.","过了1月7日再回复年贺状时，也改寄“寒中问候”。","Khi trả lời nengajō sau ngày 7/1 cũng gửi “kanchū mimai”.","जनवरी ७ पछि नेन्गाजोको जवाफ दिँदा पनि “कान्चू मिमाई” पठाउनुहोस्।","ဇန်နဝါရီ ၇ ရက်ကျော်မှ နင်ဂါဂျောကို ပြန်စာရေးလျှင်လည်း “ကန်ချူး မိမိုင်း” ပို့ပါ။","৭ জানুয়ারির পরে নেনগাজোর উত্তর দিলেও “কানচু মিমাই” পাঠান।"),
+  mo5:T("{喪中|もちゅう}はがきと {寒中見舞|かんちゅうみま}いには、「おめでとう」「{年賀|ねんが}」などの お{祝|いわ}いの ことばを {書|か}きません。","Don't write words of celebration such as おめでとう or 年賀 on a mochū hagaki or a kanchū mimai.","丧中明信片和寒中问候里，不写“おめでとう”“年贺”等祝贺的话。","Trên thiệp báo tang và kanchū mimai, không viết lời chúc mừng như おめでとう hay 年賀.","मोचू हागाकी र कान्चू मिमाईमा おめでとう वा 年賀 जस्ता बधाईका शब्द नलेख्नुहोस्।","မိုချူး ဟာဂါကိနှင့် ကန်ချူး မိမိုင်းတွင် おめでとう၊ 年賀 စသော ဂုဏ်ပြုစကား မရေးပါ။","মোচু হাগাকি ও কানচু মিমাইতে おめでとう বা 年賀-এর মতো অভিনন্দনের শব্দ লিখবেন না।"),
+  tlM:T("11{月|がつ}{中|なか}ごろ〜12{月|がつ}はじめ","mid-Nov – early Dec","11月中旬～12月初","giữa 11 – đầu 12","नोभेम्बर मध्य–डिसेम्बर सुरु","နိုဝင်ဘာလလယ်–ဒီဇင်ဘာအစ","নভেম্বরের মাঝ–ডিসেম্বরের শুরু"),
+  tlN:T("1{月|がつ}1{日|ついたち}〜7{日|なのか}","Jan 1–7","1月1日～7日","1/1 – 7/1","जनवरी १–७","ဇန်နဝါရီ ၁–၇","১–৭ জানুয়ারি"),
+  tlK:T("1{月|がつ}8{日|ようか}〜2{月|がつ}3{日|みっか}ごろ","Jan 8 – about Feb 3","1月8日～2月3日前后","8/1 – khoảng 3/2","जनवरी ८–फेब्रुअरी ३ तिर","ဇန်နဝါရီ ၈–ဖေဖော်ဝါရီ ၃ ခန့်","৮ জানুয়ারি–প্রায় ৩ ফেব্রুয়ারি"),
+  nMochu:T("{喪中|もちゅう}はがき","mochū hagaki (mourning notice)","丧中明信片","thiệp báo tang","शोक सूचना कार्ड","ဝမ်းနည်းကြောင်း ကတ်","শোকের কার্ড"),
+  nNenga:T("{年賀状|ねんがじょう}","nengajō","年贺状","nengajō","नेन्गाजो","နင်ဂါဂျော","নেনগাজো"),
+  nKanchu:T("{寒中見舞|かんちゅうみま}い","kanchū mimai (midwinter greeting)","寒中问候","thiệp thăm hỏi mùa đông","जाडोको शुभकामना","ဆောင်းရာသီ နှုတ်ခွန်းဆက်","শীতের শুভেচ্ছা"),
+  kmH:T("{寒中見舞|かんちゅうみま}いを {書|か}いて みよう：{使|つか}う {文|ぶん}に ✓を つけよう","Let's write a kanchū mimai: tick the sentences you will use","写一写寒中问候：在要用的句子上打✓","Hãy viết kanchū mimai: đánh dấu ✓ vào câu sẽ dùng","कान्चू मिमाई लेखौँ: प्रयोग गर्ने वाक्यमा ✓ लगाउनुहोस्","ကန်ချူး မိမိုင်း ရေးကြည့်ရအောင်- သုံးမည့် စာကြောင်းကို ✓ ခြစ်ပါ","কানচু মিমাই লিখে দেখি: যে বাক্যগুলো ব্যবহার করবেন তাতে ✓ দিন"),
+  kmW:T("えらんだ {文|ぶん}を じゅんばんに {書|か}こう","Write the sentences you chose, in order","按顺序写出你选的句子","Viết các câu đã chọn theo thứ tự","छानेका वाक्य क्रमैसँग लेख्नुहोस्","ရွေးထားသော စာကြောင်းများကို အစဉ်လိုက် ရေးပါ","বেছে নেওয়া বাক্যগুলো ক্রম অনুযায়ী লিখুন"),
+  o10a:T("{喪中|もちゅう}はがきを もらったら {年賀状|ねんがじょう}は {出|だ}さない。1{月|がつ}8{日|ようか}すぎに「{寒中見舞|かんちゅうみま}い」。","If you receive a mochū hagaki, don't send a nengajō. Send a kanchū mimai after Jan 8.","收到丧中明信片就不寄年贺状，1月8日以后寄“寒中问候”。","Nhận thiệp báo tang thì không gửi nengajō; sau 8/1 gửi “kanchū mimai”.","मोचू हागाकी पाएपछि नेन्गाजो नपठाउने। जनवरी ८ पछि “कान्चू मिमाई”।","မိုချူး ဟာဂါကိ ရလျှင် နင်ဂါဂျော မပို့။ ဇန်နဝါရီ ၈ ရက်နောက် “ကန်ချူး မိမိုင်း”။","মোচু হাগাকি পেলে নেনগাজো নয়; ৮ জানুয়ারির পরে “কানচু মিমাই”।"),
+  // ⑩（3）
+  p10c:T("⑩（3） はがき・メール・SNSで くらべよう","⑩ (3) Compare: postcard, email, social media","⑩（3）比较：明信片、邮件、社交软件","⑩ (3) So sánh: bưu thiếp, email, mạng xã hội","⑩ (३) तुलना: पोस्टकार्ड, इमेल, सामाजिक सञ्जाल","⑩ (၃) ပို့စကတ်၊ အီးမေးလ်၊ SNS နှိုင်းယှဉ်ကြည့်ရအောင်","⑩ (৩) তুলনা: পোস্টকার্ড, ইমেল, সামাজিক মাধ্যম"),
+  cmpCard:T("はがき（{先生|せんせい}あて）","Postcard (to a teacher)","明信片（写给老师）","Bưu thiếp (gửi thầy cô)","पोस्टकार्ड (शिक्षकलाई)","ပို့စကတ် (ဆရာထံ)","পোস্টকার্ড (শিক্ষককে)"),
+  cmpMail:T("メール（{先生|せんせい}あて）","Email (to a teacher)","邮件（写给老师）","Email (gửi thầy cô)","इमेल (शिक्षकलाई)","အီးမေးလ် (ဆရာထံ)","ইমেল (শিক্ষককে)"),
+  cmpSns:T("メッセージ（{友|とも}だちあて）","Message (to a friend)","消息（写给朋友）","Tin nhắn (gửi bạn)","सन्देश (साथीलाई)","မက်ဆေ့ချ် (သူငယ်ချင်းထံ)","বার্তা (বন্ধুকে)"),
+  snsW:T("{友|とも}だちに おくる メッセージを {書|か}いて みよう","Write a message to send to a friend","写一条发给朋友的消息","Viết thử tin nhắn gửi bạn","साथीलाई पठाउने सन्देश लेखेर हेर्नुहोस्","သူငယ်ချင်းထံ ပို့မည့် မက်ဆေ့ချ် ရေးကြည့်ပါ","বন্ধুকে পাঠানোর একটি বার্তা লিখে দেখুন"),
+  o10b:T("{相手|あいて}と {使|つか}う もの（はがき・メール・SNS）に あわせて {書|か}き{方|かた}を かえる。","Change how you write to suit the person and the medium (postcard, email, social media).","根据对象和媒介（明信片、邮件、社交软件）改变写法。","Thay đổi cách viết cho phù hợp với người nhận và phương tiện (bưu thiếp, email, mạng xã hội).","व्यक्ति र माध्यम (पोस्टकार्ड, इमेल, सामाजिक सञ्जाल) अनुसार लेख्ने तरिका बदल्ने।","တစ်ဖက်လူနှင့် သုံးမည့်နည်း (ပို့စကတ်၊ အီးမေးလ်၊ SNS) နှင့် လိုက်အောင် ရေးပုံ ပြောင်းသည်။","ব্যক্তি ও মাধ্যম (পোস্টকার্ড, ইমেল, সামাজিক মাধ্যম) অনুযায়ী লেখার ধরন বদলান।"),
+  ivH:T("{家|いえ}の {人|ひと}や {近|ちか}くの {人|ひと}に {聞|き}いて みよう（{名前|なまえ}は {書|か}かなくて いいです）","Ask someone at home or nearby (you don't need to write their name)","问问家人或身边的人（不用写名字）","Hỏi người nhà hoặc người xung quanh (không cần ghi tên)","घरका वा नजिकका मानिसलाई सोधेर हेर्नुहोस् (नाम लेख्नु पर्दैन)","အိမ်ကလူ သို့မဟုတ် အနီးအနားကလူကို မေးကြည့်ပါ (အမည် မရေးလည်း ရသည်)","বাড়ির বা কাছের কাউকে জিজ্ঞেস করুন (নাম লিখতে হবে না)"),
+  // ⑪（2）
+  p11b:T("⑪ たしかめ もんだい（2）","⑪ Check questions (2)","⑪ 确认题（2）","⑪ Câu hỏi kiểm tra (2)","⑪ जाँच प्रश्न (२)","⑪ စစ်ဆေးမေးခွန်း (၂)","⑪ যাচাই প্রশ্ন (২)"),
+  uq1a:T("{先生|せんせい}に {書|か}く はじめの ことば","Opening words for a teacher","写给老师的开头的话","Lời mở đầu gửi thầy cô","शिक्षकलाई सुरुका शब्द","ဆရာထံ အစစကား","শিক্ষককে শুরুর কথা"),
+  uq1b:T("1{月|がつ}3{日|みっか}に とどく {年賀状|ねんがじょう}の ひづけ","The date on a nengajō that arrives on Jan 3","1月3日送达的年贺状的日期","Ngày ghi trên nengajō đến vào 3/1","जनवरी ३ मा पुग्ने नेन्गाजोको मिति","ဇန်နဝါရီ ၃ ရက်တွင် ရောက်မည့် နင်ဂါဂျော၏ ရက်စွဲ","৩ জানুয়ারিতে পৌঁছানো নেনগাজোর তারিখ"),
+  uq1c:T("1{月|がつ}10{日|とおか}に {出|だ}す {返事|へんじ}","A reply you send on Jan 10","1月10日寄出的回信","Thư trả lời gửi ngày 10/1","जनवरी १० मा पठाउने जवाफ","ဇန်နဝါရီ ၁၀ ရက်တွင် ပို့မည့် ပြန်စာ","১০ জানুয়ারিতে পাঠানো উত্তর"),
+  uq1d:T("{喪中|もちゅう}はがきを {出|だ}す ころ","When to send a mochū hagaki","寄丧中明信片的时间","Thời điểm gửi thiệp báo tang","मोचू हागाकी पठाउने समय","မိုချူး ဟာဂါကိ ပို့သည့်အချိန်","মোচু হাগাকি পাঠানোর সময়"),
+  uq2:T("ことばを なおそう。","Correct the word.","改正词语。","Sửa từ.","शब्द सच्याउनुहोस्।","စကားလုံးကို ပြင်ပါ။","শব্দটি ঠিক করুন।"),
+  uq3:T("4つの ぶぶんの なまえを {書|か}こう。（{前文|ぜんぶん}・{主文|しゅぶん}・{末文|まつぶん}・{後付|あとづ}け）","Write the names of the four parts. (前文・主文・末文・後付け)","写出四个部分的名称。（前文・主文・末文・後付け）","Viết tên 4 phần. (前文・主文・末文・後付け)","चार भागका नाम लेख्नुहोस्। (前文・主文・末文・後付け)","အပိုင်း ၄ ပိုင်း၏ အမည် ရေးပါ။ (前文・主文・末文・後付け)","চার অংশের নাম লিখুন। (前文・主文・末文・後付け)"),
+  uq4:T("（　）に ことばを {書|か}こう。","Fill in the brackets.","在（　）里填词。","Điền vào chỗ trống.","（　）मा शब्द लेख्नुहोस्।","（　）တွင် စကားလုံး ရေးပါ။","（　）-এ শব্দ লিখুন।"),
+  uq4a:T(`${Y}{年|ねん}は ${E.a}。${Y+1}{年|ねん}の {干支|えと}は（　　　　　）。`,`${Y} is the ${E.en}. The zodiac animal of ${Y+1} is (　　).`,`${Y}年是${E.zh}，${Y+1}年的生肖是（　　）。`,`Năm ${Y} là con ${E.vJ}. Con giáp năm ${Y+1} là (　　).`,`सन् ${ld(Y,"ne")} ${E.ne}। सन् ${ld(Y+1,"ne")} को राशि जनावर (　　)।`,`${ld(Y,"my")} ခုနှစ်သည် ${E.my}။ ${ld(Y+1,"my")} ခုနှစ်၏ တိရစ္ဆာန်မှာ (　　)။`,`${ld(Y,"bn")} সাল ${E.bn}। ${ld(Y+1,"bn")} সালের রাশি (　　)।`),
+  uq4b:T("ふつうの はがきを {年賀状|ねんがじょう}に する ときは、{切手|きって}の {下|した}に {赤|あか}で（　　　　）と {書|か}く。","To send an ordinary postcard as a nengajō, write (　　) in red under the stamp.","把普通明信片当年贺状寄时，在邮票下方用红字写（　　）。","Để gửi bưu thiếp thường làm nengajō, viết (　　) màu đỏ dưới tem.","साधारण पोस्टकार्डलाई नेन्गाजो बनाउन टिकटमुनि रातोले (　　) लेख्ने।","သာမန်ပို့စကတ်ကို နင်ဂါဂျောအဖြစ် ပို့ရန် တံဆိပ်ခေါင်းအောက်တွင် အနီဖြင့် (　　) ဟု ရေးသည်။","সাধারণ পোস্টকার্ডকে নেনগাজো করতে টিকিটের নিচে লাল কালিতে (　　) লিখুন।"),
+  uq5:T("メールや SNSより、はがきで {出|だ}す よい ところを 1つ {書|か}こう。","Write one good point of sending a postcard rather than an email or a social media message.","写出一个用明信片而不用邮件或社交软件的好处。","Viết một điểm hay của việc gửi bưu thiếp so với email hay mạng xã hội.","इमेल वा सामाजिक सञ्जालभन्दा पोस्टकार्ड पठाउनुको एउटा राम्रो पक्ष लेख्नुहोस्।","အီးမေးလ် သို့မဟုတ် SNS ထက် ပို့စကတ်ဖြင့် ပို့ခြင်း၏ ကောင်းကွက် တစ်ခု ရေးပါ။","ইমেল বা সামাজিক মাধ্যমের চেয়ে পোস্টকার্ড পাঠানোর একটি ভালো দিক লিখুন।"),
+  uq6:T("{友|とも}だちから {喪中|もちゅう}はがきが とどきました。1{月|がつ}に どう しますか。{理由|りゆう}も {書|か}こう。","A friend sent you a mochū hagaki. What will you do in January? Write the reason too.","朋友寄来了丧中明信片。1月你怎么做？也写出理由。","Bạn bè gửi cho bạn thiệp báo tang. Tháng 1 bạn sẽ làm gì? Viết cả lý do.","साथीबाट मोचू हागाकी आयो। जनवरीमा के गर्नुहुन्छ? कारण पनि लेख्नुहोस्।","သူငယ်ချင်းထံမှ မိုချူး ဟာဂါကိ ရောက်လာသည်။ ဇန်နဝါရီတွင် ဘာလုပ်မလဲ။ အကြောင်းရင်းလည်း ရေးပါ။","বন্ধুর কাছ থেকে মোচু হাগাকি এসেছে। জানুয়ারিতে কী করবেন? কারণও লিখুন।")
+};
+const PDS = [PARTL.hajime, PARTL.naka, PARTL.owari, T("ひづけ・なまえ","Date and name","日期・名字","Ngày tháng, tên","मिति र नाम","ရက်စွဲ၊ အမည်","তারিখ ও নাম")];
+const NGJ = n => Object.assign({}, n.tr, {ja:n.ja});
+const etoNm = e => LG ? ({en:e.en, zh:e.zh, vi:e.vJ, ne:e.ne, my:e.my, bn:e.bn})[LG] : "";
+const NEXT = ETO[(ETO.indexOf(E)+1)%12];
+const g4 = (o) => `<span class="ja">${rb(o.ja)}</span>`;
+const PFX = (o, a, b) => Object.fromEntries(Object.entries(o).map(([k,v])=>[k, (k==="ja"?a:b) + v]));
+
+const page1b = `<section class="page">${head(2, S3.p1b, ap(["learn"],"二・四・六・七・八"))}
+ <h3 class="sub">${J(LEARN[1].t)}</h3><p class="note">${J(S3.hist)}</p>
+ <h3 class="sub">${J(S3.hCard)}</h3>
+ <div class="cardcmp"><div class="ccl"><b>${J(S3.cardH)}</b><ol>${[S3.card1,S3.card2,S3.card3].map(o=>`<li>${J(o)}</li>`).join("")}</ol></div>
+  <div class="ccr"><p class="xqt">${J(S3.cardQ)}</p><div class="nbox">${KEY?'<span class="ans">年賀</span>':""}</div></div></div>
+ <h3 class="sub">${J(DELIVERY.t)}</h3>
+ <ol class="flow">${DELIVERY.steps.map(o=>`<li>${J(o)}</li>`).join("")}</ol>
+ <h3 class="sub">${J(S3.hEto)}</h3><p class="note">${J(S3.eto1)}</p>
+ <table class="etot"><tr>${ETO.map(e=>`<td class="${e===E?"cur":""}"><b>${e.k}</b><span>${e.r}</span><small>${e.a}</small>${LG?`<em lang="${LG}">${esc(etoNm(e)||"")}</em>`:""}</td>`).join("")}</tr></table>
+ <p class="xqt">${J(S3.etoQ)}　<span class="hb s">${KEY?`<span class="ans">${NEXT.a}（${NEXT.k}）</span>`:""}</span></p>
+ <h3 class="sub">${J(S3.hKoyomi)}</h3><ul class="pl2"><li>${J(S3.ko1)}</li><li>${J(S3.ko2)}</li></ul>
+ ${obo(S3.o1c)}
+</section>`;
+
+const page4b = `<section class="page">${head(6, S3.p4b, ap(["parts","words"],"4つの ぶぶん／{賀詞|がし}／{気|き}を つけよう"))}
+ <h3 class="sub">${J(S3.hParts)}</h3>
+ <table class="ptab">${PARTS.map((p,i)=>`<tr><th>${J(PDS[i])}</th><td class="pn">${J(p.h)}</td><td>${J(p.b)}</td></tr>`).join("")}</table>
+ <h3 class="sub">${J(S3.hGashi)}</h3>
+ <div class="gl">${GASHI.map(g=>`<div class="gi ${g.up?"up":""}"><span class="gj">${rb(g.ja)}</span>${tr(g.m)}<span class="gt">${rb((g.up?S3.gUp:S3.gPeer).ja)}</span>${tr(g.up?S3.gUp:S3.gPeer)}</div>`).join("")}</div>
+ <p class="note">${J(NGJ(NG[2]))}</p>
+ <h3 class="sub">${J(S3.hNg)}</h3>
+ <ul class="pl2"><li>${J(NGJ(NG[0]))}</li><li>${J(NGJ(NG[3]))}</li></ul>
+ <p class="xqt">${J(S3.ngQ)}　${rb("「{去年|きょねん}」→")} <span class="hb s">${KEY?'<span class="ans">昨年（旧年）</span>':""}</span></p>
+ ${obo(S3.o4c, S3.o4d, S3.o4e)}
+</section>`;
+const page4c = `<section class="page">${head(7, S3.p4c, ap(["parts","write"],"{後付|あとづ}け／え と {書|か}きかた／{主文|しゅぶん}・{末文|まつぶん}"))}
+ <div class="col2"><div><h3 class="sub">${J(S3.hDate)}</h3><p class="note">${J(QUIZ[7].e)}</p></div>
+  <div><h3 class="sub">${J(S3.hDir)}</h3><p class="note">${J(S3.dir)}</p></div></div>
+ <h3 class="sub">${J(S3.hFutsu)}</h3>
+ <ul class="mids">${[THANKS[0], CLOSING[0], CLOSING[1]].map(p=>`<li><span class="ckb"></span><div><span class="ja big">${rb(p.ja)}</span>${tr(p.m)}</div></li>`).join("")}</ul>
+ <h3 class="sub">${J(S3.futsuW)}</h3>
+ <div class="lines">${KEY?`<div><span class="ans">${rb(THANKS[0].ja)}</span></div><div><span class="ans">（れい）{今年|ことし}は {漢字|かんじ}を がんばります。</span></div><div><span class="ans">${rb(CLOSING[0].ja)}</span></div>`.replace(/\{([^|{}]+)\|([^{}]+)\}/g,"$1"):"<div></div><div></div><div></div>"}</div>
+ ${obo(S3.o4f, S3.o4c)}
+</section>`;
+
+const kLines = [RP.nengaLines[0], ...RP.kanchuLines];
+const page10b = `<section class="page">${head(15, S3.p10b, ap(["mochu","practice"],"2 {返事|へんじ}を {書|か}く"))}
+ <p class="note care">${J(MC.care)}</p>
+ <ul class="pl2">${[S3.mo1,S3.mo2,S3.mo3,S3.mo4,S3.mo5].map(o=>`<li>${J(o)}</li>`).join("")}</ul>
+ <div class="tl3"><div class="m"><small>${rb(S3.tlM.ja)}</small>${tr(S3.tlM)}<b>${J(S3.nMochu)}</b></div><div class="n"><small>${rb(S3.tlN.ja)}</small>${tr(S3.tlN)}<b>${J(S3.nNenga)}</b></div><div class="k"><small>${rb(S3.tlK.ja)}</small>${tr(S3.tlK)}<b>${J(S3.nKanchu)}</b></div></div>
+ <h3 class="sub">${J(S3.kmH)}</h3>
+ <ul class="mids">${kLines.map((p,i)=>`<li>${ck(i>0)}<div><span class="ja big">${rb(p.ja)}</span>${tr(p.m)}</div></li>`).join("")}</ul>
+ <h3 class="sub">${J(S3.kmW)}</h3>${lines(LG?2:4)}
+ ${obo(S3.o10a, S3.mo5)}
+</section>`;
+
+const exPre = s => `<pre class="cpre">${esc(s)}</pre>`;
+const cardText = ["あけまして","おめでとうございます","いつもありがとうございます。",`ことしがんばりたいことは${MODEL_WORD}です。`,X1.ja,DATE_PLAIN,SN].join("\n");
+const page10c = `<section class="page">${head(16, S3.p10c, ap(["practice"],"1・4・6"))}
+ <p class="note">${J(CMP.lead)}</p>
+ <div class="cmp3"><div><h4>${J(S3.cmpCard)}</h4>${exPre(cardText)}</div><div><h4>${J(S3.cmpMail)}</h4>${exPre(CMP.exMail.replace(/\n\n/g,"\n"))}</div><div><h4>${J(S3.cmpSns)}</h4>${exPre(CMP.exSns)}</div></div>
+ <h3 class="sub">${J(CMP.diff)}</h3>
+ <ul class="cklist col2">${CMP.checks.map(c=>`<li>${ck(true)}<div>${J(c)}</div></li>`).join("")}</ul>
+ <h3 class="sub">${J(S3.snsW)}</h3>${lines(1)}
+ <h3 class="sub">${J(KGT.lead)}</h3>
+ <div class="prs kg">${KG.map((k,i)=>`<div class="pr wide">${opts(i%2?[k.f,k.t]:[k.t,k.f], i%2?1:0)}${KEY?`<span class="ans kge">${rb(k.e.ja)}</span>`:""}</div>`).join("")}</div>
+ <h3 class="sub">${J(S3.ivH)}</h3>
+ <div class="iv">${[IV.qs[0], IV.qs[2]].map(o=>`<p class="xqt">・${J(o)}</p>${lines(1)}`).join("")}</div>
+ ${obo(S3.o10b)}
+</section>`;
+
+const page11b = `<section class="page">${head(18, S3.p11b, `<span class="apref"><b>${rb(AP.ja)}▶</b>1 ${rb(TABN.words.ja)}・${rb(TABN.quiz.ja)}・${rb(TABN.mochu.ja)}　2 ${rb(TABN.words.ja)}　3 ${rb(TABN.parts.ja)}　4 ${rb(TABN.learn.ja)}　5 ${rb(TABN.practice.ja)}　6 ${rb(TABN.mochu.ja)}</span>`)}
+ ${tq(1, tagK, S2.tq1, `<div class="prs">${pair(S3.uq1a,"{謹賀新年|きんがしんねん}","{迎春|げいしゅん}",0)}${pair(S3.uq1b,"{元旦|がんたん}","{正月|しょうがつ}",1)}${pair(S3.uq1c,"{寒中見舞|かんちゅうみま}い","{年賀状|ねんがじょう}",0)}${pair(S3.uq1d,"11{月|がつ}{中|なか}ごろ〜12{月|がつ}はじめ","12{月|がつ}25{日|にち}ごろ",0)}${pair(S2.tq1a,"{新年|しんねん}{明|あ}けまして おめでとうございます","{明|あ}けまして おめでとうございます",1,"wide")}</div>`)}
+ ${tq(2, tagK, S3.uq2, `<div class="rw"><p>${rb("「{去年|きょねん}は ありがとうございました。」　→　「")}<span class="hb s">${ans("昨年（旧年）")}</span>${rb("は ありがとうございました。」")}</p></div>`)}
+ ${tq(3, tagK, S3.uq3, `<table class="ptab q">${PDS.map((d,i)=>`<tr><th>${J(d)}</th><td><span class="hb s">${ans(["{前文|ぜんぶん}","{主文|しゅぶん}","{末文|まつぶん}","{後付|あとづ}け"].map(rb)[i])}</span></td></tr>`).join("")}</table>`)}
+ ${tq(4, tagK, S3.uq4, `<div class="rw"><p>${J(S3.uq4a)}${KEY?`<span class="ans">　→ ${NEXT.a}（${NEXT.k}）</span>`:""}</p><p>${J(S3.uq4b)}${KEY?'<span class="ans">　→ 年賀</span>':""}</p></div>`)}
+ ${tq(5, tagS, S3.uq5, `<div class="lines">${KEY?'<div><span class="ans">（れい）{手書|てが}きで、{気持|きも}ちが つたわる。／{形|かたち}に のこる。</span></div><div></div>'.replace(/\{([^|{}]+)\|([^{}]+)\}/g,"$1"):"<div></div><div></div>"}</div>`)}
+ ${tq(6, tagS, S3.uq6, `<div class="lines">${KEY?'<div><span class="ans">（れい）年賀状は 出さないで、1月8日を すぎてから 寒中見舞いを 出す。</span></div><div><span class="ans">理由：喪中の 人に「おめでとう」などの お祝いの ことばを おくらないため。</span></div><div></div>':"<div></div><div></div><div></div>"}</div>`)}
+</section>`;
+
 /* ---------- 先生用（解答例PDFのみ） ---------- */
 const teacherPage = `<section class="page tp">
  <h2 class="ws-h">先生用：学習指導要領との対応と、定期考査への出題例</h2>
  <table class="tt"><tr><th>ページ</th><th>主な活動</th><th>観点</th><th>学習指導要領（中学校国語・平成29年告示）</th><th>定期考査の出題例</th></tr>
  <tr><td>①</td><td>年賀状の時期・面の名前</td><td>知・技</td><td>（単元の導入。B書くこと(2)イの前提となる知識）</td><td>届く日／投函の期限／うら・おもて（⑪-1）</td></tr>
+ <tr><td>①(2)</td><td>年賀状の由来・年賀はがきと普通のはがき・配達の流れ・十二支・暦（太陽暦と旧暦）</td><td>知・技</td><td>第1学年の目標(1)「我が国の言語文化に親しんだり理解したり」（関連。単元の背景知識）</td><td>普通のはがきに赤で「年賀」、翌年の干支（⑪(2)-4）</td></tr>
  <tr><td>②③</td><td>なぞり書き・ます目での書写</td><td>知・技</td><td>中1〔知識及び技能〕(3)エ(ア)　字形・文字の大きさ・配列</td><td>縦書きの順序、「。」の位置、賀詞に句点を付けない（⑪-1）</td></tr>
  <tr><td>③</td><td>ていねいな言い方</td><td>知・技</td><td>中2〔知識及び技能〕(1)カ　敬語の働き</td><td>普通の言い方→ていねいな言い方の書き換え（⑪-2）</td></tr>
  <tr><td>④</td><td>相手を選び、伝えたいことを決めて文を選ぶ</td><td>思・判・表</td><td>中1 B書くこと(1)ア／中2 B書くこと(2)イ</td><td>相手に合う表現の選択と理由／がんばりたいことを伝える1文（⑪-5）</td></tr>
+ <tr><td>④(2)(3)</td><td>4つの部分の名称（前文・主文・末文・後付け）、賀詞の使い分け、避ける言葉、元旦と正月、ふつうの書き方</td><td>知・技</td><td>中1(1)ウ（語句の文脈上の意味）／中1 B書くこと(1)イ（構成）／中2(1)カ（敬語）</td><td>目上への賀詞・「新年明けまして」の重複・元旦と正月（⑪(2)-1）、「去年」→「昨年」（⑪(2)-2）、部分の名称（⑪(2)-3）</td></tr>
  <tr><td>⑤</td><td>あて名の準備・敬称・住所の表記（丁目・番・号、の・ノ・ー）</td><td>知・技</td><td>中2(1)カ（敬称の使い分け。関連）／中1(3)エ(ア)（配列）</td><td>「先生様」の誤り、住所の表記（1-2-3の「2」は「番」、丁目・番・号／の・ノ・ーの言い換え、郵便番号を正しく書けば省略できる部分＝都道府県・市区町村）（⑪-1）</td></tr>
  <tr><td>⑥〜⑨</td><td>実寸見本と型による下書き</td><td>知・技／思・判・表</td><td>中1(3)エ(ア)／中2 B書くこと(2)イ</td><td>構成の順序（⑪-3）、誤りを見つけて直す（⑪-4）</td></tr>
- <tr><td>⑩</td><td>清書・投函前の点検・振り返り</td><td>思・判・表</td><td>中2 B書くこと(2)イ</td><td>実作品をルーブリックで評価（下記）</td></tr></table>
+ <tr><td>⑩</td><td>清書・投函前の点検・振り返り</td><td>思・判・表</td><td>中2 B書くこと(2)イ</td><td>実作品をルーブリックで評価（下記）</td></tr>
+ <tr><td>⑩(2)</td><td>喪中はがきと寒中見舞い（時期・使わない言葉・文の選択）</td><td>知・技／思・判・表</td><td>中2 B書くこと(2)イ（相手を考慮して書く）</td><td>1月10日の返事・喪中はがきの時期（⑪(2)-1）、喪中の友だちへの対応と理由（⑪(2)-6）</td></tr>
+ <tr><td>⑩(3)</td><td>はがき・メール・SNSの書き比べ、先生あて・友だちあて、家の人への聞き取り</td><td>思・判・表</td><td>中2 B書くこと(2)イ「手紙や電子メールを書くなど…相手や媒体を考慮して」／中2(1)カ</td><td>はがきで出すよさ（⑪(2)-5）</td></tr>
+ <tr><td>⑪(2)</td><td>①(2)・④(2)(3)・⑩(2)(3)の確かめ</td><td>知・技／思・判・表</td><td>上記のとおり</td><td>—</td></tr></table>
  <h3 class="sub">引用（告示本文）</h3>
  <ul class="qt2">
   <li>中1 B書くこと(1)ア「目的や意図に応じて，日常生活の中から題材を決め，集めた材料を整理し，伝えたいことを明確にすること。」</li>
   <li>中2 B書くこと(2)イ「社会生活に必要な手紙や電子メールを書くなど，伝えたいことを相手や媒体を考慮して書く活動。」</li>
   <li>中1〔知識及び技能〕(3)エ(ア)「字形を整え，文字の大きさ，配列などについて理解して，楷書で書くこと。」</li>
-  <li>中2〔知識及び技能〕(1)カ「敬語の働きについて理解し，話や文章の中で使うこと。」</li></ul>
+  <li>中2〔知識及び技能〕(1)カ「敬語の働きについて理解し，話や文章の中で使うこと。」</li>
+  <li>中1〔知識及び技能〕(1)ウ「事象や行為，心情を表す語句の量を増すとともに，語句の辞書的な意味と文脈上の意味との関係に注意して話や文章の中で使うことを通して，語感を磨き語彙を豊かにすること。」</li>
+  <li>中1 B書くこと(1)イ「書く内容の中心が明確になるように，段落の役割などを意識して文章の構成や展開を考えること。」</li></ul>
  <h3 class="sub">引用（解説 国語編 第3章第2節）</h3>
  <ul class="qt2"><li>「手紙の形式については小学校で学習しているが、中学校でも改めて学習することになる。はがきや便箋などに手紙を書く際は、書写の指導との関連を図ることも考えられる。」</li></ul>
+ <p class="note s">喪中のページ（⑩(2)）：喪中に該当する生徒や、家族と死別・離別した生徒がいる場合があります。文例は架空の名前で扱い、自分の家族について書かせたり発表させたりしないでください（アプリの「喪中」タブ「先生へ」と同じ）。家の人への聞き取り（⑩(3)）は任意とし、名前は書かせません。</p>
  <p class="note s">活用：生徒が自分の住所をアプリの「あてな」タブに入れ、「たてがきの住所の書き方」を切り替えて4通りを見比べる。番地を使う地域の生徒もいるので、事前に丁目のある住所かどうかを確認しておく（丁目・番・号への自動変換は、数字が3つの住所だけ）。縦書きでも算用数字は誤りではないため、考査では「区切り方・順序・番の意味」を問う。</p>
  <h3 class="sub">清書（⑩）の評価のめやす（思考・判断・表現）</h3>
  <table class="tt rb"><tr><th>A</th><td>相手に合ったていねいな言葉を選び、はじめ・なか・おわり・日付・名前の順で書いている。なかに伝えたいことが1つはっきり書かれている。</td></tr>
@@ -469,5 +633,5 @@ const teacherPage = `<section class="page tp">
 
 document.title = "はじめての年賀状 ワークシート";
 document.body.className = "ws" + (LG ? " has-tr lg-" + LG : "");
-document.body.innerHTML = page1 + page2 + page3 + page4 + page5 + page5b + page6 + page7 + page8 + page9 + page10 + page11 + (KEY ? teacherPage : "");
+document.body.innerHTML = page1 + page1b + page2 + page3 + page4 + page4b + page4c + page5 + page5b + page6 + page7 + page8 + page9 + page10 + page10b + page10c + page11 + page11b + (KEY ? teacherPage : "");
 })();
